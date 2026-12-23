@@ -109,7 +109,6 @@
     "@groupExisted": {
         "description": "Group name validate in add group dialog. User can't add group with same name."
     },
-    "groupFilter": "Listeleye göre filtrele",
     "groupRemoveConfirm": "Bu grubu silmek istediğine emin misin? Podcastler 'Home' grubuna aktarılacaktır.",
     "groups": "{count, plural, zero{Grup} one{Grup} other{Gruplar}}",
     "hideListenedSetting": "Oynatılanları gizle",
@@ -200,9 +199,6 @@
     "newestFirst": "Önce yeniler",
     "newGroup": "Yeni grup oluştur",
     "next": "Sonraki",
-    "noEpisodeDownload": "Henüz hiç bir bölüm indirilmedi",
-    "noEpisodeFavorite": "Henüz hiç bir bölüm toplanmadı",
-    "noEpisodeRecent": "Henüz hiç bir bölüm alınmadı",
     "noPodcastGroup": "Bu grupta hiç podcast yok",
     "noShownote": "Bu bölüm için her hangi bir not mevcut değil.",
     "@noShownote": {
@@ -215,7 +211,6 @@
             "title": {}
         }
     },
-    "notificationSetting": "Bildirim paneli",
     "notificationSubscribe": "Abone ol {title}",
     "@notificationSubscribe": {
         "placeholders": {
@@ -257,10 +252,6 @@
     "playerHeightShort": "Kısa",
     "playerHeightTall": "Uzun",
     "playing": "Oynatılıyor",
-    "playlistExisted": "Bu isimde bir çalma listesi mevcut",
-    "@playlistExisted": {
-        "description": "Error string when creating new playlist."
-    },
     "playlistNameEmpty": "İsimsiz çalma listesi",
     "@playlistNameEmpty": {
         "description": "Error string when creating new playlist."
@@ -312,10 +303,6 @@
         "description": "Refresh"
     },
     "refreshArtwork": "Albüm kapağını güncelle",
-    "refreshStarted": "Yenileniyor",
-    "@refreshStarted": {
-        "description": "Toast for refresh"
-    },
     "remove": "Kaldır",
     "@remove": {
         "description": "Remove not \"removed\". \nRemove a podcast or a group."
@@ -353,7 +340,6 @@
     },
     "settings": "Ayarlar",
     "settingsAccentColor": "Aksan köken rengi",
-    "settingsAccentColorDes": "Katman rengini seç",
     "settingsAppearance": "Görünüm",
     "settingsAppearanceDes": "Renkler ve temalar",
     "settingsAppIntro": "Uygulama başlangıcı",
@@ -379,8 +365,6 @@
     "@settingsDownloadPosition": {
         "description": "Choose folder for downloads."
     },
-    "settingsEnableSyncing": "Otomatik senkronizasyonu aktive et",
-    "settingsEnableSyncingDes": "En son yayınlananları görüntülemek için tüm podcastleri arka planda güncelle.",
     "settingsExportDes": "Uygulama ayarlarıını dışa aktar, içe aktar veya sıfırla.",
     "settingsFastForwardSec": "İleri sarma saniyesi",
     "settingsFastForwardSecDes": "Oynatıcıda ileri sarma saniyesini belirle",
@@ -390,10 +374,6 @@
     "settingsHistoryDes": "Oynatma bilgileri",
     "settingsInfo": "Bilgi",
     "settingsInterface": "Ara yüz",
-    "settingsLanguages": "Diller",
-    "settingsLanguagesDes": "Dili değiştir",
-    "settingsLayout": "Stil",
-    "settingsLayoutDes": "Uygulama stili",
     "settingsLibraries": "Kütüphaneler",
     "settingsLibrariesDes": "Bu uygulamada kullanılann açık kaynak kütüphaneleri",
     "settingsManageDownload": "İndirilenleri yönet",
@@ -405,17 +385,10 @@
     "settingsMarkListenedSkipDes": "Sonrakine atlandığında şuanki bölümü oynatıldı olarak işaretle.",
     "settingsMenuAutoPlay": "Sonrakini otomatik oynat",
     "settingsNetworkCellular": "Hücresel veri kullanmadan önce sor",
-    "settingsNetworkCellularAuto": "Hücresel (mobil) veri kullanarak otomatik indir",
-    "settingsNetworkCellularAutoDes": "Grup yönetimi sayfasında podcast otomatik indirme seçeneklerini ayarlayabilirsin",
     "settingsNetworkCellularDes": "Hücresel veri ile bölüm indirmek için sor",
-    "settingsPlayDes": "Çalma listesi ve oynatıcı",
-    "settingsPlayerHeight": "Oynatıcı yüksekliği",
-    "settingsPlayerHeightDes": "Oynatıcı widget yüksekliğini ayarla",
     "settingsPopupMenu": "Bölümlerin açılır pencere menüsü",
     "settingsPopupMenuDes": "Bölümlerin açılır pencere menüsünü değiştir",
     "settingsPrefrence": "Tercihler",
-    "settingsRealDark": "Gerçek koyu mod",
-    "settingsRealDarkDes": "Sadece koyu mod yeterli gelmediğinde...",
     "settingsRewindSec": "Geri sarma saniyesi",
     "settingsRewindSecDes": "Oynatıcıda geri sarma saniyesini belirle",
     "settingsSpeeds": "Hız",
@@ -431,15 +404,12 @@
     "settingsSTDefaultTime": "Varsayılan zaman",
     "settingsSTDefautTimeDes": "Uyku zamanlayıcısının varsayılan bekleme süresi.",
     "settingsSTMode": "Uyku zamanlayıcısı modu",
-    "settingsStorageDes": "Cache ve indirme seçeneklerini yönet",
     "settingsSyncing": "Senkronizasyon",
     "settingsSyncingDes": "Podcastleri arka planla güncelle",
     "settingsTapToOpenPopupMenu": "Menüyü açmak için tıkla",
     "settingsTapToOpenPopupMenuDes": "Bölüm sayfasını açmak için uzun basmalısın",
     "settingsTheme": "Tema",
     "settingStorage": "Depolama",
-    "settingsUpdateInterval": "Güncelleme aralığı",
-    "settingsUpdateIntervalDes": "Varsayılan 24 saat",
     "share": "Paylaş",
     "showNotesFonts": "Not yazı tipini göster",
     "size": "Boyut",
@@ -530,8 +500,6 @@
     "updateFailed": "Güncelleme başarısız, bağlantı hatası",
     "username": "Kullanıcı adı",
     "usernameRequired": "Kullanıcı adı gerekli",
-    "useWallpaperTheme": "Temayı arkaplandan seç",
-    "useWallpaperThemeDes": "Temayı arkaplandan seç.",
     "version": "Version: {version}",
     "@version": {
         "placeholders": {
@@ -568,10 +536,6 @@
     "@downloadDate": {
         "description": "Download Date sort order"
     },
-    "finalizeSelection": "Seçimi Tamamla",
-    "@finalizeSelection": {
-        "description": "Tooltip for button that finalizes a tentative seelction by getting all episodes included in it."
-    },
     "hapticsDes": "Dokunsal geri bildirimi aç ve yoğunluğunu ayarla. (Cihaz desteği gerektirir)",
     "@hapticsDes": {
         "description": "Haptic Feedback settings item description"
@@ -601,10 +565,6 @@
     "random": "Rastgele",
     "@random": {
         "description": "Random sort order"
-    },
-    "refreshFinished": "Yenileme Tamamlandı",
-    "@refreshFinished": {
-        "description": "Toast for refresh finish"
     },
     "removeDownload": "İndirmeyi Sil",
     "restartAppForEffect": "Değişiklerin etki göstermesi için uygulamayı yeniden başlatın.",
