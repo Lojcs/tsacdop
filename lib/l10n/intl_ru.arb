@@ -109,7 +109,6 @@
     "@groupExisted": {
         "description": "Group name validate in add group dialog. User can't add group with same name."
     },
-    "groupFilter": "Фильтр по группе",
     "groupRemoveConfirm": "Вы уверены, что хотите удалить эту группу? Подкасты будут перемещены в домашнюю группу.",
     "groups": "{count, plural, zero{Группа} one{Группа} few{Группы} many{Групп} other{Групп}}",
     "hideListenedSetting": "Скрыть прослушанное",
@@ -200,9 +199,6 @@
     "newestFirst": "Начиная с новых",
     "newGroup": "Создать новую группу",
     "next": "Следующий",
-    "noEpisodeDownload": "Выпуски пока не загружены",
-    "noEpisodeFavorite": "Выпуски пока не добавлены",
-    "noEpisodeRecent": "Нет недавних выпусков",
     "noPodcastGroup": "В этой группе нет подкастов",
     "noShownote": "Для этого выпуска нет примечаний.",
     "@noShownote": {
@@ -215,7 +211,6 @@
             "title": {}
         }
     },
-    "notificationSetting": "Панель уведомлений",
     "notificationSubscribe": "Подписаться на {title}",
     "@notificationSubscribe": {
         "placeholders": {
@@ -257,10 +252,6 @@
     "playerHeightShort": "Низкий",
     "playerHeightTall": "Высокий",
     "playing": "Проигрывается",
-    "playlistExisted": "Название плейлиста существует",
-    "@playlistExisted": {
-        "description": "Error string when creating new playlist."
-    },
     "playlistNameEmpty": "Название плейлиста пустое",
     "@playlistNameEmpty": {
         "description": "Error string when creating new playlist."
@@ -312,10 +303,6 @@
         "description": "Refresh"
     },
     "refreshArtwork": "Обновить обложку",
-    "refreshStarted": "Обновление",
-    "@refreshStarted": {
-        "description": "Toast for refresh"
-    },
     "remove": "Удалить",
     "@remove": {
         "description": "Remove not \"removed\". \nRemove a podcast or a group."
@@ -353,7 +340,6 @@
     },
     "settings": "Настройки",
     "settingsAccentColor": "Цвет акцента",
-    "settingsAccentColorDes": "Выбор цвета темы",
     "settingsAppearance": "Внешний вид",
     "settingsAppearanceDes": "Цвета и темы",
     "settingsAppIntro": "Тур по приложению",
@@ -379,8 +365,6 @@
     "@settingsDownloadPosition": {
         "description": "Choose folder for downloads."
     },
-    "settingsEnableSyncing": "Включить синхронизацию",
-    "settingsEnableSyncingDes": "Обновлять все подкасты в фоновом режиме, чтобы получать последние выпуски.",
     "settingsExportDes": "Экспорт и импорт настроек приложения",
     "settingsFastForwardSec": "Секунды перемотки вперед",
     "settingsFastForwardSecDes": "Изменение времени перемотки вперед в плеере",
@@ -390,10 +374,6 @@
     "settingsHistoryDes": "Данные о прослушивании",
     "settingsInfo": "Информация",
     "settingsInterface": "Интерфейс",
-    "settingsLanguages": "Языки",
-    "settingsLanguagesDes": "Изменить язык",
-    "settingsLayout": "Стиль",
-    "settingsLayoutDes": "Стиль приложения",
     "settingsLibraries": "Библиотеки",
     "settingsLibrariesDes": "Библиотеки с открытым исходным кодом, используемые в этом приложении",
     "settingsManageDownload": "Управление загрузками",
@@ -405,17 +385,10 @@
     "settingsMarkListenedSkipDes": "Автоматическая отметка выпуска как прослушанного при переходе к следующему",
     "settingsMenuAutoPlay": "Автовоспроизведение",
     "settingsNetworkCellular": "Запрос перед использованием мобильной сети",
-    "settingsNetworkCellularAuto": "Автоматическая загрузка через мобильную сеть",
-    "settingsNetworkCellularAutoDes": "Вы можете настроить автоматическую загрузку подкастов на странице управления группой",
     "settingsNetworkCellularDes": "Запрашивать подтверждение при использовании мобильной сети для загрузки выпусков",
-    "settingsPlayDes": "Плейлист и плеер",
-    "settingsPlayerHeight": "Высота плейера",
-    "settingsPlayerHeightDes": "Изменение высоты виджета плеера по своему усмотрению",
     "settingsPopupMenu": "Всплывающее меню выпусков",
     "settingsPopupMenuDes": "Настройка всплывающего меню выпусков",
     "settingsPrefrence": "Предпочтения",
-    "settingsRealDark": "Истинный черный",
-    "settingsRealDarkDes": "Акцентированный темный режим",
     "settingsRewindSec": "Секунды перемотки назад",
     "settingsRewindSecDes": "Изменение времени перемотки назад в плеере",
     "settingsSpeeds": "Скорости",
@@ -431,15 +404,12 @@
     "settingsSTDefaultTime": "Время по умолчанию",
     "settingsSTDefautTimeDes": "Время по умолчанию для таймера сна",
     "settingsSTMode": "Автоматический режим таймера сна",
-    "settingsStorageDes": "Управление кэшем и хранилищем загрузок",
     "settingsSyncing": "Синхронизация",
     "settingsSyncingDes": "Обновление подкастов в фоновом режиме",
     "settingsTapToOpenPopupMenu": "Нажмите для открытия всплывающего меню",
     "settingsTapToOpenPopupMenuDes": "Для открытия страницы выпуска нажмите и удерживайте",
     "settingsTheme": "Тема",
     "settingStorage": "Хранилище",
-    "settingsUpdateInterval": "Интервал обновления",
-    "settingsUpdateIntervalDes": "По умолчанию 24 часа",
     "share": "Поделиться",
     "showNotesFonts": "Показать шрифт заметок",
     "size": "Размер",

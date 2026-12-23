@@ -109,7 +109,6 @@
     "@groupExisted": {
         "description": "Group name validate in add group dialog. User can't add group with same name."
     },
-    "groupFilter": "Φίλτρο ομάδων",
     "groupRemoveConfirm": "Είσαι σίγουρος/η πως θες να διαγράψεις αυτή την ομάδα; Τα Podcast θα μεταφερθούν στην Αρχική ομάδα.",
     "groups": "{count, plural, zero{Ομάδα} one{Ομάδα} other{Ομάδες}}",
     "hideListenedSetting": "Απόκρυψη ακουσμένων",
@@ -200,9 +199,6 @@
     "newestFirst": "Νεότερα πρώτα",
     "newGroup": "Δημιουργία νέας ομάδας",
     "next": "Επόμενο",
-    "noEpisodeDownload": "Δεν έχουν ληφθεί επεισόδια ακόμα",
-    "noEpisodeFavorite": "Κανένα επεισοδίο δεν έχει επισημανθεί ακόμη ως αγαπημένο",
-    "noEpisodeRecent": "Δεν έχουν βρεθεί επεισόδια ακόμα",
     "noPodcastGroup": "Κανένα podcast σε αυτή την ομάδα",
     "noShownote": "Δεν υπάρχουν διαθέσιμες σημειώσεις σόου για αυτό το επεισόδιο.",
     "@noShownote": {
@@ -215,7 +211,6 @@
             "title": {}
         }
     },
-    "notificationSetting": "Πίνακας ειδοποιήσεων",
     "notificationSubscribe": "Εγγραφή {title}",
     "@notificationSubscribe": {
         "placeholders": {
@@ -257,10 +252,6 @@
     "playerHeightShort": "Χαμηλό",
     "playerHeightTall": "Ψηλό",
     "playing": "Αναπαραγωγή σε εξέλιξη ",
-    "playlistExisted": "Το όνομα λίστας υπάρχει",
-    "@playlistExisted": {
-        "description": "Error string when creating new playlist."
-    },
     "playlistNameEmpty": "Το όνομα λίστας είναι κενό",
     "@playlistNameEmpty": {
         "description": "Error string when creating new playlist."
@@ -312,10 +303,6 @@
         "description": "Refresh"
     },
     "refreshArtwork": "Ενημέρωση γραφικών",
-    "refreshStarted": "Ανανέωση",
-    "@refreshStarted": {
-        "description": "Toast for refresh"
-    },
     "remove": "Αφαίρεση",
     "@remove": {
         "description": "Remove not \"removed\". \nRemove a podcast or a group."
@@ -353,7 +340,6 @@
     },
     "settings": "Ρυθμίσεις",
     "settingsAccentColor": "Χρώμα έμφασης",
-    "settingsAccentColorDes": "Συμπερίληψη χρώματος επικάλυψης",
     "settingsAppearance": "Εμφάνιση",
     "settingsAppearanceDes": "Χρώματα και θέματα",
     "settingsAppIntro": "Εισαγωγή εφαρμογής",
@@ -379,8 +365,6 @@
     "@settingsDownloadPosition": {
         "description": "Choose folder for downloads."
     },
-    "settingsEnableSyncing": "Ενεργοποίηση συγχρονισμού",
-    "settingsEnableSyncingDes": "Ανανέωση όλων των podcast στο παρασκήνιο για τη λήψη των τελευταίων επεισοδίων",
     "settingsExportDes": "Ρυθμίσεις εξαγωγής και εισαγωγής",
     "settingsFastForwardSec": "Δευτερολέπτα γυρίσματος μπροστά",
     "settingsFastForwardSecDes": "Αλλαγή δευτερολέπτων γυρίσματος μπροστά στη προβολή αναπαραγωγής",
@@ -390,10 +374,6 @@
     "settingsHistoryDes": "Εξαγωγή και εισαγωγή ρυθμίσεων",
     "settingsInfo": "Πληροφορίες",
     "settingsInterface": "Διεπαφή",
-    "settingsLanguages": "Γλώσσες",
-    "settingsLanguagesDes": "Αλλαγή γλώσσας",
-    "settingsLayout": "Διάταξη",
-    "settingsLayoutDes": "Διάταξη εφαρμογής",
     "settingsLibraries": "Βιβλιοθήκες",
     "settingsLibrariesDes": "Βιβλιοθήκες ανοιχτού κώδικα που χρησιμοποιούνται από την εφαρμογή",
     "settingsManageDownload": "Διαχείριση λήψεων",
@@ -405,17 +385,10 @@
     "settingsMarkListenedSkipDes": "Αυτόματη επισήμανση του επεισοδίου ως ακουσμένου κατά τη παράλειψή του",
     "settingsMenuAutoPlay": "Αυτόματη αναπαραγωγή επομένου",
     "settingsNetworkCellular": "Ερώτηση πριν τη χρήση δεδομένων",
-    "settingsNetworkCellularAuto": "Αυτόματη λήψη με χρήση δεδομένων",
-    "settingsNetworkCellularAutoDes": "Μπορείς να ρυθμίσεις την αυτόματη λήψη podcast στη σελίδα διαχείρισης ομάδων",
     "settingsNetworkCellularDes": "Ερώτηση για επιβεβαίωση λήψης επεισοδίων κατά τη χρήση δεδομένων",
-    "settingsPlayDes": "Λίστα και προβολή αναπαραγωγής",
-    "settingsPlayerHeight": "Ύψος προβολής αναπαραγωγής",
-    "settingsPlayerHeightDes": "Προσάρμοσε το ύψος της προβολής αναπαραγωγής εκεί που θέλεις",
     "settingsPopupMenu": "Αναδυόμενο μενού επεισοδίων",
     "settingsPopupMenuDes": "Αλλαγή αναδυόμενου μενού επεισοδίων",
     "settingsPrefrence": "Προτίμηση",
-    "settingsRealDark": "Μαύρο (AMOLED)",
-    "settingsRealDarkDes": "Ενεργοποίησε αν νομίζεις ότι η νύχτα δεν είναι σκοτεινή αρκετά",
     "settingsRewindSec": "Δευτερολέπτα γυρίσματος πίσω",
     "settingsRewindSecDes": "Αλλαγή δευτερολέπτων γυρίσματος πίσω στη προβολή αναπαραγωγής",
     "settingsSpeeds": "Ταχύτητες",
@@ -431,15 +404,12 @@
     "settingsSTDefaultTime": "Προεπιλεγμένος χρόνος",
     "settingsSTDefautTimeDes": "Προεπιλεγμένος χρόνος χρονοδιακόπτη",
     "settingsSTMode": "Λειτουργία αυτόματου χρονοδιακόπτη",
-    "settingsStorageDes": "Διαχείριση χώρου αποθήκευσης λήψεων και προσωρινής μνήμης",
     "settingsSyncing": "Συγχρονισμός",
     "settingsSyncingDes": "Ανανέωση podcast στο παρασκήνιο",
     "settingsTapToOpenPopupMenu": "Πάτησε για να ανοίξεις το αναδυόμενο μενού",
     "settingsTapToOpenPopupMenuDes": "Πρέπει να πατήσεις παρατεταμένα για το άνοιγμα της σελίδας επεισοδίου",
     "settingsTheme": "Θέμα",
     "settingStorage": "Χώρος αποθήκευσης",
-    "settingsUpdateInterval": "Χρόνος μεταξύ ενημερώσεων",
-    "settingsUpdateIntervalDes": "Προεπιλογή 24 ώρες ",
     "share": "Κοινοποίηση",
     "showNotesFonts": "Προβολή γραμματοσειράς σημειώσεων",
     "size": "Μέγεθος",
