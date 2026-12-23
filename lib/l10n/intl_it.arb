@@ -109,7 +109,6 @@
     "@groupExisted": {
         "description": "Group name validate in add group dialog. User can't add group with same name."
     },
-    "groupFilter": "Filtra per gruppo",
     "groupRemoveConfirm": "Sei sicurǝ di voler cancellare questo gruppo? I podcast verranno spostati nel gruppo Home.",
     "groups": "{count, plural, zero{Gruppi} one{Gruppo} other{Gruppi}}",
     "hideListenedSetting": "Nascondi ascoltati",
@@ -200,9 +199,6 @@
     "newestFirst": "Prima i più recenti",
     "newGroup": "Crea nuovo gruppo",
     "next": "Successivo",
-    "noEpisodeDownload": "Nessun episodio ancora scaricato",
-    "noEpisodeFavorite": "Nessun episodio ancora inserito",
-    "noEpisodeRecent": "Nessun episodio ancora ricevuto",
     "noPodcastGroup": "Nessun podcast in questo gruppo",
     "noShownote": "Non ci sono note disponibili per questo episodio.",
     "@noShownote": {
@@ -215,7 +211,6 @@
             "title": {}
         }
     },
-    "notificationSetting": "Pannello notifiche",
     "notificationSubscribe": "Sottoscrivi {title}",
     "@notificationSubscribe": {
         "placeholders": {
@@ -257,10 +252,6 @@
     "playerHeightShort": "Basso",
     "playerHeightTall": "Alto",
     "playing": "Riproducendo",
-    "playlistExisted": "Nome playlist già esistente",
-    "@playlistExisted": {
-        "description": "Error string when creating new playlist."
-    },
     "playlistNameEmpty": "Nome playlist vuoto",
     "@playlistNameEmpty": {
         "description": "Error string when creating new playlist."
@@ -312,10 +303,6 @@
         "description": "Refresh"
     },
     "refreshArtwork": "Aggiorna copertine",
-    "refreshStarted": "Aggiornando",
-    "@refreshStarted": {
-        "description": "Toast for refresh"
-    },
     "remove": "Rimuovi",
     "@remove": {
         "description": "Remove not \"removed\". \nRemove a podcast or a group."
@@ -353,7 +340,6 @@
     },
     "settings": "Impostazioni",
     "settingsAccentColor": "Tinta colore",
-    "settingsAccentColorDes": "Includi il colore del tema",
     "settingsAppearance": "Aspetto",
     "settingsAppearanceDes": "Colori e temi",
     "settingsAppIntro": "Tutorial",
@@ -379,8 +365,6 @@
     "@settingsDownloadPosition": {
         "description": "Choose folder for downloads."
     },
-    "settingsEnableSyncing": "Abilita sincronizzazione",
-    "settingsEnableSyncingDes": "Ricarica tutti i podcast in background per ottenere gli ultimi episodi",
     "settingsExportDes": "Esporta e importa le impostazioni dell'app",
     "settingsFastForwardSec": "Secondi avanzamento rapido",
     "settingsFastForwardSecDes": "Modifica i secondi di avanzamento nel player",
@@ -390,10 +374,6 @@
     "settingsHistoryDes": "Data di ascolto",
     "settingsInfo": "Informazioni",
     "settingsInterface": "Interfaccia",
-    "settingsLanguages": "Lingue",
-    "settingsLanguagesDes": "Cambia lingua",
-    "settingsLayout": "Layout",
-    "settingsLayoutDes": "Layout dell'app",
     "settingsLibraries": "Librerie",
     "settingsLibrariesDes": "Librerie open source usate in questa app",
     "settingsManageDownload": "Gestisci i download",
@@ -405,17 +385,10 @@
     "settingsMarkListenedSkipDes": "Segna automaticamente l'episodio come ascoltato quando si passa al successivo\n",
     "settingsMenuAutoPlay": "Riproduci automaticamente successivo",
     "settingsNetworkCellular": "Chiedi prima di usare i dati mobili",
-    "settingsNetworkCellularAuto": "Download automatico con dati mobili",
-    "settingsNetworkCellularAutoDes": "Puoi configurare il download automatico dei podcast nella pagina impostazioni del gruppo",
     "settingsNetworkCellularDes": "Chiedi conferma del download automatico con dati mobili",
-    "settingsPlayDes": "Playlist e player",
-    "settingsPlayerHeight": "Altezza barra di riproduzione",
-    "settingsPlayerHeightDes": "Cambia l'altezza del widget di riproduzione",
     "settingsPopupMenu": "Menu popup episodi",
     "settingsPopupMenuDes": "Cambia il menu popup degli episodi",
     "settingsPrefrence": "Preferenze",
-    "settingsRealDark": "Molto scuro",
-    "settingsRealDarkDes": "Attiva se il tema scuro non è abbastanza scuro",
     "settingsRewindSec": "Secondi riavvolgimento",
     "settingsRewindSecDes": "Modifica i secondi di riavvolgimento nel player",
     "settingsSpeeds": "Velocità",
@@ -431,15 +404,12 @@
     "settingsSTDefaultTime": "Ora predefinita",
     "settingsSTDefautTimeDes": "Ora predefinita timer notturno",
     "settingsSTMode": "Modalità timer notturno automatico",
-    "settingsStorageDes": "Impostazioni cache e archivio dei download",
     "settingsSyncing": "Sincronizzazione",
     "settingsSyncingDes": "Aggiorna podcast in background",
     "settingsTapToOpenPopupMenu": "Tocca per aprire il menu",
     "settingsTapToOpenPopupMenuDes": "Tieni premuto per aprire la pagina dell'episodio",
     "settingsTheme": "Tema",
     "settingStorage": "Archiviazione",
-    "settingsUpdateInterval": "Intervallo di aggiornamento",
-    "settingsUpdateIntervalDes": "Predefinito 24 ore",
     "share": "Condividi",
     "showNotesFonts": "Mostra il font delle note",
     "size": "Dimensione",
@@ -535,5 +505,295 @@
         "placeholders": {
             "version": {}
         }
-    }
+    },
+    "sleepTimerCancel": "",
+    "moreOptions": "",
+    "deleted": "",
+    "keepAndroidOpenDes": "",
+    "settingsRequirementsAll": "",
+    "settingsNewEpisodesMarkDuplicate": "",
+    "settingsLegacy": "",
+    "close": "",
+    "newPlain": "",
+    "@newPlain": {
+        "description": "Word to describe a new episode (and use in filterType)"
+    },
+    "settingsBackupConfirmationDatabaseOverwrite": "",
+    "deviceStorage": "",
+    "@deviceStorage": {
+        "description": "Refers to files stored on user's device."
+    },
+    "settingsTrueBlackDes": "",
+    "settingsNewEpisodesMarkNewPodcast": "",
+    "settingsPlaybackDes": "",
+    "settingsRequirements": "",
+    "settingsBackupDatabasePlaylists": "",
+    "settingsNewEpisodesUnmarkDes": "",
+    "sleepTimerStart": "",
+    "@sleepTimerStart": {
+        "description": "The timer length is displayed underneath."
+    },
+    "settingsDownloads": "",
+    "settingsBackupDatabaseHistory": "",
+    "settingsBackupDatabase": "",
+    "toastBackupRestoreFailure": "",
+    "subscribed": "",
+    "vpn": "",
+    "welcome": "",
+    "settingsNewEpisodesMarkDes": "",
+    "settingsSTWaitEpisodeEnd": "",
+    "settingsBackupDatabaseBackupFile": "",
+    "skipToPrevious": "",
+    "settingsUseSystemAccentColor": "",
+    "settingsDefaultFilterAndroidAuto": "",
+    "keepAndroidOpen": "",
+    "searchWeb": "",
+    "settingsAutoDownloadOnForbidden": "",
+    "mobileData": "",
+    "settingsPlayerState": "",
+    "settingsAutoDeleteAfterTime": "",
+    "@settingsAutoDeleteAfterTime": {
+        "description": "Settings item, displayed alongide a day count picker."
+    },
+    "settingsInterfaceDes": "",
+    "downloadDate": "",
+    "@downloadDate": {
+        "description": "Download Date sort order"
+    },
+    "downloading": "",
+    "settingsNewEpisodesUnmarkWaitSyncDes": "",
+    "settingsDiscoveryDes": "",
+    "settingsSTWaitEpisodeEndDes": "",
+    "translate": "",
+    "sortBy": "",
+    "yearsCount": "",
+    "settingsDownloadAskOnForbidden": "",
+    "settingsHomeTabName": "",
+    "settingsEpisodeManagement": "",
+    "before": "",
+    "@before": {
+        "description": "Used in a button to select episodes before the selected one(s) on a list. Not used for time"
+    },
+    "settingsBackupDatabaseBackupFileDes": "",
+    "settingsDefaultFilters": "",
+    "settingsRequirementsDes": "",
+    "@settingsRequirementsDes": {
+        "description": "Displayed alongside buttons to pick 'All' or 'Any'."
+    },
+    "haptics": "",
+    "@haptics": {
+        "description": "Haptic Feedback (vibrations)"
+    },
+    "scheduleDisabled": "",
+    "settingsNewEpisodes": "",
+    "settingsHomeTabs": "",
+    "settingsBackupCategoriesDes": "",
+    "settingsBackupPasswordDes": "",
+    "none": "",
+    "@none": {
+        "description": "Indicates that no option was selected among the given options."
+    },
+    "wifi": "",
+    "settingsHomeTabAdd": "",
+    "localEpisodeDescription": "",
+    "@localEpisodeDescription": {
+        "placeholders": {
+            "filePath": {}
+        }
+    },
+    "monthsCount": "",
+    "settingsPlayback": "",
+    "settingsNewEpisodesUnmarkWaitSync": "",
+    "settingsBackupOPMLCategoriesPlainPodcastsDes": "",
+    "settingsFullStop": "",
+    "localFolder": "",
+    "@localFolder": {
+        "description": "Podcast name for episodes imported from audio files on device"
+    },
+    "unsupported": "",
+    "settingsBackupConfirmationSettingsOverwrite": "",
+    "settingsBackupOPMLCategoriesPlainPodcasts": "",
+    "playlistExists": "",
+    "settingsBackupDatabaseCategoriesDes": "",
+    "settingsAutoDownloadNewPodcastDes": "",
+    "settingsLookAndFeel": "",
+    "settingsAutoDeleteAfterPlayed": "",
+    "sleepTimerExpireAt": "",
+    "@sleepTimerExpireAt": {
+        "description": "The time (as in time of day) at which the sleep timer will end."
+    },
+    "settingsMediaControls": "",
+    "settingsNewEpisodesMarkAge": "",
+    "settingsBackupCategoriesImportDes": "",
+    "interaction": "",
+    "@interaction": {
+        "description": "Interaction setting menu section title"
+    },
+    "settingsColors": "",
+    "settingsSearchMode": "",
+    "settingsDefaultFilterAndroidAutoDes": "",
+    "filterType": "",
+    "@filterType": {
+        "description": "To use with different episode filter types. Noun, not verb. Ex: {Downloaded} Filter, {Played} Filter, {Group} Filter...",
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "displayVersion": "",
+    "@displayVersion": {
+        "description": "The version of an episode displayed by default. Used with filterType."
+    },
+    "settingsBackupConfirmationDatabaseReset": "",
+    "settingsLanguage": "",
+    "settingsDownloadsDes": "",
+    "settingsNewEpisodesUnmarkInteractedDes": "",
+    "developerOriginal": "",
+    "settingsBackupDatabasePodcasts": "",
+    "settingsNewEpisodesUnmarkPlayed": "",
+    "searchEngine": "",
+    "settingsAutoDownloadDes": "",
+    "suggestName": "",
+    "deselectAll": "",
+    "settingsAutoDownloadNewPodcast": "",
+    "syncStarted": "",
+    "neverAutoUpdateDes": "",
+    "opmlFile": "",
+    "getStarted": "",
+    "settingsHomeTabNew": "",
+    "networkErrorDNS": "",
+    "@networkErrorDNS": {
+        "description": "Notify the user that the host address couldn't be found."
+    },
+    "sleepTimerWait": "",
+    "settingsNewEpisodesUnmarkPlayedDes": "",
+    "settingsRequirementsAny": "",
+    "searchApi": "",
+    "forward": "",
+    "settingsBackupOPMLCategoriesDes": "",
+    "settingsNewEpisodesMarkUnseenDes": "",
+    "settingsBackupCategories": "",
+    "settingsNewEpisodesUnmarkAge": "",
+    "details": "",
+    "sync": "",
+    "capitalDefault": "",
+    "settingsNewEpisodesUnmark": "",
+    "deletedPodcastDesc": "",
+    "between": "",
+    "@between": {
+        "description": "Used in a button to select episodes between the selected one(s) on a list"
+    },
+    "settingsReset": "",
+    "notificationSubscribing": "",
+    "settingsPauseDownloadOnForbiddenConnectedDes": "",
+    "settingsAutoDownloadOnForbiddenDes": "",
+    "settingsForbiddenDownloadConnectionsDes": "",
+    "random": "",
+    "@random": {
+        "description": "Random sort order"
+    },
+    "settingsNewEpisodesMarkAgeDes": "",
+    "settingsSearchEngine": "",
+    "settingsForbiddenDownloadConnections": "",
+    "selectMode": "",
+    "globallyDisabled": "",
+    "@globallyDisabled": {
+        "description": "Indicates that a granular setting was disabled globally"
+    },
+    "settingsAutoDeleteAfterTimeDes": "",
+    "@settingsAutoDeleteAfterTimeDes": {
+        "description": "Settings item, displayed alongide a day count picker."
+    },
+    "settingsGeneral": "",
+    "settingsMediaControlsDes": "",
+    "settingsNewEpisodesDes": "",
+    "settingsNewEpisodesMarkDuplicateDes": "",
+    "loadAllSelected": "",
+    "@loadAllSelected": {
+        "description": "Tooltip for button that loads all episodes included in a selection."
+    },
+    "aboutDes": "",
+    "settingsNewEpisodesUnmarkAgeDes": "",
+    "disabled": "",
+    "settingsFullStopDes": "",
+    "removeDownload": "",
+    "satellite": "",
+    "settingsNewEpisodesMarkUnseen": "",
+    "sleepTimerWaitFor": "",
+    "@sleepTimerWaitFor": {
+        "description": "The time period the sleep timer will run for."
+    },
+    "syncFinished": "",
+    "settingsAutoSync": "",
+    "toastResetSuccessful": "",
+    "podcastList": "",
+    "settingsSearchApi": "",
+    "scheduleTime": "",
+    "@scheduleTime": {
+        "description": "For example 'Schedule: 21:50 - 06:30'",
+        "placeholders": {
+            "start": {},
+            "end": {}
+        }
+    },
+    "hapticsDes": "",
+    "@hapticsDes": {
+        "description": "Haptic Feedback settings item description"
+    },
+    "settingsDownloadAskOnForbiddenDes": "",
+    "settingsBackupLegacyFileDes": "",
+    "sortOrder": "",
+    "settingsBackupConfirmationSettingsReset": "",
+    "settingsNewEpisodesUnmarkInteracted": "",
+    "settingsManufacturerNotificationLayout": "",
+    "importingOpml": "",
+    "notificationAddingGroups": "",
+    "restartAppForEffect": "",
+    "@restartAppForEffect": {
+        "description": "Notify user that the change will take effect after app restart."
+    },
+    "localFolderDescription": "",
+    "settingsAutoDownload": "",
+    "localizationWeblate": "",
+    "loading": "",
+    "settingsAutoDeleteOldestIfTotalAboveDes": "",
+    "settingsDownloadPositionDes": "",
+    "getStartedDes": "",
+    "settingsLookAndFeelDes": "",
+    "noEpisodesFound": "",
+    "settingsPauseDownloadOnForbiddenConnected": "",
+    "settingsBackupFile": "",
+    "settingsNewEpisodesMarkNewPodcastDes": "",
+    "settingsAutoSyncDes": "",
+    "newPlaylist": "",
+    "after": "",
+    "@after": {
+        "description": "Used in a button to select episodes after the selected one(s) on a list. Not used for time"
+    },
+    "apiSearch": "",
+    "settingsSyncingInterval": "",
+    "settingsBackupLegacyFile": "",
+    "settingsNewEpisodesMark": "",
+    "settingsAutoDeleteOldestIfTotalAbove": "",
+    "@settingsAutoDeleteOldestIfTotalAbove": {
+        "description": "Settings item, displayed alongside a storage size picker. (in 100 MiBs)"
+    },
+    "confirmation": "",
+    "settingsBackupOPMLCategoriesGroupedPodcasts": "",
+    "settingsTrueBlack": "",
+    "searchInstructions": "",
+    "toastRestart": "",
+    "settingsBackupPassword": "",
+    "weeksCount": "",
+    "toastBackupRestoreSuccess": "",
+    "duration": "",
+    "@duration": {
+        "description": "Duration sort order"
+    },
+    "deletedEpisodeDesc": "",
+    "settingsBackupOPMLCategoriesGroupedPodcastsDes": "",
+    "publishDate": "",
+    "@publishDate": {
+        "description": "Publish Date sort order"
+    },
+    "contribute": ""
 }
