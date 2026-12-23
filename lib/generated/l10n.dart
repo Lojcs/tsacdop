@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -125,8 +126,7 @@ class S {
     return Intl.message(
       'After',
       name: 'after',
-      desc:
-          'Used in a button to select episodes after the selected one(s) on a list. Not used for time',
+      desc: 'Used in a button to select episodes after the selected one(s) on a list. Not used for time',
       args: [],
     );
   }
@@ -161,8 +161,7 @@ class S {
     return Intl.message(
       'Before',
       name: 'before',
-      desc:
-          'Used in a button to select episodes before the selected one(s) on a list. Not used for time',
+      desc: 'Used in a button to select episodes before the selected one(s) on a list. Not used for time',
       args: [],
     );
   }
@@ -172,8 +171,7 @@ class S {
     return Intl.message(
       'Between',
       name: 'between',
-      desc:
-          'Used in a button to select episodes between the selected one(s) on a list',
+      desc: 'Used in a button to select episodes between the selected one(s) on a list',
       args: [],
     );
   }
@@ -444,8 +442,7 @@ class S {
     return Intl.message(
       'Display Version',
       name: 'displayVersion',
-      desc:
-          'The version of an episode displayed by default. Used with filterType.',
+      desc: 'The version of an episode displayed by default. Used with filterType.',
       args: [],
     );
   }
@@ -788,8 +785,7 @@ class S {
     return Intl.message(
       '$type Filter',
       name: 'filterType',
-      desc:
-          'To use with different episode filter types. Noun, not verb. Ex: {Downloaded} Filter, {Played} Filter, {Group} Filter...',
+      desc: 'To use with different episode filter types. Noun, not verb. Ex: {Downloaded} Filter, {Played} Filter, {Group} Filter...',
       args: [type],
     );
   }
@@ -859,8 +855,7 @@ class S {
     return Intl.message(
       'Group already exists',
       name: 'groupExisted',
-      desc:
-          'Group name validate in add group dialog. User can\'t add group with same name.',
+      desc: 'Group name validate in add group dialog. User can\'t add group with same name.',
       args: [],
     );
   }
@@ -1962,8 +1957,7 @@ class S {
     return Intl.message(
       'Recover subscribe',
       name: 'recoverSubscribe',
-      desc:
-          'User can recover subscribe podcast after remove it in subscribe history page.',
+      desc: 'User can recover subscribe podcast after remove it in subscribe history page.',
       args: [],
     );
   }
@@ -2329,8 +2323,7 @@ class S {
     return Intl.message(
       'Limit downloads storage',
       name: 'settingsAutoDeleteOldestIfTotalAbove',
-      desc:
-          'Settings item, displayed alongside a storage size picker. (in 100 MiBs)',
+      desc: 'Settings item, displayed alongside a storage size picker. (in 100 MiBs)',
       args: [],
     );
   }
@@ -2800,8 +2793,7 @@ class S {
     return Intl.message(
       'Reenable "Discover Features"',
       name: 'settingsDiscovery',
-      desc:
-          'Reset feature discovery state. User tap it and restart app, will see features tutorial again.',
+      desc: 'Reset feature discovery state. User tap it and restart app, will see features tutorial again.',
       args: [],
     );
   }
@@ -4041,8 +4033,7 @@ class S {
     return Intl.message(
       'Last time $time',
       name: 'timeLastPlayed',
-      desc:
-          'Show last time stop position  in player when a episode have been played.',
+      desc: 'Show last time stop position  in player when a episode have been played.',
       args: [time],
     );
   }
@@ -4092,8 +4083,7 @@ class S {
     return Intl.message(
       'Discovery feature reenabled, please reopen the app',
       name: 'toastDiscovery',
-      desc:
-          'Toast displayed when user tap Discovery Features Again in settings page.',
+      desc: 'Toast displayed when user tap Discovery Features Again in settings page.',
       args: [],
     );
   }
