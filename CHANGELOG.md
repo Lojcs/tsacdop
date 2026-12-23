@@ -1,5 +1,11 @@
 # Tsacdop-Fork Changelog
 
+## Unreleased
+
+### Bugfixes
+* Missing media notification and background playback in German and Czech.
+* Blank labels for untranslated strings.
+
 ## 0.10.3
 Release date 2026/11/12
 
