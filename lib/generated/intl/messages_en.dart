@@ -545,10 +545,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingsAutoDeleteOldestIfTotalAbove":
         MessageLookupByLibrary.simpleMessage("Limit downloads storage"),
-    "settingsAutoDeleteOldestIfTotalAboveDes":
-        MessageLookupByLibrary.simpleMessage(
-          "If total size of audio downloads exceeds this, the oldest downloads will be deleted.",
-        ),
+    "settingsAutoDeleteOldestIfTotalAboveDes": MessageLookupByLibrary.simpleMessage(
+      "If total size of audio downloads exceeds this, the oldest downloads will be deleted.",
+    ),
     "settingsAutoDownload": MessageLookupByLibrary.simpleMessage(
       "Global auto download",
     ),
@@ -598,10 +597,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Are you sure you want to overwrite the current settings in the selected categories?",
         ),
-    "settingsBackupConfirmationSettingsReset":
-        MessageLookupByLibrary.simpleMessage(
-          "Are you sure you want to reset settings in the selected categories to default?",
-        ),
+    "settingsBackupConfirmationSettingsReset": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to reset settings in the selected categories to default?",
+    ),
     "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage("Database"),
     "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage(
       "Database file",
@@ -725,10 +723,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingsForbiddenDownloadConnections":
         MessageLookupByLibrary.simpleMessage("Forbidden download connections"),
-    "settingsForbiddenDownloadConnectionsDes":
-        MessageLookupByLibrary.simpleMessage(
-          "Downloads will be forbidden on selected connections based on the rules above.",
-        ),
+    "settingsForbiddenDownloadConnectionsDes": MessageLookupByLibrary.simpleMessage(
+      "Downloads will be forbidden on selected connections based on the rules above.",
+    ),
     "settingsFullStop": MessageLookupByLibrary.simpleMessage("Full stop"),
     "settingsFullStopDes": MessageLookupByLibrary.simpleMessage(
       "Kill the app when stop is pressed.",

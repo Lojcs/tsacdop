@@ -84,10 +84,12 @@ class DownloadState extends ChangeNotifier {
   }
 
   void _listenToUpdates() {
-    _taskUpdateSubscription = downloader.updates.listen(_taskUpdateListener);
-    _taskRecordSubscription = downloader.database.updates.listen(
-      _taskRecordListener,
-    );
+    try {
+      _taskUpdateSubscription = downloader.updates.listen(_taskUpdateListener);
+      _taskRecordSubscription = downloader.database.updates.listen(
+        _taskRecordListener,
+      );
+    } on StateError catch (_) {}
   }
 
   Future<void> _taskUpdateListener(TaskUpdate update) async {
@@ -97,6 +99,9 @@ class DownloadState extends ChangeNotifier {
       task = ongoingEpisodeTasks[episodeId]!;
     } else {
       task = .fromDownloadTask(update.task as DownloadTask);
+      if (!background) {
+        await _episodeState.cacheEpisodes([episodeId]);
+      }
     }
     switch (update) {
       case TaskStatusUpdate _:

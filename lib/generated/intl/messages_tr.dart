@@ -556,10 +556,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "İndirilenler depolamasını sınırla",
         ),
-    "settingsAutoDeleteOldestIfTotalAboveDes":
-        MessageLookupByLibrary.simpleMessage(
-          "İndirilen ses dosyalarının toplam büyüklüğü bunu aşıyorsa, en eski indirilenler silinecektir.",
-        ),
+    "settingsAutoDeleteOldestIfTotalAboveDes": MessageLookupByLibrary.simpleMessage(
+      "İndirilen ses dosyalarının toplam büyüklüğü bunu aşıyorsa, en eski indirilenler silinecektir.",
+    ),
     "settingsAutoDownload": MessageLookupByLibrary.simpleMessage(
       "Küresel otomatik indirme",
     ),
@@ -601,18 +600,16 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Seçili veritabanı kategorilerini silmek ve yedekleme ile değiştirmek istediğinizden emin misiniz?",
         ),
-    "settingsBackupConfirmationDatabaseReset":
-        MessageLookupByLibrary.simpleMessage(
-          "Seçili veritabanı kategorilerini sıfırlamak istediğinizden emin misiniz?",
-        ),
+    "settingsBackupConfirmationDatabaseReset": MessageLookupByLibrary.simpleMessage(
+      "Seçili veritabanı kategorilerini sıfırlamak istediğinizden emin misiniz?",
+    ),
     "settingsBackupConfirmationSettingsOverwrite":
         MessageLookupByLibrary.simpleMessage(
           "Seçili kategorilerdeki mevcut ayarların üzerine yazmak istediğinizden emin misiniz?",
         ),
-    "settingsBackupConfirmationSettingsReset":
-        MessageLookupByLibrary.simpleMessage(
-          "Seçili kategorilerdeki ayarları varsayılanlara sıfırlamak istediğinizden emin misiniz?",
-        ),
+    "settingsBackupConfirmationSettingsReset": MessageLookupByLibrary.simpleMessage(
+      "Seçili kategorilerdeki ayarları varsayılanlara sıfırlamak istediğinizden emin misiniz?",
+    ),
     "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage(
       "Veritabanı",
     ),
@@ -738,10 +735,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingsForbiddenDownloadConnections":
         MessageLookupByLibrary.simpleMessage("Yasaklı indirme bağlantıları"),
-    "settingsForbiddenDownloadConnectionsDes":
-        MessageLookupByLibrary.simpleMessage(
-          "İndirmeler seçili bağlanılarda yukarıdaki kurallara göre yasaklanacaktır.",
-        ),
+    "settingsForbiddenDownloadConnectionsDes": MessageLookupByLibrary.simpleMessage(
+      "İndirmeler seçili bağlanılarda yukarıdaki kurallara göre yasaklanacaktır.",
+    ),
     "settingsFullStop": MessageLookupByLibrary.simpleMessage("Tamamen dur"),
     "settingsFullStopDes": MessageLookupByLibrary.simpleMessage(
       "Dur\'a basıldığında uygulamayı öldür.",
