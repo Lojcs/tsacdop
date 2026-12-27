@@ -1,0 +1,10 @@
+### Bugfixes
+* @simon-birkholz - Missing media notification, missing text in menus, background playback not working in many languages.
+* Episode detail download button.
+* Downloaded files overwriting each other.
+* Auto remove downloads not working.
+
+### Translations
+* German - Simon Birkholz
+
+Check out https://github.com/Lojcs/tsacdop/blob/v0.10.4/CHANGELOG.md for full changelog.

@@ -20,86 +20,86 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'zh_Hans';
 
-  static String m2(groupName, count) =>
+  static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', other: '${groupName}分组${count}集节目添加到播放列表')}";
 
-  static String m3(count) =>
+  static String m1(count) =>
       "${Intl.plural(count, zero: '', other: '${count}集节目添加到播放列表')}";
 
-  static String m4(count) =>
+  static String m2(count) =>
       "${Intl.plural(count, zero: '今天', other: '${count}天前')}";
 
-  static String m5(count) =>
+  static String m3(count) =>
       "${Intl.plural(count, zero: '从不', other: '${count}天')}";
 
-  static String m6(count) => "${Intl.plural(count, zero: '', other: '节目')}";
+  static String m4(count) => "${Intl.plural(count, zero: '', other: '节目')}";
 
-  static String m7(time) => "自${time}";
+  static String m6(time) => "自${time}";
 
   static String m8(count) => "${Intl.plural(count, zero: '分组', other: '分组')}";
 
-  static String m0(host) => "平台 ${host}";
-
-  static String m9(count) =>
-      "${Intl.plural(count, zero: '刚刚', other: '${count}小时前')}";
+  static String m9(host) => "平台 ${host}";
 
   static String m10(count) =>
+      "${Intl.plural(count, zero: '刚刚', other: '${count}小时前')}";
+
+  static String m11(count) =>
       "${Intl.plural(count, zero: '0小时', other: '${count} 小时')}";
 
-  static String m11(service) => "绑定 ${service}";
+  static String m12(service) => "绑定 ${service}";
 
-  static String m1(userName) => "使用${userName}登入";
+  static String m14(userName) => "使用${userName}登入";
 
-  static String m12(count) =>
+  static String m15(count) =>
       "${Intl.plural(count, zero: '刚刚', other: '${count}分钟前')}";
 
-  static String m13(count) =>
+  static String m16(count) =>
       "${Intl.plural(count, zero: '0分钟', other: '${count}分钟')}";
 
-  static String m14(title) => "获取数据 ${title}";
+  static String m30(title) => "获取数据 ${title}";
 
-  static String m15(title) => "订阅失败，网络错误 ${title}";
+  static String m31(title) => "订阅失败，网络错误 ${title}";
 
-  static String m16(title) => "订阅 ${title}";
+  static String m18(title) => "订阅 ${title}";
 
-  static String m17(title) => "订阅失败，播客已存在 ${title}";
+  static String m19(title) => "订阅失败，播客已存在 ${title}";
 
-  static String m18(title) => "订阅成功 ${title}";
+  static String m20(title) => "订阅成功 ${title}";
 
-  static String m19(title) => "更新 ${title}";
+  static String m21(title) => "更新 ${title}";
 
-  static String m20(title) => "更新失败 ${title}";
+  static String m22(title) => "更新失败 ${title}";
 
-  static String m21(count) => "${Intl.plural(count, zero: '', other: '播客')}";
+  static String m23(count) => "${Intl.plural(count, zero: '', other: '播客')}";
 
-  static String m22(date) => "${date}上线";
+  static String m24(date) => "${date}上线";
 
-  static String m23(date) => "${date}移除";
+  static String m25(date) => "${date}移除";
 
-  static String m24(count) =>
+  static String m26(count) =>
       "${Intl.plural(count, zero: '0 秒', other: '${count} 秒')}";
 
-  static String m25(count) =>
+  static String m27(count) =>
       "${Intl.plural(count, zero: '刚刚', other: '${count}秒前')}";
 
-  static String m26(count) => "已选择 ${count} 项";
+  static String m28(count) => "已选择 ${count} 项";
 
-  static String m27(time) => "上次播放${time}";
+  static String m29(time) => "上次播放${time}";
 
-  static String m28(time) => "剩余 ${time}";
+  static String m32(time) => "剩余 ${time}";
 
-  static String m29(time) => "到${time}";
+  static String m33(time) => "到${time}";
 
-  static String m30(count) =>
+  static String m34(count) =>
       "${Intl.plural(count, zero: '未有更新', other: '更新 ${count} 集节目')}";
 
-  static String m31(version) => "版本：${version}";
+  static String m35(version) => "版本：${version}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "add": MessageLookupByLibrary.simpleMessage("订阅"),
-    "addEpisodeGroup": m2,
-    "addNewEpisodeAll": m3,
+    "addEpisodeGroup": m0,
+    "addNewEpisodeAll": m1,
     "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage("添加更新节目到播放列表"),
     "addSomeGroups": MessageLookupByLibrary.simpleMessage("请添加分组"),
     "all": MessageLookupByLibrary.simpleMessage("全部"),
@@ -119,8 +119,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm": MessageLookupByLibrary.simpleMessage("确认"),
     "createNewPlaylist": MessageLookupByLibrary.simpleMessage("创建播放列表"),
     "darkMode": MessageLookupByLibrary.simpleMessage("夜晚模式"),
-    "daysAgo": m4,
-    "daysCount": m5,
+    "daysAgo": m2,
+    "daysCount": m3,
     "defaultQueueReminder": MessageLookupByLibrary.simpleMessage(
       "此为默认播放列表，无法删除。",
     ),
@@ -138,7 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "downloaded": MessageLookupByLibrary.simpleMessage("已下载"),
     "editGroupName": MessageLookupByLibrary.simpleMessage("修改组名"),
     "endOfEpisode": MessageLookupByLibrary.simpleMessage("节目结束"),
-    "episode": m6,
+    "episode": m4,
     "fastForward": MessageLookupByLibrary.simpleMessage("快进"),
     "fastRewind": MessageLookupByLibrary.simpleMessage("快退"),
     "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage("点击修改分组"),
@@ -190,7 +190,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "filter": MessageLookupByLibrary.simpleMessage("过滤"),
     "fontStyle": MessageLookupByLibrary.simpleMessage("字体风格"),
     "fonts": MessageLookupByLibrary.simpleMessage("字体"),
-    "from": m7,
+    "from": m6,
     "goodNight": MessageLookupByLibrary.simpleMessage("晚安"),
     "gpodderLoginDes": MessageLookupByLibrary.simpleMessage(
       "恭喜！您已经成功绑定 gpodder.net 账号，Tsacdop 将会自动同步您的订阅到 gpodder.net 账户。",
@@ -215,11 +215,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "导入OPML",
     ),
     "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage("全部刷新"),
-    "hostedOn": m0,
-    "hoursAgo": m9,
-    "hoursCount": m10,
+    "hostedOn": m9,
+    "hoursAgo": m10,
+    "hoursCount": m11,
     "import": MessageLookupByLibrary.simpleMessage("导入"),
-    "intergateWith": m11,
+    "intergateWith": m12,
     "introFourthPage": MessageLookupByLibrary.simpleMessage("您可以长按节目打开快捷菜单。"),
     "introSecondPage": MessageLookupByLibrary.simpleMessage(
       "您可以通过搜索订阅播客，也可以直接导入OPML文件。",
@@ -235,7 +235,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "listen": MessageLookupByLibrary.simpleMessage("收听"),
     "listened": MessageLookupByLibrary.simpleMessage("已收听"),
     "loadMore": MessageLookupByLibrary.simpleMessage("加载更多"),
-    "loggedInAs": m1,
+    "loggedInAs": m14,
     "login": MessageLookupByLibrary.simpleMessage("登入"),
     "loginFailed": MessageLookupByLibrary.simpleMessage("登入失败"),
     "logout": MessageLookupByLibrary.simpleMessage("注销"),
@@ -251,8 +251,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuMarkAllListened": MessageLookupByLibrary.simpleMessage("标记所有已收听"),
     "menuViewRSS": MessageLookupByLibrary.simpleMessage("查看 RSS"),
     "menuVisitSite": MessageLookupByLibrary.simpleMessage("访问网站"),
-    "minsAgo": m12,
-    "minsCount": m13,
+    "minsAgo": m15,
+    "minsCount": m16,
     "network": MessageLookupByLibrary.simpleMessage("网络"),
     "neverAutoUpdate": MessageLookupByLibrary.simpleMessage("无需自动更新"),
     "newGroup": MessageLookupByLibrary.simpleMessage("创建分组"),
@@ -260,13 +260,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "next": MessageLookupByLibrary.simpleMessage("下一步"),
     "noPodcastGroup": MessageLookupByLibrary.simpleMessage("分组无播客"),
     "noShownote": MessageLookupByLibrary.simpleMessage("节目简介暂未收到。"),
-    "notificaitonFatch": m14,
-    "notificationNetworkError": m15,
-    "notificationSubscribe": m16,
-    "notificationSubscribeExisted": m17,
-    "notificationSuccess": m18,
-    "notificationUpdate": m19,
-    "notificationUpdateError": m20,
+    "notificaitonFatch": m30,
+    "notificationNetworkError": m31,
+    "notificationSubscribe": m18,
+    "notificationSubscribeExisted": m19,
+    "notificationSuccess": m20,
+    "notificationUpdate": m21,
+    "notificationUpdateError": m22,
     "oldestFirst": MessageLookupByLibrary.simpleMessage("由旧到新"),
     "passwdRequired": MessageLookupByLibrary.simpleMessage("密码为空"),
     "password": MessageLookupByLibrary.simpleMessage("密码"),
@@ -283,7 +283,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playlistNameEmpty": MessageLookupByLibrary.simpleMessage("播放列表名为空"),
     "playlists": MessageLookupByLibrary.simpleMessage("播放列表"),
     "plugins": MessageLookupByLibrary.simpleMessage("插件"),
-    "podcast": m21,
+    "podcast": m23,
     "podcastSubscribed": MessageLookupByLibrary.simpleMessage("播客已订阅"),
     "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage("下载节目"),
     "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage("添加到播放列表"),
@@ -291,7 +291,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage("设置为已收听"),
     "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage("播放节目"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("隐私条款"),
-    "published": m22,
+    "published": m24,
     "publishedDaily": MessageLookupByLibrary.simpleMessage("每日更新"),
     "publishedMonthly": MessageLookupByLibrary.simpleMessage("每月更新"),
     "publishedWeekly": MessageLookupByLibrary.simpleMessage("每周更新"),
@@ -304,7 +304,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "removeConfirm": MessageLookupByLibrary.simpleMessage("取消订阅"),
     "removeNewMark": MessageLookupByLibrary.simpleMessage("移除New标记"),
     "removePodcastDes": MessageLookupByLibrary.simpleMessage("您确认要取消订阅吗？"),
-    "removedAt": m23,
+    "removedAt": m25,
     "save": MessageLookupByLibrary.simpleMessage("保存"),
     "schedule": MessageLookupByLibrary.simpleMessage("定时"),
     "search": MessageLookupByLibrary.simpleMessage("搜索"),
@@ -312,9 +312,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "searchHelper": MessageLookupByLibrary.simpleMessage("请输入播客名，关键字或者RSS链接。"),
     "searchInvalidRss": MessageLookupByLibrary.simpleMessage("RSS 链接错误"),
     "searchPodcast": MessageLookupByLibrary.simpleMessage("搜索播客"),
-    "secCount": m24,
-    "secondsAgo": m25,
-    "selected": m26,
+    "secCount": m26,
+    "secondsAgo": m27,
+    "selected": m28,
     "settingStorage": MessageLookupByLibrary.simpleMessage("储存空间"),
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
     "settingsAccentColor": MessageLookupByLibrary.simpleMessage("次要颜色"),
@@ -403,9 +403,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscribeExportDes": MessageLookupByLibrary.simpleMessage("导出 OPML 文件"),
     "syncNow": MessageLookupByLibrary.simpleMessage("立即同步"),
     "systemDefault": MessageLookupByLibrary.simpleMessage("系统默认"),
-    "timeLastPlayed": m27,
-    "timeLeft": m28,
-    "to": m29,
+    "timeLastPlayed": m29,
+    "timeLeft": m32,
+    "to": m33,
     "toastAddPlaylist": MessageLookupByLibrary.simpleMessage("添加到播放列表"),
     "toastDiscovery": MessageLookupByLibrary.simpleMessage("重启应用后可查看"),
     "toastFileError": MessageLookupByLibrary.simpleMessage("文件错误，导入失败"),
@@ -430,10 +430,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "unlike": MessageLookupByLibrary.simpleMessage("取消喜欢"),
     "unliked": MessageLookupByLibrary.simpleMessage("从收藏移除"),
     "updateDate": MessageLookupByLibrary.simpleMessage("更新日期"),
-    "updateEpisodesCount": m30,
+    "updateEpisodesCount": m34,
     "updateFailed": MessageLookupByLibrary.simpleMessage("更新失败"),
     "username": MessageLookupByLibrary.simpleMessage("用户名"),
     "usernameRequired": MessageLookupByLibrary.simpleMessage("用户名为空"),
-    "version": m31,
+    "version": m35,
   };
 }

@@ -20,90 +20,90 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'el';
 
-  static String m2(groupName, count) =>
+  static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', one: '${count} επεισόδιο προστέθηκε στη λίστα ${groupName}', other: '${count} επεισόδια προστέθηκαν στη λίστα ${groupName}\n')}";
 
-  static String m3(count) =>
+  static String m1(count) =>
       "${Intl.plural(count, zero: '', one: '${count} επεισόδιο προστέθηκε στη λίστα', other: '${count} επεισόδια προστέθηκαν στη λίστα')}";
 
-  static String m4(count) =>
+  static String m2(count) =>
       "${Intl.plural(count, zero: 'Σήμερα', one: '${count} μέρα πριν', other: '${count} μέρες πριν')}";
 
-  static String m5(count) =>
+  static String m3(count) =>
       "${Intl.plural(count, zero: 'Ποτέ', one: '${count} μέρα', other: '${count} μέρες')}";
 
-  static String m6(count) =>
+  static String m4(count) =>
       "${Intl.plural(count, zero: '', one: 'Επεισόδιο', other: 'Επεισόδια')}";
 
-  static String m7(time) => "Μέχρι ${time}";
+  static String m6(time) => "Μέχρι ${time}";
 
   static String m8(count) =>
       "${Intl.plural(count, zero: 'Ομάδα', one: 'Ομάδα', other: 'Ομάδες')}";
 
-  static String m0(host) => "Φιλοξενούμενο στο ${host}";
-
-  static String m9(count) =>
-      "${Intl.plural(count, zero: 'Αυτή την ώρα', one: '${count} ώρα πριν', other: '${count} ώρες πριν')}";
+  static String m9(host) => "Φιλοξενούμενο στο ${host}";
 
   static String m10(count) =>
+      "${Intl.plural(count, zero: 'Αυτή την ώρα', one: '${count} ώρα πριν', other: '${count} ώρες πριν')}";
+
+  static String m11(count) =>
       "${Intl.plural(count, zero: '0 ώρες', one: '${count} ώρα', other: '${count} ώρες')}";
 
-  static String m11(service) => "Ενσωμάτωση με ${service}";
+  static String m12(service) => "Ενσωμάτωση με ${service}";
 
-  static String m1(userName) => "Συνδεδεμένος/η ως ${userName}";
+  static String m14(userName) => "Συνδεδεμένος/η ως ${userName}";
 
-  static String m12(count) =>
+  static String m15(count) =>
       "${Intl.plural(count, zero: 'Μόλις τώρα', one: '${count} λεπτό πριν', other: '${count} λεπτά πριν')}";
 
-  static String m13(count) =>
+  static String m16(count) =>
       "${Intl.plural(count, zero: '0 λεπτά', one: '${count} λεπτό', other: '${count} λεπτά')}";
 
-  static String m14(title) => "Λήψη δεδομένων ${title}";
+  static String m30(title) => "Λήψη δεδομένων ${title}";
 
-  static String m15(title) => "Η εγγραφή επέτυχε, σφάλμα δικτύου ${title}";
+  static String m31(title) => "Η εγγραφή επέτυχε, σφάλμα δικτύου ${title}";
 
-  static String m16(title) => "Εγγραφή ${title}";
+  static String m18(title) => "Εγγραφή ${title}";
 
-  static String m17(title) =>
+  static String m19(title) =>
       "Η εγγραφή επέτυχε, το podcast υπάρχει ήδη ${title}";
 
-  static String m18(title) => "Επιτυχημένη εγγραφή ${title}";
+  static String m20(title) => "Επιτυχημένη εγγραφή ${title}";
 
-  static String m19(title) => "Ενημέρωση ${title} ";
+  static String m21(title) => "Ενημέρωση ${title} ";
 
-  static String m20(title) => "Σφάλμα ενημέρωσης ${title}";
+  static String m22(title) => "Σφάλμα ενημέρωσης ${title}";
 
-  static String m21(count) =>
+  static String m23(count) =>
       "${Intl.plural(count, zero: '', one: 'Podcast', other: 'Podcast')}";
 
-  static String m22(date) => "Δημοσιεύτηκε στις ${date}";
+  static String m24(date) => "Δημοσιεύτηκε στις ${date}";
 
-  static String m23(date) => "Αφαιρέθηκε  στις ${date}";
+  static String m25(date) => "Αφαιρέθηκε  στις ${date}";
 
-  static String m24(count) =>
+  static String m26(count) =>
       "${Intl.plural(count, zero: '0 δευτ.', one: '${count} δευτ.', other: '${count} δευτ.')}";
 
-  static String m25(count) =>
+  static String m27(count) =>
       "${Intl.plural(count, zero: 'Μόλις τώρα', one: '${count} δευτερόλεπτο πριν', other: '${count} δευτερόλεπτα πριν')}";
 
-  static String m26(count) => "${count} επιλεγμένα";
+  static String m28(count) => "${count} επιλεγμένα";
 
-  static String m27(time) => "Τελευταίος χρόνος ${time}";
+  static String m29(time) => "Τελευταίος χρόνος ${time}";
 
-  static String m28(time) => "${time} Απομένει";
+  static String m32(time) => "${time} Απομένει";
 
-  static String m29(time) => "Από ${time}";
+  static String m33(time) => "Από ${time}";
 
-  static String m30(count) =>
+  static String m34(count) =>
       "${Intl.plural(count, zero: 'Καμία ενημέρωση', one: 'Ενημερώθηκε ${count} επεισόδιο', other: 'Ενημερώθηκαν ${count} επεισόδια')}";
 
-  static String m31(version) => "Έκδοση: ${version}";
+  static String m35(version) => "Έκδοση: ${version}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "add": MessageLookupByLibrary.simpleMessage("Προσθήκη"),
-    "addEpisodeGroup": m2,
-    "addNewEpisodeAll": m3,
+    "addEpisodeGroup": m0,
+    "addNewEpisodeAll": m1,
     "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage(
       "Προσθήκη νέων επεισοδίων σε λίστα",
     ),
@@ -131,8 +131,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm": MessageLookupByLibrary.simpleMessage("ΕΠΙΒΕΒΑΙΩΣΗ"),
     "createNewPlaylist": MessageLookupByLibrary.simpleMessage("Νέα λίστα"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Σκοτεινό θέμα"),
-    "daysAgo": m4,
-    "daysCount": m5,
+    "daysAgo": m2,
+    "daysCount": m3,
     "defaultQueueReminder": MessageLookupByLibrary.simpleMessage(
       "Αυτή είναι η προκαθορισμένη ουρά, δεν μπορεί να αφαιρεθεί.",
     ),
@@ -156,7 +156,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Επεξεργασία ονόματος ομάδας",
     ),
     "endOfEpisode": MessageLookupByLibrary.simpleMessage("Τέλος επεισοδίου"),
-    "episode": m6,
+    "episode": m4,
     "fastForward": MessageLookupByLibrary.simpleMessage(
       "Γρήγορο γύρισμα μπροστά",
     ),
@@ -226,7 +226,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "filter": MessageLookupByLibrary.simpleMessage("Φίλτρο"),
     "fontStyle": MessageLookupByLibrary.simpleMessage("Στιλ γραμματοσειράς"),
     "fonts": MessageLookupByLibrary.simpleMessage("Γραμματοσειρές"),
-    "from": m7,
+    "from": m6,
     "goodNight": MessageLookupByLibrary.simpleMessage("Καληνύχτα"),
     "gpodderLoginDes": MessageLookupByLibrary.simpleMessage(
       "Συγχαρητήρια! Έχετε συνδέσει το gpodder.net λογαριασμό σας με επιτυχία. Το Tsacdop θα συγχρονίσει αυτόματα τις εγγραφές στη συσκευή σας με το gpodder.net λογαριασμό σας.",
@@ -259,11 +259,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage(
       "Ανανέωση όλων",
     ),
-    "hostedOn": m0,
-    "hoursAgo": m9,
-    "hoursCount": m10,
+    "hostedOn": m9,
+    "hoursAgo": m10,
+    "hoursCount": m11,
     "import": MessageLookupByLibrary.simpleMessage("Εισαγωγή"),
-    "intergateWith": m11,
+    "intergateWith": m12,
     "introFourthPage": MessageLookupByLibrary.simpleMessage(
       "Πάτα παρατεταμένα στο επεισόδιο για γρήγορες ενέργειες.",
     ),
@@ -285,7 +285,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "listen": MessageLookupByLibrary.simpleMessage("Άκουσε"),
     "listened": MessageLookupByLibrary.simpleMessage("Ακουσμένο"),
     "loadMore": MessageLookupByLibrary.simpleMessage("Περισσότερα"),
-    "loggedInAs": m1,
+    "loggedInAs": m14,
     "login": MessageLookupByLibrary.simpleMessage("Σύνδεση"),
     "loginFailed": MessageLookupByLibrary.simpleMessage("Αποτυχία σύνδεσης"),
     "logout": MessageLookupByLibrary.simpleMessage("Αποσύνδεση"),
@@ -309,8 +309,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "menuViewRSS": MessageLookupByLibrary.simpleMessage("Επίσκεψη RSS feed"),
     "menuVisitSite": MessageLookupByLibrary.simpleMessage("Επίσκεψη Ιστοτόπου"),
-    "minsAgo": m12,
-    "minsCount": m13,
+    "minsAgo": m15,
+    "minsCount": m16,
     "network": MessageLookupByLibrary.simpleMessage("Δίκτυο"),
     "neverAutoUpdate": MessageLookupByLibrary.simpleMessage(
       "Απενεργοποίηση αυτόματων ενημερώσεων",
@@ -324,13 +324,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "noShownote": MessageLookupByLibrary.simpleMessage(
       "Δεν υπάρχουν διαθέσιμες σημειώσεις σόου για αυτό το επεισόδιο.",
     ),
-    "notificaitonFatch": m14,
-    "notificationNetworkError": m15,
-    "notificationSubscribe": m16,
-    "notificationSubscribeExisted": m17,
-    "notificationSuccess": m18,
-    "notificationUpdate": m19,
-    "notificationUpdateError": m20,
+    "notificaitonFatch": m30,
+    "notificationNetworkError": m31,
+    "notificationSubscribe": m18,
+    "notificationSubscribeExisted": m19,
+    "notificationSuccess": m20,
+    "notificationUpdate": m21,
+    "notificationUpdateError": m22,
     "oldestFirst": MessageLookupByLibrary.simpleMessage("Παλιότερα πρώτα"),
     "passwdRequired": MessageLookupByLibrary.simpleMessage(
       "Ο κωδικός πρόσβασης είναι υποχρεωτικός",
@@ -353,7 +353,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "playlists": MessageLookupByLibrary.simpleMessage("Λίστες"),
     "plugins": MessageLookupByLibrary.simpleMessage("Πρόσθετα"),
-    "podcast": m21,
+    "podcast": m23,
     "podcastSubscribed": MessageLookupByLibrary.simpleMessage(
       "Podcast εγγράφη",
     ),
@@ -375,7 +375,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Πολιτική Απορρήτου ",
     ),
-    "published": m22,
+    "published": m24,
     "publishedDaily": MessageLookupByLibrary.simpleMessage(
       "Δημοσίευεται καθημερινά",
     ),
@@ -406,7 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "removePodcastDes": MessageLookupByLibrary.simpleMessage(
       "Είσαι σίγουρος/η πως θες να καταργήσεις την εγγραφή σου; ",
     ),
-    "removedAt": m23,
+    "removedAt": m25,
     "save": MessageLookupByLibrary.simpleMessage("Αποθήκευση"),
     "schedule": MessageLookupByLibrary.simpleMessage("Πρόγραμμα"),
     "search": MessageLookupByLibrary.simpleMessage("Αναζήτηση"),
@@ -420,9 +420,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Εσφαλμένος σύνδεσμος RSS",
     ),
     "searchPodcast": MessageLookupByLibrary.simpleMessage("Αναζήτηση podcast"),
-    "secCount": m24,
-    "secondsAgo": m25,
-    "selected": m26,
+    "secCount": m26,
+    "secondsAgo": m27,
+    "selected": m28,
     "settingStorage": MessageLookupByLibrary.simpleMessage("Χώρος αποθήκευσης"),
     "settings": MessageLookupByLibrary.simpleMessage("Ρυθμίσεις"),
     "settingsAccentColor": MessageLookupByLibrary.simpleMessage(
@@ -599,9 +599,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "systemDefault": MessageLookupByLibrary.simpleMessage(
       "Προεπιλογή συστήματος",
     ),
-    "timeLastPlayed": m27,
-    "timeLeft": m28,
-    "to": m29,
+    "timeLastPlayed": m29,
+    "timeLeft": m32,
+    "to": m33,
     "toastAddPlaylist": MessageLookupByLibrary.simpleMessage(
       "Προστέθηκε στη λίστα",
     ),
@@ -652,7 +652,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Τα επεισόδιο αφαιρέθηκε από τα αγαπημένα",
     ),
     "updateDate": MessageLookupByLibrary.simpleMessage("Ημερομηνία ενημέρωσης"),
-    "updateEpisodesCount": m30,
+    "updateEpisodesCount": m34,
     "updateFailed": MessageLookupByLibrary.simpleMessage(
       "Ενημέρωση ανεπιτυχείς, σφάλμα δικτύου",
     ),
@@ -660,6 +660,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "usernameRequired": MessageLookupByLibrary.simpleMessage(
       "Το όνομα χρήστη είναι υποχρεωτικό",
     ),
-    "version": m31,
+    "version": m35,
   };
 }

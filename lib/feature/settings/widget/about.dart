@@ -7,7 +7,7 @@ import 'settings_widgets.dart';
 import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/custom_widget.dart';
 
-const String version = '0.10.3';
+const String version = '0.10.4';
 
 class AboutApp extends StatelessWidget {
   const AboutApp({super.key});
@@ -189,6 +189,7 @@ class AboutApp extends StatelessWidget {
             _translatorInfo(context, name: 'Joel Israel', flag: 'es-mx'),
             _translatorInfo(context, name: 'ppp', flag: 'fr'),
             _translatorInfo(context, name: 'mondstern', flag: 'de'),
+            _translatorInfo(context, name: 'Simon Birkholz', flag: 'de'),
             _translatorInfo(context, name: 'Edoardo Maria Elidoro', flag: 'it'),
             _translatorInfo(context, name: 'Bruno Pinheiro', flag: 'pt'),
             _translatorInfo(context, name: 'Sergio Marques', flag: 'pt'),

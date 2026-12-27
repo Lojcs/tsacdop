@@ -1,10 +1,21 @@
 # Tsacdop-Fork Changelog
 
-## Unreleased
+### Bugfixes
+## 0.10.4
+Release date 2026/12/??
 
 ### Bugfixes
-* Missing media notification and background playback in German and Czech.
-* Blank labels for untranslated strings.
+* @simon-birkholz - Missing media notification, missing text in menus, background playback not working in many languages; caused by blank labels used for missing strings.
+* Episode detail download button.
+* Downloaded files overwriting each other.
+* Auto remove downloads not working.
+* Race conditions.
+
+# Other
+* Prevented seeking to the very end of an episode.
+
+### Translations
+* German - Simon Birkholz
 
 ## 0.10.3
 Release date 2026/11/12

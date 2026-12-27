@@ -20,90 +20,90 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'it';
 
-  static String m2(groupName, count) =>
+  static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', one: '${count} episodio di ${groupName} aggiunto alla playlist', other: '${count} episodi di ${groupName} aggiunti alla playlist')}";
 
-  static String m3(count) =>
+  static String m1(count) =>
       "${Intl.plural(count, zero: '', one: '${count} episodio aggiunto alla playlist', other: '${count} episodi aggiunti alla playlist')}";
 
-  static String m4(count) =>
+  static String m2(count) =>
       "${Intl.plural(count, zero: 'Oggi', one: '${count} giorno fa', other: '${count} giorni fa')}";
 
-  static String m5(count) =>
+  static String m3(count) =>
       "${Intl.plural(count, zero: 'Mai', one: '${count} giorno', other: '${count} giorni')}";
 
-  static String m6(count) =>
+  static String m4(count) =>
       "${Intl.plural(count, zero: '', one: 'Episodio', other: 'Episodi')}";
 
-  static String m7(time) => "Da ${time}";
+  static String m6(time) => "Da ${time}";
 
   static String m8(count) =>
       "${Intl.plural(count, zero: 'Gruppi', one: 'Gruppo', other: 'Gruppi')}";
 
-  static String m0(host) => "Hostato da ${host}";
-
-  static String m9(count) =>
-      "${Intl.plural(count, zero: 'Meno di un\'ora fa', one: '${count} ora fa', other: '${count} ore fa')}";
+  static String m9(host) => "Hostato da ${host}";
 
   static String m10(count) =>
+      "${Intl.plural(count, zero: 'Meno di un\'ora fa', one: '${count} ora fa', other: '${count} ore fa')}";
+
+  static String m11(count) =>
       "${Intl.plural(count, zero: '0 ore', one: '${count} ora', other: '${count} ore')}";
 
-  static String m11(service) => "Integra con ${service}";
+  static String m12(service) => "Integra con ${service}";
 
-  static String m1(userName) => "Accesso effettuato come ${userName}";
+  static String m14(userName) => "Accesso effettuato come ${userName}";
 
-  static String m12(count) =>
+  static String m15(count) =>
       "${Intl.plural(count, zero: 'Adesso', one: '${count} minuto fa', other: '${count} minuti fa')}";
 
-  static String m13(count) =>
+  static String m16(count) =>
       "${Intl.plural(count, zero: '0 min', one: '${count} min', other: '${count} min')}";
 
-  static String m14(title) => "Recupera dati ${title}";
+  static String m30(title) => "Recupera dati ${title}";
 
-  static String m15(title) => "Iscrizione fallita, errore di rete ${title}";
+  static String m31(title) => "Iscrizione fallita, errore di rete ${title}";
 
-  static String m16(title) => "Sottoscrivi ${title}";
+  static String m18(title) => "Sottoscrivi ${title}";
 
-  static String m17(title) =>
+  static String m19(title) =>
       "Iscrizione fallita, il podcast esiste già ${title}";
 
-  static String m18(title) => "Sottoscrizione con successo ${title}";
+  static String m20(title) => "Sottoscrizione con successo ${title}";
 
-  static String m19(title) => "Aggiorna ${title}";
+  static String m21(title) => "Aggiorna ${title}";
 
-  static String m20(title) => "Errore aggiornando ${title}";
+  static String m22(title) => "Errore aggiornando ${title}";
 
-  static String m21(count) =>
+  static String m23(count) =>
       "${Intl.plural(count, zero: '', one: 'Podcast', other: 'Podcast')}";
 
-  static String m22(date) => "Pubblicato il ${date}";
+  static String m24(date) => "Pubblicato il ${date}";
 
-  static String m23(date) => "Rimosso il ${date}";
+  static String m25(date) => "Rimosso il ${date}";
 
-  static String m24(count) =>
+  static String m26(count) =>
       "${Intl.plural(count, zero: '0 sec', one: '${count} sec', other: '${count} sec')}";
 
-  static String m25(count) =>
+  static String m27(count) =>
       "${Intl.plural(count, zero: 'Adesso', one: '${count} secondo fa', other: '${count} secondi fa')}";
 
-  static String m26(count) => "${count} selezionati";
+  static String m28(count) => "${count} selezionati";
 
-  static String m27(time) => "Ultima riproduzione ${time}";
+  static String m29(time) => "Ultima riproduzione ${time}";
 
-  static String m28(time) => "${time} Restante";
+  static String m32(time) => "${time} Restante";
 
-  static String m29(time) => "A ${time}";
+  static String m33(time) => "A ${time}";
 
-  static String m30(count) =>
+  static String m34(count) =>
       "${Intl.plural(count, zero: 'Nessun aggiornamento', one: 'Aggiornato ${count} episodio', other: 'Aggiornati ${count} episodi')}";
 
-  static String m31(version) => "Versione: ${version}";
+  static String m35(version) => "Versione: ${version}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "add": MessageLookupByLibrary.simpleMessage("Aggiungi"),
-    "addEpisodeGroup": m2,
-    "addNewEpisodeAll": m3,
+    "addEpisodeGroup": m0,
+    "addNewEpisodeAll": m1,
     "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage(
       "Aggiungi i nuovi episodi alla playlist",
     ),
@@ -131,8 +131,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm": MessageLookupByLibrary.simpleMessage("CONFERMA"),
     "createNewPlaylist": MessageLookupByLibrary.simpleMessage("Nuova playlist"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Tema scuro"),
-    "daysAgo": m4,
-    "daysCount": m5,
+    "daysAgo": m2,
+    "daysCount": m3,
     "defaultQueueReminder": MessageLookupByLibrary.simpleMessage(
       "Questa è la coda predefinita, non può essere rimossa.",
     ),
@@ -156,7 +156,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Modifica nome gruppo",
     ),
     "endOfEpisode": MessageLookupByLibrary.simpleMessage("Fine dell\'episodio"),
-    "episode": m6,
+    "episode": m4,
     "fastForward": MessageLookupByLibrary.simpleMessage("Avanzamento rapido"),
     "fastRewind": MessageLookupByLibrary.simpleMessage("Riavvolgimento rapido"),
     "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage(
@@ -224,7 +224,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "filter": MessageLookupByLibrary.simpleMessage("Filtra"),
     "fontStyle": MessageLookupByLibrary.simpleMessage("Stile font"),
     "fonts": MessageLookupByLibrary.simpleMessage("Font"),
-    "from": m7,
+    "from": m6,
     "goodNight": MessageLookupByLibrary.simpleMessage("Buonanotte"),
     "gpodderLoginDes": MessageLookupByLibrary.simpleMessage(
       "Congratulazioni! Hai collegato con successo il tuo account gpodder.net. Tsacdop sincronizzerà in automatico le tue sottoscrizioni con l\'account gpodder.net.",
@@ -261,11 +261,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage(
       "Ricarica tutto",
     ),
-    "hostedOn": m0,
-    "hoursAgo": m9,
-    "hoursCount": m10,
+    "hostedOn": m9,
+    "hoursAgo": m10,
+    "hoursCount": m11,
     "import": MessageLookupByLibrary.simpleMessage("Importa"),
-    "intergateWith": m11,
+    "intergateWith": m12,
     "introFourthPage": MessageLookupByLibrary.simpleMessage(
       "Puoi tener premuto sulla scheda di un episodio per le azioni rapide.",
     ),
@@ -287,7 +287,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "listen": MessageLookupByLibrary.simpleMessage("Ascolta"),
     "listened": MessageLookupByLibrary.simpleMessage("Ascoltato"),
     "loadMore": MessageLookupByLibrary.simpleMessage("Visualizza altri"),
-    "loggedInAs": m1,
+    "loggedInAs": m14,
     "login": MessageLookupByLibrary.simpleMessage("Login"),
     "loginFailed": MessageLookupByLibrary.simpleMessage("Accesso fallito"),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
@@ -311,8 +311,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "menuViewRSS": MessageLookupByLibrary.simpleMessage("Vai al feed RSS"),
     "menuVisitSite": MessageLookupByLibrary.simpleMessage("Vai al sito web"),
-    "minsAgo": m12,
-    "minsCount": m13,
+    "minsAgo": m15,
+    "minsCount": m16,
     "network": MessageLookupByLibrary.simpleMessage("Rete"),
     "neverAutoUpdate": MessageLookupByLibrary.simpleMessage(
       "Disabilita aggiornamento automatico\n",
@@ -326,13 +326,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "noShownote": MessageLookupByLibrary.simpleMessage(
       "Non ci sono note disponibili per questo episodio.",
     ),
-    "notificaitonFatch": m14,
-    "notificationNetworkError": m15,
-    "notificationSubscribe": m16,
-    "notificationSubscribeExisted": m17,
-    "notificationSuccess": m18,
-    "notificationUpdate": m19,
-    "notificationUpdateError": m20,
+    "notificaitonFatch": m30,
+    "notificationNetworkError": m31,
+    "notificationSubscribe": m18,
+    "notificationSubscribeExisted": m19,
+    "notificationSuccess": m20,
+    "notificationUpdate": m21,
+    "notificationUpdateError": m22,
     "oldestFirst": MessageLookupByLibrary.simpleMessage("Prima i più vecchi"),
     "passwdRequired": MessageLookupByLibrary.simpleMessage(
       "Password obbligatoria",
@@ -355,7 +355,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "playlists": MessageLookupByLibrary.simpleMessage("Playlist"),
     "plugins": MessageLookupByLibrary.simpleMessage("Plugin"),
-    "podcast": m21,
+    "podcast": m23,
     "podcastSubscribed": MessageLookupByLibrary.simpleMessage(
       "Iscritto al podcast",
     ),
@@ -375,7 +375,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Riproduci l\'episodio",
     ),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
-    "published": m22,
+    "published": m24,
     "publishedDaily": MessageLookupByLibrary.simpleMessage(
       "Pubblicato quotidianamente",
     ),
@@ -406,7 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "removePodcastDes": MessageLookupByLibrary.simpleMessage(
       "Sei sicurǝ di volerti disiscrivere?",
     ),
-    "removedAt": m23,
+    "removedAt": m25,
     "save": MessageLookupByLibrary.simpleMessage("Salva"),
     "schedule": MessageLookupByLibrary.simpleMessage("Programmazione"),
     "search": MessageLookupByLibrary.simpleMessage("Cerca"),
@@ -418,9 +418,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Link RSS invalido",
     ),
     "searchPodcast": MessageLookupByLibrary.simpleMessage("Cerca un podcast"),
-    "secCount": m24,
-    "secondsAgo": m25,
-    "selected": m26,
+    "secCount": m26,
+    "secondsAgo": m27,
+    "selected": m28,
     "settingStorage": MessageLookupByLibrary.simpleMessage("Archiviazione"),
     "settings": MessageLookupByLibrary.simpleMessage("Impostazioni"),
     "settingsAccentColor": MessageLookupByLibrary.simpleMessage("Tinta colore"),
@@ -593,9 +593,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "systemDefault": MessageLookupByLibrary.simpleMessage(
       "Predefinito di sistema",
     ),
-    "timeLastPlayed": m27,
-    "timeLeft": m28,
-    "to": m29,
+    "timeLastPlayed": m29,
+    "timeLeft": m32,
+    "to": m33,
     "toastAddPlaylist": MessageLookupByLibrary.simpleMessage(
       "Aggiunto alla playlist",
     ),
@@ -646,7 +646,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Episodio rimosso dai preferiti",
     ),
     "updateDate": MessageLookupByLibrary.simpleMessage("Data di aggiornamento"),
-    "updateEpisodesCount": m30,
+    "updateEpisodesCount": m34,
     "updateFailed": MessageLookupByLibrary.simpleMessage(
       "Aggiornamento fallito, errore di rete",
     ),
@@ -654,6 +654,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "usernameRequired": MessageLookupByLibrary.simpleMessage(
       "Nome utente obbligatorio",
     ),
-    "version": m31,
+    "version": m35,
   };
 }

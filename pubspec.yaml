@@ -1,7 +1,7 @@
 name: tsacdop_fork
 description: An open source podcast player.
 
-version: 0.10.3+1064
+version: 0.10.4+1065
 publish_to: "none"
 environment:
   sdk: ^3.13.7

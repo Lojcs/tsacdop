@@ -95,9 +95,7 @@ class MyApp extends StatelessWidget {
           darkTheme: data.trueBlack ? data.blackTheme : data.darkTheme,
           localizationsDelegates: [
             S.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           locale: data.localeOverride,
           supportedLocales: S.delegate.supportedLocales,
