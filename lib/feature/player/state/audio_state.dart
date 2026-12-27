@@ -11,9 +11,11 @@ import 'package:flutter_exit_app/flutter_exit_app.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../../core/state/meta_state.dart';
 import '../../../generated/l10n.dart';
 import '../../../core/service/database.dart';
 import '../../episode/state/episode_brief.dart';
+import '../../settings/state/tsacdop_settings.dart';
 import '../model/media_control.dart';
 import '../model/play_history.dart';
 import '../model/playlist.dart';
@@ -25,20 +27,19 @@ class AudioState extends ChangeNotifier {
   /// Database access
   final DBHelper _dbHelper = DBHelper();
 
-  late SettingState _settingState;
-
-  late EpisodeState _episodeState;
-
-  set context(BuildContext context) {
-    _settingState = context.settingState;
-    _episodeState = context.episodeState;
+  TsacdopSettings get _settingState => _meta.settingState;
+  EpisodeState get _episodeState => _meta.episodeState;
+  bool get _background => _meta.background;
+  late final MetaState _meta;
+  set meta(MetaState meta) {
+    _meta = meta;
   }
 
-  /// Browsable library for android auto. Needs a context with all state providers.
-  /// Set this before adding the first listener.
-  BrowsableLibrary? browsableLibrary;
+  /// Browsable library for android auto.
+  late final BrowsableLibrary _browsableLibrary = BrowsableLibrary(_meta);
 
-  AudioState();
+  /// Call and await [init] after construction.
+  new();
 
   /// Settings varibales
 
@@ -110,7 +111,7 @@ class AudioState extends ChangeNotifier {
   MediaItem? get _mediaItem => _episodeBrief?.mediaItem;
 
   /// Currently playing playlist.
-  Playlist _playlist = Playlist("none");
+  Playlist _playlist = Playlist("none", id: nonePlaylistId);
 
   /// Playlist to start playback from
   late Playlist _startPlaylist;
@@ -342,11 +343,11 @@ class AudioState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Assumed to be called once.
-  @override
-  void addListener(VoidCallback listener) async {
-    await Future.delayed(Duration(seconds: 1));
-    _settingState.onPlaybackChanged = onPlaybackChanged;
+  /// Must be called and awaited before the instance is used.
+  Future<void> init() async {
+    if (!_background) {
+      (_settingState as SettingState).onPlaybackChanged = onPlaybackChanged;
+    }
     await initPlaylists();
     await loadSavedPosition();
     final mapper = await ManufacturerControlMapper.getMapper(_mapperOverride);
@@ -354,7 +355,7 @@ class AudioState extends ChangeNotifier {
       builder: () => CustomAudioHandler(
         this,
         _settingState,
-        browsableLibrary!,
+        _browsableLibrary,
         mapper,
         _fastForwardInterval,
         _rewindInterval,
@@ -371,7 +372,6 @@ class AudioState extends ChangeNotifier {
     await _loadPlayer();
     await _setSleepTimerSchedule();
     _addHandlerListeners();
-    super.addListener(listener);
     notifyListeners();
   }
 
@@ -920,7 +920,7 @@ class AudioState extends ChangeNotifier {
     Playlist? playlist,
     int index = -1,
   }) async {
-    Future seekFuture = Future(() {});
+    Future seekFuture = Future.value();
     if (episodeIds.isEmpty) return seekFuture;
     playlist ??= _playlist;
     if (index < 0) {
@@ -997,12 +997,6 @@ class AudioState extends ChangeNotifier {
     await addToPlaylist(newEpisodes);
   }
 
-  /// Adds episode to be played next in the current playlist
-  Future<void> addToTop(int episodeId) async {
-    int index = _playlist.isQueue ? 1 : 0;
-    await addToPlaylist([episodeId], index: index);
-  }
-
   /// Removes [episodeIds] from [playlist]. [playlist] defaults to [_playlist]
   Future<List<int>> removeFromPlaylist(
     List<int> episodeIds, {
@@ -1023,27 +1017,27 @@ class AudioState extends ChangeNotifier {
         }
       }
     }
-    _batchRemoveIndeciesFromPlaylistHelper(indicies, playlist: playlist);
+    _batchRemoveIndecesFromPlaylistHelper(indicies, playlist: playlist);
     return indicies;
   }
 
-  /// Removes episodes at [indicies] from [playlist]. [playlist] defaults to [_playlist]
-  Future<List<int>> removeIndexesFromPlaylist(
-    List<int> indicies, {
+  /// Removes episodes at [indices] from [playlist]. [playlist] defaults to [_playlist]
+  Future<List<int>> removeIndecesFromPlaylist(
+    List<int> indices, {
     Playlist? playlist,
   }) async {
-    if (indicies.isEmpty) return [];
+    if (indices.isEmpty) return [];
     playlist ??= _playlist;
     if (playlist.isEmpty) return [];
     await playlist.cachePlaylist(_episodeState);
-    indicies.sort();
-    _batchRemoveIndeciesFromPlaylistHelper(indicies, playlist: playlist);
-    return indicies;
+    indices.sort();
+    _batchRemoveIndecesFromPlaylistHelper(indices, playlist: playlist);
+    return indices;
   }
 
   /// Helper function for batch removing sorted indexes
-  Future<void> _batchRemoveIndeciesFromPlaylistHelper(
-    List<int> indicies, {
+  Future<void> _batchRemoveIndecesFromPlaylistHelper(
+    List<int> indices, {
     Playlist? playlist,
   }) async {
     // Remove items in batches starting from the end
@@ -1051,12 +1045,12 @@ class AudioState extends ChangeNotifier {
     int? index1;
     int? index2;
     int number = 0;
-    index1 = indicies.removeLast();
+    index1 = indices.removeLast();
     while (index1 != null) {
       do {
         number++;
-        if (indicies.isNotEmpty) {
-          index2 = indicies.removeLast();
+        if (indices.isNotEmpty) {
+          index2 = indices.removeLast();
         } else {
           index2 = null;
           break;
@@ -1089,7 +1083,7 @@ class AudioState extends ChangeNotifier {
     int number = 1,
     Playlist? playlist,
   }) async {
-    Future seekFuture = Future(() {});
+    Future seekFuture = Future.value();
     playlist ??= _playlist;
     if (playlist.isEmpty) return seekFuture;
     if (index < 0) index += playlist.length + 1;
@@ -1153,7 +1147,7 @@ class AudioState extends ChangeNotifier {
     int newIndex, {
     Playlist? playlist,
   }) async {
-    Future seekFuture = Future(() {});
+    Future seekFuture = Future.value();
     if (oldIndex == newIndex) return seekFuture;
     playlist ??= _playlist;
     if (playlist.isEmpty) return seekFuture;
@@ -1614,7 +1608,7 @@ class CustomAudioHandler extends BaseAudioHandler
   /// And seeks too soon after media changes from not being effective.
   bool seekInputBuffer = false;
 
-  final SettingState settings;
+  final TsacdopSettings settings;
   final AudioState audio;
 
   BrowsableLibrary browsableRoot;
@@ -1931,21 +1925,39 @@ class CustomAudioHandler extends BaseAudioHandler
     await combinedSeek(position: position);
   }
 
+  /// Validates the seek and sets the seek target.
+  /// Clamps seek position to 0 and end-5.
+  void _setSeekTarget({Duration? position, int? index}) {
+    if (position == null) {
+      seekTarget = SeekTarget(index: index);
+    } else {
+      if (position < Duration.zero) {
+        seekTarget = SeekTarget(position: .zero, index: index);
+      } else if (mediaItem.value!.duration != null &&
+          position >= mediaItem.value!.duration! - const Duration(seconds: 5)) {
+        seekTarget = SeekTarget(
+          position: mediaItem.value!.duration! - const Duration(seconds: 5),
+          index: index,
+        );
+      } else {
+        seekTarget = SeekTarget(position: position, index: index);
+      }
+    }
+  }
+
   /// Position and or index combined seek.
   /// Use this instead of calling [AudioPlayer.seek] or [_innerCombinedSeek] directly.
   Future<void> combinedSeek({Duration? position, int? index}) async {
     if (!playing || (position != _position) || (index != _index)) {
-      seekTarget = SeekTarget(position: position, index: index);
+      _setSeekTarget(position: position, index: index);
       seekInputBuffer = true;
       if (!seekOngoing) {
         seekOngoing = true;
         try {
           await _innerCombinedSeek();
-        } catch (e) {
+        } finally {
           seekOngoing = false;
-          rethrow;
         }
-        seekOngoing = false;
       }
     }
   }
@@ -1967,7 +1979,7 @@ class CustomAudioHandler extends BaseAudioHandler
     while (seekTarget.isValid) {
       position = seekTarget.position;
       index = seekTarget.index;
-      seekTarget = SeekTarget();
+      seekTarget = .invalid();
       if (position != null) _position = position;
       await _player.seek(position, index: index);
     }
@@ -1989,19 +2001,12 @@ class CustomAudioHandler extends BaseAudioHandler
 
   /// Seeks current episode relative to the current position.
   /// Takes ongoing seeks into account.
-  /// Clamps to the current episode's duration.
   Future<void> _seekRelative(Duration offset) async {
     Duration newPosition;
     if (seekTarget.position != null) {
       newPosition = seekTarget.position! + offset;
     } else {
       newPosition = _position + offset;
-    }
-    if (newPosition < Duration.zero) {
-      newPosition = Duration.zero;
-    } else if (mediaItem.value!.duration != null &&
-        newPosition >= mediaItem.value!.duration!) {
-      newPosition = mediaItem.value!.duration!;
     }
     await combinedSeek(position: newPosition);
   }
@@ -2016,6 +2021,9 @@ class CustomAudioHandler extends BaseAudioHandler
     await removeQueueItemsAt(index);
   }
 
+  /// This function is called by:
+  /// [AudioState], in which case [actually] is set and the skip is performed.
+  /// The package, which is redirected to [AudioState].
   @override
   Future<void> skipToNext([bool actually = false]) async {
     if (actually) {
@@ -2091,9 +2099,10 @@ class CustomAudioHandler extends BaseAudioHandler
 }
 
 class SeekTarget {
-  Duration? position;
-  int? index;
-  SeekTarget({this.position, this.index});
+  final Duration? position;
+  final int? index;
+  const SeekTarget({this.position, this.index});
+  const new invalid() : position = null, index = null;
 
   bool get isValid => position != null || index != null;
 }

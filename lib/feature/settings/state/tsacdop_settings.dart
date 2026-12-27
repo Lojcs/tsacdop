@@ -311,10 +311,8 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
     },
     fixValue: (value) async {
       value = value as ActionBarConfiguration;
-      final podcastState = PodcastState(
-        await getApplicationDocumentsDirectory(),
-      );
-      await podcastState.ready;
+      final podcastState = PodcastState();
+      await podcastState.init();
       if (!podcastState.podcastExists(value.podcastId)) {
         value = value.copyWith(podcastId: podcastAllId);
       }
@@ -344,10 +342,8 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
         },
         fixValue: (value) async {
           value = value as ActionBarConfiguration;
-          final podcastState = PodcastState(
-            await getApplicationDocumentsDirectory(),
-          );
-          await podcastState.ready;
+          final podcastState = PodcastState();
+          await podcastState.init();
           if (!podcastState.podcastExists(value.podcastId)) {
             value = value.copyWith(podcastId: podcastAllId);
           }
@@ -411,10 +407,8 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
     },
     fixValue: (value) async {
       value = value as List<HomeTabConfiguration>;
-      final podcastState = PodcastState(
-        await getApplicationDocumentsDirectory(),
-      );
-      await podcastState.ready;
+      final podcastState = PodcastState();
+      await podcastState.init();
       bool anyChange = false;
       for (var i = 0; i < value.length; i++) {
         var tab = value[i];
@@ -865,15 +859,10 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
   /// Backend to retrieve legacy values from.
   KeyValueStorage legacyBackend;
 
-  /// Do not forget to wait for [ready] before use.
-  TsacdopSettings() : legacyBackend = KeyValueStorage() {
-    ready = init();
-  }
+  /// Call and await [init] after construction.
+  new() : legacyBackend = KeyValueStorage();
 
-  /// Await to ensure the instance is ready to use.
-  late Future<void> ready;
-
-  /// Do not call. Allows async operations when initializing.
+  /// Must be called and awaited before the instance is used.
   Future<void> init();
 
   /// Called when generic settings change.

@@ -446,7 +446,7 @@ class _PlaylistWidgetState extends State<PlaylistWidget> {
                   builder: (context, name, _) => Text(
                     name == 'Queue'
                         ? context.s.queue
-                        : '${context.s.homeMenuPlaylist}${'-${name}'}',
+                        : '${context.s.homeMenuPlaylist}-$name',
                     overflow: TextOverflow.fade,
                     style: TextStyle(
                       color: context.primaryColor,

@@ -47,6 +47,9 @@ class _MultiSelectPanelIntegrationState
   late double multiSelectHeight =
       iconButtonSize * 2 + iconPadding.vertical * 3 / 2;
 
+  late SelectionController selectionController =
+      Provider.of<SelectionController>(context, listen: false);
+
   @override
   void initState() {
     super.initState();
@@ -64,27 +67,27 @@ class _MultiSelectPanelIntegrationState
       curve: Curves.easeInOutCirc,
       reverseCurve: Curves.easeInOutCirc,
     );
-    SelectionController selectionController = Provider.of<SelectionController>(
-      context,
-      listen: false,
-    );
+
     selectMode = selectionController.selectMode;
-    selectionController.addListener(() {
-      if (selectMode != selectionController.selectMode) {
-        selectMode = selectionController.selectMode;
-        if (selectionController.selectMode) {
-          _slideController.forward();
-        } else {
-          _slideController.reverse();
-        }
-      }
-    });
+    selectionController.addListener(_selectionControllerListener);
   }
 
   @override
   void dispose() {
     _slideController.dispose();
+    selectionController.removeListener(_selectionControllerListener);
     super.dispose();
+  }
+
+  void _selectionControllerListener() {
+    if (selectMode != selectionController.selectMode) {
+      selectMode = selectionController.selectMode;
+      if (selectionController.selectMode) {
+        _slideController.forward();
+      } else {
+        _slideController.reverse();
+      }
+    }
   }
 
   @override

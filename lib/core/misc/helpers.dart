@@ -180,3 +180,32 @@ Future<File> datedSaveFile(String type, String extension) async {
   );
   return file;
 }
+
+/// Sanitization for downloaded file names from background_downloader
+/// Copyright bbflight, MIT License
+String sanitizeFilename(String rawFilename) {
+  final controlCharsRegExp = RegExp(r'[\x00-\x1F\x7F]');
+  final illegalFilenameCharsRegExp = RegExp(r'[:<>"|?*]');
+  final trailingDotsAndSpacesRegExp = RegExp(r'[. ]+$');
+  final onlyUnderscoresOrDotsRegExp = RegExp(r'^[_.]+$');
+  final windowsReservedNameRegExp = RegExp(
+    r'^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\..*)?$',
+    caseSensitive: false,
+  );
+  var s = rawFilename.replaceAll(r'\', '/');
+  final lastSlash = s.lastIndexOf('/');
+  if (lastSlash != -1) {
+    s = s.substring(lastSlash + 1);
+  }
+  s = s.replaceAll(controlCharsRegExp, '').trim();
+  s = s.replaceAll(illegalFilenameCharsRegExp, '_');
+  s = s.replaceFirst(trailingDotsAndSpacesRegExp, '');
+  if (s.isEmpty ||
+      s == '.' ||
+      s == '..' ||
+      onlyUnderscoresOrDotsRegExp.hasMatch(s) ||
+      windowsReservedNameRegExp.hasMatch(s)) {
+    return '';
+  }
+  return s;
+}

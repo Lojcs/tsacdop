@@ -7,11 +7,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../../../core/state/meta_state.dart';
 import '../../../generated/l10n.dart';
 import 'key_value_storage.dart';
 import '../model/theme_data.dart';
 import '../../../core/misc/logger.dart';
-import '../../podcast/state/podcast_state.dart';
 import '../model/preference.dart';
 import 'settings_backup.dart';
 import 'tsacdop_settings.dart';
@@ -20,9 +20,8 @@ import 'tsacdop_settings.dart';
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     if (task == "update_podcasts") {
-      final pState = PodcastState(await getApplicationDocumentsDirectory());
-      await pState.ready;
-      await pState.syncAllPodcasts();
+      final MetaState meta = await .createBackground();
+      await meta.podcastState.syncAllPodcasts();
       dev.log("${DateTime.now()} - Background sync finished.");
     } else if (task == "gpodder_sync") {}
     return Future.value(true);
@@ -65,6 +64,7 @@ class SettingState extends TsacdopSettings with ChangeNotifier {
       await _upgradeSettings();
     }
 
+    await _earlyLoadLocale();
     await startWorkManager();
     await setThemes();
     await settingsInitialized.set(true);
@@ -86,11 +86,16 @@ class SettingState extends TsacdopSettings with ChangeNotifier {
 
   late List<Future<void> Function()> updaters = [];
 
+  /// Normally the locale is loaded by the [MaterialApp].
+  /// Here it's loaded early so it can be accessed by settings keys.
   Future<void> _earlyLoadLocale([Locale? value]) async {
     Locale locale =
         value ??
         localeOverride.get() ??
-        localeOverride.deserialize(Platform.localeName)!;
+        basicLocaleListResolution(
+          WidgetsBinding.instance.platformDispatcher.locales,
+          S.delegate.supportedLocales,
+        );
     await S.load(locale);
     await Logger.instance.log("Early loaded locale: ${locale.toLanguageTag()}");
   }
@@ -296,7 +301,7 @@ class SettingState extends TsacdopSettings with ChangeNotifier {
     String? password,
   ) async {
     final settingsBackup = SettingsBackup(backupFile, password);
-    await settingsBackup.ready;
+    await settingsBackup.init();
     final prefSet = PreferenceCategory.getPrefSet(prefClasses);
     for (var pref in prefSet) {
       final currentValue = getPref(pref).get();
@@ -311,7 +316,7 @@ class SettingState extends TsacdopSettings with ChangeNotifier {
     String? password,
   ) async {
     final settingsBackup = SettingsBackup(backupFile, password);
-    await settingsBackup.ready;
+    await settingsBackup.init();
     final prefSet = PreferenceCategory.getPrefSet(prefClasses);
     try {
       await settingsBackup.load();

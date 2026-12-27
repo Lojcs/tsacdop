@@ -1,17 +1,18 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:collection/collection.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../../core/state/meta_state.dart';
 import '../../../generated/l10n.dart';
+import '../../settings/state/tsacdop_settings.dart';
 import '../state/audio_state.dart';
 import '../../episode/state/episode_state.dart';
 import '../../podcast/state/podcast_state.dart';
-import '../../settings/state/setting_state.dart';
-import '../../../core/extension/extension_helper.dart';
 
 enum EpisodeCollision { keepExisting, replace, ignore }
 
 const mainQueueId = "44871ae2-af88-4084-90da-4aa6fe11c566";
+const nonePlaylistId = "fc9a1668-ccbe-49a4-b7b1-77ffbeea1b2d";
 
 class Playlist {
   /// Playlist name. the default playlist is named "Playlist".
@@ -150,15 +151,15 @@ class BrowsableLibrary {
   static const groupsId = '7bf8bdcf-0283-4386-ac6a-956284358200';
   static const recentsId = 'b11447c7-34cb-41b1-b587-b40c64c7a544';
 
-  final SettingState settingState;
+  final TsacdopSettings settingState;
   final EpisodeState episodeState;
   final AudioState audioState;
   final PodcastState podcastState;
-  BrowsableLibrary(BuildContext context)
-    : settingState = context.settingState,
-      episodeState = context.episodeState,
-      audioState = context.audioState,
-      podcastState = context.podcastState;
+  BrowsableLibrary(MetaState meta)
+    : settingState = meta.settingState,
+      episodeState = meta.episodeState,
+      audioState = meta.audioState!,
+      podcastState = meta.podcastState;
 
   late Map<String, List<MediaItem>> root = _basicRoot;
 
