@@ -153,6 +153,448 @@
     "featureDiscoveryEpisodeDes": "Durch längeres Drücken wird die Episode abgespielt oder zu einer Wiedergabeliste hinzugefügt.",
     "featureDiscoveryPodcastDes": "Durch Tippen auf „Alle anzeigen“ können Gruppen hinzugefügt oder Podcasts verwaltet werden.",
     "settingsMarkListenedSkipDes": "Episode automatisch als angehört markieren, wenn zum nächsten Titel gesprungen wurde",
-    "settingsNetworkCellularAutoDes": "Du kannst den automatischen Download von Podcasts auf der Seite zur Gruppenverwaltung konfigurieren",
-    "settingsEnableSyncingDes": "Alle Podcasts im Hintergrund aktualisieren, um die neuesten Episoden zu erhalten"
+    "settingsNetworkCellular": "Vor Nutzung mobiler Daten fragen",
+    "homeTabMenuRecent": "Neueste",
+    "sleepTimerCancel": "Timer abbrechen",
+    "showNotesFonts": "Schriftart der Shownotes",
+    "size": "Größe",
+    "moreOptions": "Weitere Optionen",
+    "like": "Zu Favoriten hinzufügen",
+    "dismiss": "Ausblenden",
+    "settingsDefaultGrid": "Standard-Rasteransicht",
+    "newestFirst": "Neueste zuerst",
+    "keepAndroidOpenDes": "Erfahre mehr und verschaffe dir Gehör auf keepandroidopen.org.",
+    "subscribeExportDes": "OPML-Datei aller Podcasts exportieren",
+    "settingsRequirementsAll": "Alle",
+    "settingsNewEpisodesMarkDuplicate": "Duplikat",
+    "settingsLegacy": "Einstellungen (Legacy)",
+    "searchInvalidRss": "Ungültiger RSS-Link",
+    "newPlain": "Neu",
+    "@newPlain": {
+        "description": "Word to describe a new episode (and use in filterType)"
+    },
+    "mark": "Gehört",
+    "@mark": {
+        "description": "In listen history page, if a episode is marked as listened."
+    },
+    "save": "Speichern",
+    "settingsFastForwardSec": "Sekunden beim Vorspulen",
+    "lightMode": "Heller Modus",
+    "deviceStorage": "Gerätespeicher",
+    "@deviceStorage": {
+        "description": "Refers to files stored on user's device."
+    },
+    "subscribe": "Abonnieren",
+    "featureDiscoveryEpisodeTitle": "Lange drücken, um die Episode sofort abzuspielen",
+    "settingsTrueBlackDes": "Schwarze Flächen im dunklen Design",
+    "settingsNewEpisodesMarkNewPodcast": "Neuer Podcast",
+    "settingsPlaybackDes": "Wiedergabeverhalten",
+    "playerHeightTall": "Hoch",
+    "settingsRequirements": "Bedingungen",
+    "settingsNetworkCellularDes": "Bestätigung anfordern, wenn Episoden über mobile Daten heruntergeladen werden",
+    "featureDiscoveryOMPL": "Tippen, um OPML zu importieren",
+    "removedAt": "Entfernt am {date}",
+    "@removedAt": {
+        "description": "For example ：Removed at 2020.10.10",
+        "placeholders": {
+            "date": {}
+        }
+    },
+    "settingsBackupDatabasePlaylists": "Wiedergabelisten",
+    "sleepTimerStart": "Timer starten",
+    "@sleepTimerStart": {
+        "description": "The timer length is displayed underneath."
+    },
+    "settingsDownloads": "Downloads",
+    "password": "Passwort",
+    "settingsBackupDatabaseHistory": "Wiedergabe- und Abonnementverlauf",
+    "settingsAppearanceDes": "Farben und Designs",
+    "settingsBackupDatabase": "Datenbank",
+    "subscribed": "Abonniert",
+    "featureDiscoveryGroupPodcastDes": "Tippe, um weitere Optionen zu sehen, oder drücke lange, um Podcasts in der Gruppe neu anzuordnen.",
+    "from": "Von {time}",
+    "@from": {
+        "placeholders": {
+            "time": {}
+        }
+    },
+    "developer": "Entwickler",
+    "hideListenedSetting": "Angehörte ausblenden",
+    "podcast": "{count, plural, zero{} one{Podcast} other{Podcasts}}",
+    "remove": "Entfernen",
+    "@remove": {
+        "description": "Remove not \"removed\". \nRemove a podcast or a group."
+    },
+    "settingsSTWaitEpisodeEnd": "Bis zum Ende abspielen",
+    "plugins": "Plugins",
+    "published": "Veröffentlicht am {date}",
+    "@published": {
+        "placeholders": {
+            "date": {}
+        }
+    },
+    "settingsBackupDatabaseBackupFile": "Datenbankdatei",
+    "settingsAudioCache": "Audio-Cache",
+    "skipToPrevious": "Zum Vorherigen springen",
+    "settingsUseSystemAccentColor": "System-Akzentfarbe verwenden",
+    "keepAndroidOpen": "Google will kontrollieren, welche Apps du auf deinem Handy installieren kannst.",
+    "featureDiscoveryOMPLDes": "Hier kannst du OPML-Dateien importieren, die Einstellungen öffnen oder alle Podcasts auf einmal aktualisieren.",
+    "featureDiscoverySearch": "Tippen, um nach Podcasts zu suchen",
+    "searchWeb": "Websuche",
+    "next": "Weiter",
+    "mobileData": "Mobile Daten",
+    "settingsPlayerState": "Status des Audio-Players",
+    "settingsAutoDeleteAfterTime": "Alte Downloads löschen",
+    "@settingsAutoDeleteAfterTime": {
+        "description": "Settings item, displayed alongide a day count picker."
+    },
+    "downloadDate": "Download-Datum",
+    "@downloadDate": {
+        "description": "Download Date sort order"
+    },
+    "settingsNewEpisodesUnmarkWaitSyncDes": "„Neu“-Markierungen nur beim Synchronisieren entfernen.",
+    "skipSilence": "Stille überspringen",
+    "@skipSilence": {
+        "description": "Feature skip silence"
+    },
+    "playerHeightShort": "Niedrig",
+    "skipSecondsAtStart": "Sekunden am Anfang überspringen",
+    "settingsLibrariesDes": "In dieser App verwendete Open-Source-Bibliotheken",
+    "sortBy": "Sortieren nach",
+    "settingsSyncingDes": "Podcasts im Hintergrund aktualisieren",
+    "playlists": "Wiedergabelisten",
+    "@playlists": {
+        "description": "Title for playlists tab."
+    },
+    "settingsHomeTabName": "Tab-Name",
+    "clear": "Leeren",
+    "settingsEpisodeManagement": "Episodenverwaltung",
+    "settingsBackupDatabaseBackupFileDes": "App-Daten exportieren, importieren und zurücksetzen.",
+    "settingsDefaultFilters": "Standardfilter",
+    "pause": "Pause",
+    "notificationSubscribeExisted": "Abonnieren fehlgeschlagen, Podcast existiert bereits: {title}",
+    "@notificationSubscribeExisted": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "settingsBackupDes": "Sicherung, Wiederherstellung oder Reset",
+    "settingsNewEpisodes": "Neue Episoden",
+    "settingsHomeTabs": "Tabs der Startseite",
+    "settingsBackupPasswordDes": "Optionales Passwort, um die Sicherung beim Export zu verschlüsseln oder beim Import zu entschlüsseln.",
+    "publishedDaily": "Erscheint täglich",
+    "none": "Keine",
+    "@none": {
+        "description": "Indicates that no option was selected among the given options."
+    },
+    "noShownote": "Für diese Episode sind keine Shownotes verfügbar.",
+    "@noShownote": {
+        "description": "Means this episode have no show notes."
+    },
+    "settingsExportDes": "App-Einstellungen exportieren, importieren und zurücksetzen.",
+    "markNotListened": "Als nicht gehört markieren",
+    "recoverSubscribe": "Abonnement wiederherstellen",
+    "@recoverSubscribe": {
+        "description": "User can recover subscribe podcast after remove it in subscribe history page."
+    },
+    "settingsHomeTabAdd": "Neuen Tab hinzufügen",
+    "featureDiscoveryEpisode": "Episodenansicht",
+    "localEpisodeDescription": "Lokale Episode unter {filePath}",
+    "@localEpisodeDescription": {
+        "placeholders": {
+            "filePath": {}
+        }
+    },
+    "monthsCount": "{count, plural, zero{{count} Monate} one{{count} Monat} other{{count} Monate}}",
+    "fastRewind": "Schnell rückwärts",
+    "settingsPlayback": "Wiedergabe",
+    "settingsNewEpisodesUnmarkWaitSync": "Bis zur nächsten Synchronisierung warten",
+    "featureDiscoveryPlaylist": "Tippen, um die Wiedergabeliste zu öffnen",
+    "settingsAutoPlayDes": "Am Ende einer Episode automatisch die nächste abspielen.",
+    "settingsAutoDeleteDes": "Löschungen erfolgen beim App-Start und beim Synchronisieren.",
+    "intergateWith": "Mit {service} verbinden",
+    "@intergateWith": {
+        "description": "Integrate with",
+        "placeholders": {
+            "service": {}
+        }
+    },
+    "likeDate": "Favorisiert am",
+    "@likeDate": {
+        "description": "Favorite tab, sort by like date."
+    },
+    "minsAgo": "{count, plural, zero{Gerade eben} one{Vor {count} Minute} other{Vor {count} Minuten}}",
+    "settingsBackupOPMLCategoriesPlainPodcasts": "Podcasts",
+    "playlistExists": "Wiedergabeliste existiert bereits",
+    "settingsPopupMenu": "Popup-Menü für Episoden",
+    "settingsSyncing": "Synchronisierung",
+    "searchPodcast": "Nach Podcasts suchen",
+    "settingsBackupDatabaseCategoriesDes": "Datenbankkategorien zum Exportieren, Importieren oder Zurücksetzen.",
+    "settingsAutoDownloadNewPodcastDes": "Einstellung für den automatischen Download bei neu abonnierten Podcasts.",
+    "hoursAgo": "{count, plural, zero{In dieser Stunde} one{Vor {count} Stunde} other{Vor {count} Stunden}}",
+    "popupMenuLikeDes": "Episode zu Favoriten hinzufügen",
+    "settingsLookAndFeel": "Aussehen und Haptik",
+    "settingsAutoDeleteAfterPlayed": "Abgespielte Downloads löschen",
+    "sleepTimerExpireAt": "Endet um",
+    "@sleepTimerExpireAt": {
+        "description": "The time (as in time of day) at which the sleep timer will end."
+    },
+    "settingsNewEpisodesMarkAge": "Höchstalter",
+    "podcastSubscribed": "Podcast abonniert",
+    "addEpisodeGroup": "{count, plural, zero{} one{{count} Episode aus {groupName} zur Wiedergabeliste hinzugefügt} other{{count} Episoden aus {groupName} zur Wiedergabeliste hinzugefügt}}",
+    "@addEpisodeGroup": {
+        "placeholders": {
+            "groupName": {}
+        }
+    },
+    "playNextDes": "Episode am Anfang der Wiedergabeliste einfügen",
+    "@playNextDes": {
+        "description": "Description for next play."
+    },
+    "settingsColors": "Farben",
+    "featureDiscoveryGroupPodcast": "Lange drücken, um Podcasts neu anzuordnen",
+    "selected": "{count} ausgewählt",
+    "@selected": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "hoursCount": "{count, plural, zero{0 Stunden} one{{count} Stunde} other{{count} Stunden}}",
+    "settingsDefaultFilterAndroidAutoDes": "Filter für die in Android Auto sichtbare Bibliothek. Nur die ersten 108 Einträge werden angezeigt.",
+    "privacyPolicy": "Datenschutzerklärung",
+    "filterType": "Filter: {type}",
+    "@filterType": {
+        "description": "To use with different episode filter types. Noun, not verb. Ex: {Downloaded} Filter, {Played} Filter, {Group} Filter...",
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "stop": "Stopp",
+    "featureDiscoveryGroupDes": "Die Hauptgruppe ist die Standardgruppe für neue Podcasts. Du kannst neue Gruppen erstellen, Podcasts dorthin verschieben sowie sie mehreren Gruppen gleichzeitig hinzufügen.",
+    "displayVersion": "Angezeigte Version",
+    "@displayVersion": {
+        "description": "The version of an episode displayed by default. Used with filterType."
+    },
+    "oldestFirst": "Älteste zuerst",
+    "settingsLanguage": "Sprache",
+    "queue": "Warteschlange",
+    "@queue": {
+        "description": "Queue"
+    },
+    "popupMenuLaterDes": "Episode zur Wiedergabeliste hinzufügen",
+    "settingsNewEpisodesUnmarkInteractedDes": "Episodendetails wurden geöffnet oder Episode wurde ausgewählt.",
+    "searchHelper": "Gib den Podcast-Namen, Stichwörter oder eine Feed-URL ein.",
+    "developerOriginal": "Ursprünglicher Entwickler",
+    "settingsBackupDatabasePodcasts": "Podcasts, Episoden und Gruppen",
+    "settingsNewEpisodesUnmarkPlayed": "Abgespielt",
+    "searchEngine": "Suchmaschine",
+    "settingsAutoDownloadDes": "Als neu markierte Episoden nach dem Synchronisieren herunterladen, wenn für den Podcast der automatische Download aktiviert ist.",
+    "settingsHistory": "Verlauf",
+    "suggestName": "Schlage einen neuen Namen für Tsacdop-Fork vor!",
+    "menuVisitSite": "Website besuchen",
+    "deselectAll": "Alle abwählen",
+    "settingsTheme": "Design",
+    "clearAll": "Alle entfernen",
+    "@clearAll": {
+        "description": "Clear all episodes in playlist."
+    },
+    "publishedMonthly": "Erscheint monatlich",
+    "settingsAutoDownloadNewPodcast": "Automatischer Download als Standard",
+    "syncStarted": "Synchronisierung gestartet",
+    "settingsMarkListenedSkip": "Übersprungene als gehört markieren",
+    "syncNow": "Jetzt synchronisieren",
+    "publishedWeekly": "Erscheint wöchentlich",
+    "@publishedWeekly": {
+        "description": "In search podcast detail page."
+    },
+    "opmlFile": "OPML-Datei",
+    "getStarted": "Los geht's",
+    "settingsHomeTabNew": "Neuer Tab",
+    "download": "Download",
+    "networkErrorDNS": "Netzwerkfehler (DNS-Problem)",
+    "@networkErrorDNS": {
+        "description": "Notify the user that the host address couldn't be found."
+    },
+    "skipToNext": "Zum Nächsten springen",
+    "sleepTimerWait": "Warten auf das Ende der Episode",
+    "settingsNewEpisodesUnmarkPlayedDes": "Episode wurde abgespielt.",
+    "network": "Netzwerk",
+    "defaultSearchEngineDes": "Wähle die Standard-Podcast-Suchmaschine",
+    "@defaultSearchEngineDes": {
+        "description": "Choose the default podcast search engine"
+    },
+    "settingsRequirementsAny": "Mind. eine",
+    "notificationUpdateError": "Aktualisieren fehlgeschlagen: {title}",
+    "@notificationUpdateError": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "downloaded": "Heruntergeladen",
+    "chooseA": "Wähle eine",
+    "noPodcastGroup": "Keine Podcasts in dieser Gruppe",
+    "systemDefault": "Systemstandard",
+    "settingsNewEpisodesMarkUnseenDes": "Episode war vor dem Synchronisieren nicht in der Datenbank.",
+    "episode": "{count, plural, zero{} one{Episode} other{Episoden}}",
+    "settingsManageDownload": "Downloads verwalten",
+    "markConfirmContent": "Wirklich alle Episoden als gehört markieren?",
+    "settingsBackupCategories": "Kategorien",
+    "settingsNewEpisodesUnmarkAge": "Mindestalter",
+    "details": "Details",
+    "sync": "Synchronisieren",
+    "removeConfirm": "Entfernen bestätigen",
+    "@removeConfirm": {
+        "description": "unsubscribe podcast dialog"
+    },
+    "settingsManageDownloadDes": "Heruntergeladene Audiodateien verwalten",
+    "featureDiscoveryPodcast": "Podcast-Ansicht",
+    "settingsNewEpisodesUnmark": "Markierung neuer Episoden entfernen",
+    "notificationSuccess": "Erfolgreich abonniert: {title}",
+    "@notificationSuccess": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "secondsAgo": "{count, plural, zero{Gerade eben} one{Vor {count} Sekunde} other{Vor {count} Sekunden}}",
+    "settingsReset": "Zurücksetzen",
+    "notificationSubscribing": "Podcasts werden abonniert.",
+    "addNewEpisodeAll": "{count, plural, zero{} one{{count} Episode zur Wiedergabeliste hinzugefügt} other{{count} Episoden zur Wiedergabeliste hinzugefügt}}",
+    "daysCount": "{count, plural, zero{{count} Tage} one{{count} Tag} other{{count} Tage}}",
+    "settingsAutoDelete": "Automatisches Löschen",
+    "daysAgo": "{count, plural, zero{Heute} one{Vor {count} Tag} other{Vor {count} Tagen}}",
+    "refresh": "Aktualisieren",
+    "@refresh": {
+        "description": "Refresh"
+    },
+    "random": "Zufällig",
+    "@random": {
+        "description": "Random sort order"
+    },
+    "settingsNewEpisodesMarkAgeDes": "Veröffentlichung liegt höchstens so lange zurück:",
+    "settingsMenuAutoPlay": "Nächste automatisch abspielen",
+    "settingsAppIntro": "App-Einführung",
+    "feedbackEmail": "Schreib mir",
+    "selectMode": "Auswahlmodus",
+    "settingsHistoryDes": "Hördaten",
+    "globallyDisabled": "Global deaktiviert",
+    "@globallyDisabled": {
+        "description": "Indicates that a granular setting was disabled globally"
+    },
+    "settingsAutoDeleteAfterTimeDes": "Downloads löschen, die älter sind als...",
+    "@settingsAutoDeleteAfterTimeDes": {
+        "description": "Settings item, displayed alongide a day count picker."
+    },
+    "settingsGeneral": "Allgemein",
+    "settingsDownloadPosition": "Speicherort für Downloads",
+    "@settingsDownloadPosition": {
+        "description": "Choose folder for downloads."
+    },
+    "notificationUpdate": "Wird aktualisiert: {title}",
+    "@notificationUpdate": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "settingsNewEpisodesDes": "Kriterien für neue Episoden.",
+    "settingsNewEpisodesMarkDuplicateDes": "Doppelte Episodenversionen können als neu markiert werden.",
+    "aboutDes": "Tsacdop-Fork ist ein eleganter und anpassbarer Podcast-Player, der mit Flutter entwickelt wurde.",
+    "settingsNewEpisodesUnmarkAgeDes": "Veröffentlichung liegt mindestens so lange zurück:",
+    "disabled": "Deaktiviert",
+    "settingsLibraries": "Bibliotheken",
+    "settingsAppearance": "Erscheinungsbild",
+    "search": "Suchen",
+    "settingsTapToOpenPopupMenu": "Popup-Menü durch Tippen öffnen",
+    "newGroup": "Neue Gruppe erstellen",
+    "settingsFeedback": "Feedback",
+    "removeDownload": "Download entfernen",
+    "liked": "Favorisiert",
+    "settingStorage": "Speicher",
+    "playNext": "Als Nächstes abspielen",
+    "@playNext": {
+        "description": "Popup menu for episode."
+    },
+    "syncFinished": "Synchronisierung abgeschlossen",
+    "passwdRequired": "Passwort erforderlich",
+    "popupMenuDownloadDes": "Episode herunterladen",
+    "groups": "{count, plural, zero{Gruppe} one{Gruppe} other{Gruppen}}",
+    "settingsAutoSync": "Automatische Synchronisierung",
+    "playerHeightMed": "Mittel",
+    "removePodcastDes": "Möchtest du das Abonnement wirklich beenden?",
+    "podcastList": "Podcast-Liste",
+    "featureDiscoveryGroup": "Tippen, um eine Gruppe hinzuzufügen",
+    "settingsAudioCacheDes": "Maximale Größe des Audio-Caches",
+    "secCount": "{count, plural, zero{0 Sek.} one{{count} Sek.} other{{count} Sek.}}",
+    "playback": "Wiedergabesteuerung",
+    "settingsInfo": "Info",
+    "playing": "Wird abgespielt",
+    "settingsInterface": "Oberfläche",
+    "sortOrder": "Sortierreihenfolge",
+    "settingsNewEpisodesUnmarkInteracted": "Angesehen",
+    "restartAppForEffect": "Starte die App neu, damit die Änderungen wirksam werden.",
+    "@restartAppForEffect": {
+        "description": "Notify user that the change will take effect after app restart."
+    },
+    "popupMenuPlayDes": "Episode abspielen",
+    "localFolderDescription": "Platzhalter-Podcast, der importierte lokale Audiodateien sammelt.",
+    "settings": "Einstellungen",
+    "settingsAutoDownload": "Globaler automatischer Download",
+    "settingsAutoDeleteOldestIfTotalAboveDes": "Wenn die Gesamtgröße der Audio-Downloads diesen Wert überschreitet, werden die ältesten Downloads gelöscht.",
+    "play": "Abspielen",
+    "minsCount": "{count, plural, zero{0 Min.} one{{count} Min.} other{{count} Min.}}",
+    "settingsBackup": "Sicherung",
+    "playlistNameEmpty": "Name der Wiedergabeliste ist leer",
+    "@playlistNameEmpty": {
+        "description": "Error string when creating new playlist."
+    },
+    "menuViewRSS": "RSS-Feed öffnen",
+    "settingsDownloadPositionDes": "Ordner für neue Downloads:",
+    "timeLastPlayed": "Zuletzt bei {time}",
+    "@timeLastPlayed": {
+        "description": "Show last time stop position  in player when a episode have been played.",
+        "placeholders": {
+            "time": {}
+        }
+    },
+    "getStartedDes": "Tippe auf {icon}, um nach Podcasts zu suchen",
+    "player": "Player",
+    "noEpisodesFound": "Keine Episoden für die gewählten Filter gefunden",
+    "settingsPauseDownloadOnForbiddenConnected": "Downloads je nach Verbindung pausieren und fortsetzen",
+    "settingsBackupFile": "Sicherungsdatei der Einstellungen",
+    "settingsNewEpisodesMarkNewPodcastDes": "Episoden können beim ersten Abonnieren eines Podcasts als neu markiert werden.",
+    "settingsAutoSyncDes": "Alle Podcasts regelmäßig im Hintergrund aktualisieren, um die neuesten Episoden zu erhalten.",
+    "newPlaylist": "Neue Wiedergabeliste",
+    "settingsSyncingInterval": "Synchronisierungsintervall",
+    "skipSecondsAtEnd": "Sekunden am Ende überspringen",
+    "settingsPopupMenuDes": "Popup-Menü von Episoden anpassen",
+    "settingsNewEpisodesMark": "Neue Episoden markieren",
+    "settingsAutoDeleteOldestIfTotalAbove": "Speicherplatz für Downloads begrenzen",
+    "@settingsAutoDeleteOldestIfTotalAbove": {
+        "description": "Settings item, displayed alongside a storage size picker. (in 100 MiBs)"
+    },
+    "confirmation": "Bestätigung",
+    "notificationSubscribe": "Wird abonniert: {title}",
+    "@notificationSubscribe": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "share": "Teilen",
+    "settingsBackupOPMLCategoriesGroupedPodcasts": "Gruppierte Podcasts",
+    "settingsTrueBlack": "Echtes Schwarz",
+    "homeTabMenuFavotite": "Favoriten",
+    "markConfirm": "Markieren bestätigen",
+    "searchInstructions": "Gib eine RSS-Feed-URL ein oder suche nach einem Podcast und öffne dessen RSS-Feed, um ihn zu abonnieren.",
+    "settingsBackupPassword": "Sicherungspasswort",
+    "popupMenuMarkDes": "Episode als gehört markieren",
+    "settingsFastForwardSecDes": "Sekunden beim Vorspulen im Player ändern",
+    "featureDiscoveryPodcastTitle": "Vertikal scrollen, um die Gruppe zu wechseln",
+    "settingsBackupOPMLCategoriesGroupedPodcastsDes": "Gruppen werden von den meisten Playern nicht unterstützt und können dazu führen, dass Podcasts beim Import mehrfach erscheinen.",
+    "publishedYearly": "Erscheint jährlich",
+    "done": "Fertig",
+    "searchEpisode": "Episode suchen",
+    "publishDate": "Veröffentlichungsdatum",
+    "@publishDate": {
+        "description": "Publish Date sort order"
+    },
+    "contribute": "Mitwirken"
 }

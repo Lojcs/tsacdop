@@ -100,7 +100,6 @@
     "@groupExisted": {
         "description": "Group name validate in add group dialog. User can't add group with same name."
     },
-    "groupFilter": "Filtrer par groupe",
     "groupRemoveConfirm": "Êtes-vous sûr de vouloir supprimer ce groupe ? Les podcasts seront déplacés vers le groupe Home.",
     "groups": "{count, plural, zero{Groupe} one{Groupe} other{Groupes}}",
     "hideListenedSetting": "Hide listened",
@@ -191,9 +190,6 @@
     "newestFirst": "Le plus récent en premier",
     "newGroup": "Créer un nouveau groupe",
     "next": "Suivant",
-    "noEpisodeDownload": "Aucun épisode téléchargé.",
-    "noEpisodeFavorite": "Aucun épisode ajouté.",
-    "noEpisodeRecent": "Aucun épisode récent.",
     "noPodcastGroup": "Ce groupe ne contient aucun podcast",
     "noShownote": "Notes de l'épisode manquantes.",
     "@noShownote": {
@@ -206,7 +202,6 @@
             "title": {}
         }
     },
-    "notificationSetting": "Notification panel",
     "notificationSubscribe": "Abonnement en cours",
     "@notificationSubscribe": {
         "placeholders": {
@@ -283,10 +278,6 @@
         "description": "User can recover subscribe podcast after remove it in subscribe history page."
     },
     "refreshArtwork": "Mettre à jour la vignette",
-    "refreshStarted": "Refreshing",
-    "@refreshStarted": {
-        "description": "Toast for refresh"
-    },
     "remove": "Supprimer",
     "@remove": {
         "description": "Remove not \"removed\". \nRemove a podcast or a group."
@@ -314,7 +305,6 @@
     "secondsAgo": "{count, plural, zero{A l'instant} one{Il y a {count} seconde} other{Il y a {count} secondes}}",
     "settings": "Paramètres",
     "settingsAccentColor": "Couleur principale",
-    "settingsAccentColorDes": "Sélection de la couleur du thème",
     "settingsAppearance": "Apparence",
     "settingsAppearanceDes": "Couleurs et thèmes",
     "settingsAppIntro": "Revoir l'introduction",
@@ -340,8 +330,6 @@
     "@settingsDownloadPosition": {
         "description": "Choose folder for downloads."
     },
-    "settingsEnableSyncing": "Activer la synchronisation",
-    "settingsEnableSyncingDes": "Actualiser tous les podcasts en arrière-plan pour toujours afficher les derniers épisodes",
     "settingsExportDes": "Exporter et importer les paramètres de l'application.",
     "settingsFastForwardSec": "Avance rapide",
     "settingsFastForwardSecDes": "Saut avant",
@@ -351,10 +339,6 @@
     "settingsHistoryDes": "Gestion des données",
     "settingsInfo": "Informations",
     "settingsInterface": "Interface utilisateur",
-    "settingsLanguages": "Langues",
-    "settingsLanguagesDes": "Sélection de la langue",
-    "settingsLayout": "Style",
-    "settingsLayoutDes": "Style de l'application",
     "settingsLibraries": "Librairies",
     "settingsLibrariesDes": "Librairies opensource utilisées",
     "settingsManageDownload": "Gérer les téléchargements",
@@ -366,17 +350,10 @@
     "settingsMarkListenedSkipDes": "Auto mark episode as listened when it was skipped to next",
     "settingsMenuAutoPlay": "Lecture automatique",
     "settingsNetworkCellular": "Utilisation du réseau mobile",
-    "settingsNetworkCellularAuto": "Téléchargement automatique sur réseau mobile",
-    "settingsNetworkCellularAutoDes": "L'automatisation du téléchargement peut aussi être configurée sur page de gestion des groupes",
     "settingsNetworkCellularDes": "Demander une confirmation avant de lancer un téléchargement",
-    "settingsPlayDes": "Playlist et lecteur",
-    "settingsPlayerHeight": "Taille du player",
-    "settingsPlayerHeightDes": "Changer la hauteur du widget",
     "settingsPopupMenu": "Menu popup des épisodes",
     "settingsPopupMenuDes": "Configuration du menu popup",
     "settingsPrefrence": "Préférences",
-    "settingsRealDark": "Noir profond",
-    "settingsRealDarkDes": "Mode sombre accentué",
     "settingsRewindSec": "Retour rapide",
     "settingsRewindSecDes": "Saut arrière",
     "settingsSpeeds": "Speeds",
@@ -392,15 +369,12 @@
     "settingsSTDefaultTime": "Durée par défaut",
     "settingsSTDefautTimeDes": "Configuration de la minuterie",
     "settingsSTMode": "Mode minuterie automatique",
-    "settingsStorageDes": "Gestion du cache et de l'espace de stockage",
     "settingsSyncing": "Synchronisation",
     "settingsSyncingDes": "Actualisation des podcasts en arrière-plan",
     "settingsTapToOpenPopupMenu": "Ouverture du menu",
     "settingsTapToOpenPopupMenuDes": "Effectuer un appui long pour ouvrir la page de l'épisode",
     "settingsTheme": "Thème",
     "settingStorage": "Espace de stockage",
-    "settingsUpdateInterval": "Intervalle de mise à jour",
-    "settingsUpdateIntervalDes": "L'intervalle par défaut est de 24 heures",
     "share": "Partager",
     "showNotesFonts": "Show notes font",
     "size": "Taille",
