@@ -479,6 +479,8 @@ class AudioState extends ChangeNotifier {
     }
   }
 
+  /// Sets the history to be saved with the next [saveHistory] call.
+  /// Useful for avoiding race conditions.
   void setCurrentHistory() => currentHistory ??= PlayHistory(
     _episodeBrief!.title,
     _episodeBrief!.enclosureUrl,
@@ -748,14 +750,17 @@ class AudioState extends ChangeNotifier {
             int newIndex = item.extras!["index"];
             if (_playlistBeingEdited == 0) {
               if (item != _mediaItem) {
-                await saveHistory();
+                setCurrentHistory();
                 if (_playlist.isQueue && newIndex - 1 == _episodeIndex) {
                   // Remove played episode from playlist when playlist is queue
                   removeFirstFuture = removeFromPlaylistAt(0);
                   _lastEpisodeId = _episodeId;
                 }
+                _episodeIndex = newIndex; // Before the async!
+                await saveHistory();
+              } else {
+                _episodeIndex = newIndex;
               }
-              _episodeIndex = newIndex;
             } else {
               _undoButtonPositionsStack.clear();
             }
@@ -1926,7 +1931,7 @@ class CustomAudioHandler extends BaseAudioHandler
   }
 
   /// Validates the seek and sets the seek target.
-  /// Clamps seek position to 0 and end-5.
+  /// Clamps seek position to 0 and end.
   void _setSeekTarget({Duration? position, int? index}) {
     if (position == null) {
       seekTarget = SeekTarget(index: index);
@@ -1934,9 +1939,9 @@ class CustomAudioHandler extends BaseAudioHandler
       if (position < Duration.zero) {
         seekTarget = SeekTarget(position: .zero, index: index);
       } else if (mediaItem.value!.duration != null &&
-          position >= mediaItem.value!.duration! - const Duration(seconds: 5)) {
+          position >= mediaItem.value!.duration!) {
         seekTarget = SeekTarget(
-          position: mediaItem.value!.duration! - const Duration(seconds: 5),
+          position: mediaItem.value!.duration!,
           index: index,
         );
       } else {

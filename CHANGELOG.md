@@ -1,6 +1,5 @@
 # Tsacdop-Fork Changelog
 
-### Bugfixes
 ## 0.10.4
 Release date 2026/12/??
 
@@ -10,9 +9,6 @@ Release date 2026/12/??
 * Downloaded files overwriting each other.
 * Auto remove downloads not working.
 * Race conditions.
-
-# Other
-* Prevented seeking to the very end of an episode.
 
 ### Translations
 * German - Simon Birkholz
