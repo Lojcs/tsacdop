@@ -179,18 +179,25 @@ class _PlaylistHomeState extends State<PlaylistHome> {
                           builder: (_, running, __) => running
                               ? Selector<
                                   AudioState,
-                                  (bool, int?, String?, int)
+                                  (bool, int?, AudioError?, int)
                                 >(
                                   selector: (_, audio) => (
                                     audio.buffering,
                                     audio.audioPosition,
-                                    audio.remoteErrorMessage,
+                                    audio.audioError,
                                     audio.audioDuration,
                                   ),
                                   builder: (_, info, __) {
                                     return info.$3 != null
                                         ? Text(
-                                            info.$3!,
+                                            switch (info.$3!) {
+                                              .networkError =>
+                                                context.s.errorNetworkError,
+                                              .downloadCorrupted =>
+                                                context
+                                                    .s
+                                                    .errorDownloadCorrupted,
+                                            },
                                             style: TextStyle(
                                               color: Color(0xFFFF0000),
                                             ),
@@ -356,10 +363,7 @@ class _QueueState extends State<_Queue> {
           onReorder: (oldIndex, newIndex) async {
             if (newIndex > oldIndex) newIndex -= 1;
             final episode = episodeIds.removeAt(oldIndex);
-            episodeIds.insert(
-              newIndex,
-              episode,
-            ); // Without this the animation isn't smooth as the below call takes time to complete (I think)
+            episodeIds.insert(newIndex, episode); // Without this the animation isn't smooth as the below call takes time to complete (I think)
             await audio.reorderPlaylist(oldIndex, newIndex);
             if (mounted) setState(() {});
           },
@@ -400,25 +404,16 @@ class _HistoryState extends State<_History> {
   var dbHelper = DBHelper();
   bool _loadMore = false;
   late Future<List<PlayHistory>> _getData;
-  int? _top;
+  int _top = 20;
 
   @override
   void initState() {
     super.initState();
-    _top = 20;
     _getData = getPlayRecords(_top);
   }
 
-  Future<List<PlayHistory>> getPlayRecords(int? top) async {
-    List<PlayHistory> playHistory;
-    playHistory = await dbHelper.getPlayRecords(top);
-    if (mounted) {
-      EpisodeState eState = context.episodeState;
-      for (var record in playHistory) {
-        await record.getEpisodeId(eState);
-      }
-    }
-    return playHistory;
+  Future<List<PlayHistory>> getPlayRecords(int top) async {
+    return dbHelper.getPlayHistory(top);
   }
 
   Future<void> _loadMoreData() async {
@@ -484,9 +479,7 @@ class _HistoryState extends State<_History> {
                   ).createShader(bounds);
                 },
                 child: Container(
-                  margin: EdgeInsets.symmetric(
-                    vertical: 0.5,
-                  ), // Prevents visual glitch where the white shows through on the top or bottom
+                  margin: EdgeInsets.symmetric(vertical: 0.5), // Prevents visual glitch where the white shows through on the top or bottom
                   height: 25,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
@@ -521,10 +514,10 @@ class _HistoryState extends State<_History> {
     final audio = Provider.of<AudioState>(context, listen: false);
     final s = context.s;
     return SizedBox(
-      child: Selector<AudioState, Playlist>(
-        selector: (_, audio) => audio.playlist,
+      child: Selector<AudioState, bool>(
+        selector: (_, audio) => audio.playlist.contains(episodeId),
         builder: (_, data, __) {
-          return data.contains(episodeId)
+          return data
               ? IconButton(
                   icon: Icon(
                     Icons.playlist_add_check,
@@ -861,9 +854,8 @@ class _PlaylistsState extends State<_Playlists> {
                   showGeneralDialog(
                     context: context,
                     barrierDismissible: true,
-                    barrierLabel: MaterialLocalizations.of(
-                      context,
-                    ).modalBarrierDismissLabel,
+                    barrierLabel: MaterialLocalizations.of(context)
+                        .modalBarrierDismissLabel,
                     barrierColor: Colors.black54,
                     transitionDuration: const Duration(milliseconds: 200),
                     pageBuilder: (context, animaiton, secondaryAnimation) =>
@@ -1047,8 +1039,7 @@ class _NewPlaylistState extends State<_NewPlaylist> {
       final image = img.decodeImage(metadata.albumArt!)!;
       final thumbnail = img.copyResize(image, width: 300);
       var uuid = Uuid().v4();
-      imagePath =
-          "${dir.path}/fromLocalFolder/$uuid.png"; // TODO: I couldn't get this to show up on the notification :(
+      imagePath = "${dir.path}/fromLocalFolder/$uuid.png"; // TODO: I couldn't get this to show up on the notification :(
       final file = File(imagePath);
       file.createSync(recursive: true);
       file.writeAsBytesSync(img.encodePng(thumbnail));

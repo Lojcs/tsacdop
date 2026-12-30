@@ -8,6 +8,7 @@ import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
+
 import '../state/podcast_state.dart';
 import '../../settings/model/theme_data.dart';
 import '../../episode/grid/widget/action_bar.dart';
@@ -185,6 +186,7 @@ class _PodcastDetailBodyState extends State<PodcastDetailBody> {
   double get _infoHeight => _infoHeightValue;
   set _infoHeight(double height) {
     _infoHeightValue = math.max(_infoHeightValue, height);
+    setState(() {});
   }
 
   @override
@@ -203,43 +205,39 @@ class _PodcastDetailBodyState extends State<PodcastDetailBody> {
   Widget build(BuildContext context) {
     final cardColorScheme = context.podcastState[widget.podcastId]
         .cardColorScheme(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_infoHeight == 0 && _infoKey.currentContext != null) {
+        _infoHeight = (_infoKey.currentContext!.findRenderObject() as RenderBox)
+            .size
+            .height;
+      }
+    });
     return ColoredBox(
       color: context.trueBlack
           ? context.surface
           : cardColorScheme.colorScheme.surface,
       child: InteractiveEpisodeGrid(
         additionalSliversList: [
-          Builder(
-            builder: (context) {
-              if (_infoHeight == 0 && _infoKey.currentContext != null) {
-                _infoHeight =
-                    (_infoKey.currentContext!.findRenderObject() as RenderBox)
-                        .size
-                        .height;
-              }
-              return _PodcastDetailAppBar(
-                podcastId: widget.podcastId,
-                color: context.trueBlack
-                    ? context.surface
-                    : cardColorScheme.saturated,
-                textColor: cardColorScheme.colorScheme.onPrimaryContainer,
-                infoHeight: _infoHeight,
-              );
-            },
+          _PodcastDetailAppBar(
+            podcastId: widget.podcastId,
+            color: context.trueBlack
+                ? context.surface
+                : cardColorScheme.saturated,
+            textColor: cardColorScheme.colorScheme.onPrimaryContainer,
+            infoHeight: _infoHeight,
           ), // Hidden widget to get the height of [HostsList]
-          SliverToBoxAdapter(
-            child: Stack(
-              children: [
-                _infoHeight == 0
-                    ? Opacity(
-                        opacity: 0,
-                        key: _infoKey,
-                        child: HostsList(context, widget.podcastId),
-                      )
-                    : Center(),
-              ],
+          if (_infoHeight == 0)
+            SliverToBoxAdapter(
+              child: Stack(
+                children: [
+                  Opacity(
+                    opacity: 0,
+                    key: _infoKey,
+                    child: HostsList(context, widget.podcastId),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
         sliverInsertIndicies: (
           actionBarIndex: 1,
@@ -295,10 +293,10 @@ class _PodcastDetailAppBar extends StatefulWidget {
     required this.infoHeight,
   });
   @override
-  __PodcastDetailAppBarState createState() => __PodcastDetailAppBarState();
+  State<_PodcastDetailAppBar> createState() => _PodcastDetailAppBarState();
 }
 
-class __PodcastDetailAppBarState extends State<_PodcastDetailAppBar>
+class _PodcastDetailAppBarState extends State<_PodcastDetailAppBar>
     with SingleTickerProviderStateMixin {
   double _topHeight = 0;
 
@@ -348,6 +346,9 @@ class __PodcastDetailAppBarState extends State<_PodcastDetailAppBar>
 
   @override
   Widget build(BuildContext context) {
+    print(currentInfoHeight);
+    print(_infoHeightTween.end);
+    print(_slideController.value);
     return SliverAppBar(
       actions: <Widget>[
         IconButton(

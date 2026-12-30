@@ -1,8 +1,14 @@
+
 ### Bugfixes
-* @simon-birkholz - Missing media notification, missing text in menus, background playback not working in many languages.
-* Episode detail download button.
-* Downloaded files overwriting each other.
-* Auto remove downloads not working.
+* @simon-birkholz - Background playback not working, missing text with many languages.
+* Downloads overwriting each other. Please redownload affected episodes.
+* Auto skip seconds at end crash.
+* Erroneous seeking after an episode ends.
+
+### Ui fixes
+* Episode download status button.
+* Podcast description is not viewable.
+* Playlist history tab.
 
 ### Translations
 * German - Simon Birkholz

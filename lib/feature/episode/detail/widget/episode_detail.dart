@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+
 import '../../card/widget/episode_info_widgets.dart';
 import 'episode_action_bar.dart';
 import 'shownote.dart';
@@ -191,9 +192,9 @@ class _EpisodeDetailState extends State<EpisodeDetail> {
                                   maxLines: 3,
                                   text: TextSpan(
                                     text: episodeItem.title,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.headlineMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium,
                                   ),
                                   textDirection: TextDirection.ltr,
                                 );

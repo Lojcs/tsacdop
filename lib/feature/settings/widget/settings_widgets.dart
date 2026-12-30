@@ -699,45 +699,37 @@ class SettingsActionButton extends StatelessWidget {
       right: !connectRight ? context.radiusSmall.bottomLeft : Radius.zero,
     );
     final side = BorderSide(color: cardColorScheme.saturated);
-    return IconTheme(
-      data: IconThemeData(color: cardColorScheme.saturated, size: 56),
-      child: Material(
-        borderRadius: borderRadius,
-        clipBehavior: .antiAlias,
-        color: active ? cardColorScheme.selected : cardColorScheme.card,
-        child: InkWell(
-          onTap: onPressed,
-          child: Container(
-            width: 72,
-            height: 56,
-            alignment: .center,
-            decoration: BoxDecoration(
-              borderRadius: borderRadius,
-              border: context.trueBlack
-                  ? Border(
-                      top: side,
-                      bottom: side,
-                      left: connectLeft ? .none : side,
-                      right: connectRight ? .none : side,
-                    )
-                  : null,
+    return Material(
+      borderRadius: borderRadius,
+      clipBehavior: .antiAlias,
+      color: active ? cardColorScheme.selected : cardColorScheme.card,
+      child: IconTheme(
+        data: IconThemeData(color: cardColorScheme.saturated, size: 56),
+        child: DefaultTextStyle(
+          style: context.textTheme.labelMedium!.copyWith(
+            fontVariations: [FontVariation.width(80)],
+          ),
+          child: InkWell(
+            onTap: onPressed,
+            child: Container(
+              width: 75,
+              height: 56,
+              alignment: .center,
+              decoration: BoxDecoration(
+                borderRadius: borderRadius,
+                border: context.trueBlack
+                    ? Border(
+                        top: side,
+                        bottom: side,
+                        left: connectLeft ? .none : side,
+                        right: connectRight ? .none : side,
+                      )
+                    : null,
+              ),
+              child: icon == null
+                  ? text
+                  : Stack(alignment: .center, children: [icon!, text]),
             ),
-            child: icon == null
-                ? text
-                : Stack(
-                    alignment: .center,
-                    children: [
-                      icon!,
-                      Container(
-                        decoration: BoxDecoration(
-                          color: context.surface.withAlpha(108),
-                          borderRadius: context.radiusTiny,
-                        ),
-                        padding: .symmetric(horizontal: 4),
-                        child: text,
-                      ),
-                    ],
-                  ),
           ),
         ),
       ),

@@ -347,15 +347,7 @@ class _PlayedHistoryState extends State<PlayedHistory>
   /// Get play history.
   Future<List<PlayHistory>> _getPlayHistory(int top) async {
     var dbHelper = DBHelper();
-    List<PlayHistory> playHistory;
-    playHistory = await dbHelper.getPlayHistory(top);
-    if (mounted) {
-      EpisodeState eState = context.episodeState;
-      for (var record in playHistory) {
-        await record.getEpisodeId(eState);
-      }
-    }
-    return playHistory;
+    return dbHelper.getPlayHistory(top);
   }
 
   bool _loadMore = false;

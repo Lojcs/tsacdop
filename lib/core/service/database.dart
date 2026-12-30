@@ -749,8 +749,8 @@ class DBHelper {
           episodeCount: item['episode_count'],
           noAutoSync: item['never_update'] == 1,
           autoDownload: item['auto_download'] == 1,
-          skipSecondsStart: item['skip_seconds'],
-          skipSecondsEnd: item['skip_seconds_end'],
+          skipSecondsStart: item['skip_seconds'] ?? 0,
+          skipSecondsEnd: item['skip_seconds_end'] ?? 0,
           source: DataSource.database,
         );
         podcasts.add(podcast);
@@ -794,7 +794,7 @@ class DBHelper {
     if (skipSecondsEnd != null) {
       go = true;
       changes.add(" skip_seconds_end = ?");
-      arguments.add(skipSecondsStart);
+      arguments.add(skipSecondsEnd);
     }
     if (primaryColor != null) {
       go = true;
@@ -974,8 +974,8 @@ class DBHelper {
             history.url,
             history.seconds,
             history.seekValue,
-            milliseconds,
-            history.seekValue! > 0.95 ? 1 : 0,
+            history.playdate.millisecondsSinceEpoch,
+            history.seekValue > 0.95 ? 1 : 0,
           ],
         );
       });
@@ -992,12 +992,17 @@ class DBHelper {
     );
     var playHistory = <PlayHistory>[];
     for (var record in list) {
+      List<Map> id = await dbClient.rawQuery(
+        "SELECT id FROM Episodes WHERE enclosure_url = ?",
+        [record['enclosure_url']],
+      );
       playHistory.add(
         PlayHistory(
-          record['title'],
-          record['enclosure_url'],
-          (record['seconds']).toInt(),
-          record['seek_value'],
+          episodeId: id[0]['id'],
+          title: record['title'],
+          url: record['enclosure_url'],
+          seconds: (record['seconds']).toInt(),
+          seekValue: record['seek_value'],
           playdate: DateTime.fromMillisecondsSinceEpoch(record['add_date']),
         ),
       );
@@ -1016,12 +1021,17 @@ class DBHelper {
     );
     var playHistory = <PlayHistory>[];
     for (var record in list) {
+      List<Map> id = await dbClient.rawQuery(
+        "SELECT id FROM Episodes WHERE enclosure_url = ?",
+        [record['enclosure_url']],
+      );
       playHistory.add(
         PlayHistory(
-          record['title'],
-          record['enclosure_url'],
-          (record['seconds']).toInt(),
-          record['seek_value'],
+          episodeId: id[0]['id'],
+          title: record['title'],
+          url: record['enclosure_url'],
+          seconds: (record['seconds']).toInt(),
+          seekValue: record['seek_value'],
           playdate: DateTime.fromMillisecondsSinceEpoch(record['add_date']),
         ),
       );
@@ -1098,15 +1108,22 @@ class DBHelper {
     );
     return list.isNotEmpty
         ? PlayHistory(
-            list.first['title'],
-            list.first['enclosure_url'],
-            (list.first['seconds']).toInt(),
-            list.first['seek_value'],
+            episodeId: episodeBrief.id,
+            title: list.first['title'],
+            url: list.first['enclosure_url'],
+            seconds: (list.first['seconds']).toInt(),
+            seekValue: list.first['seek_value'],
             playdate: DateTime.fromMillisecondsSinceEpoch(
               list.first['add_date'],
             ),
           )
-        : PlayHistory(episodeBrief.title, episodeBrief.enclosureUrl, 0, 0);
+        : PlayHistory(
+            episodeId: episodeBrief.id,
+            title: episodeBrief.title,
+            url: episodeBrief.enclosureUrl,
+            seconds: 0,
+            seekValue: 0,
+          );
   }
 
   /// Check if episode was marked listend.
@@ -1583,8 +1600,8 @@ class DBHelper {
           isDisplayVersion: i['display_version_id'] == i['id'],
           isInteracted: i['interacted'] == 1,
           versions: null,
-          skipSecondsStart: i['skip_seconds'],
-          skipSecondsEnd: i['skip_seconds_end'],
+          skipSecondsStart: i['skip_seconds'] ?? 0,
+          skipSecondsEnd: i['skip_seconds_end'] ?? 0,
           chapterLink: i['chapter_link'],
           source: DataSource.database,
         );

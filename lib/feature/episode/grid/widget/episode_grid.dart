@@ -216,6 +216,10 @@ class _InteractiveEpisodeGridState extends State<InteractiveEpisodeGrid> {
       _layout = widget.actionBarConfiguration.layout;
       update = true;
     }
+    if (widget.additionalSliversList != oldWidget.additionalSliversList) {
+      slivers = null;
+      update = true;
+    }
   }
 
   @override

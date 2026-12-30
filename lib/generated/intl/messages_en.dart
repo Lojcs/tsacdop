@@ -199,6 +199,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "editGroupName": MessageLookupByLibrary.simpleMessage("Edit group name"),
     "endOfEpisode": MessageLookupByLibrary.simpleMessage("Play until end"),
     "episode": m4,
+    "errorDownloadCorrupted": MessageLookupByLibrary.simpleMessage(
+      "Download Corrupted",
+    ),
+    "errorNetworkError": MessageLookupByLibrary.simpleMessage("Network Error"),
     "fastForward": MessageLookupByLibrary.simpleMessage("Fast forward"),
     "fastRewind": MessageLookupByLibrary.simpleMessage("Fast rewind"),
     "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage(

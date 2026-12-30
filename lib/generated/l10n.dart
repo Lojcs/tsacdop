@@ -543,6 +543,26 @@ class S {
     );
   }
 
+  /// `Download Corrupted`
+  String get errorDownloadCorrupted {
+    return Intl.message(
+      'Download Corrupted',
+      name: 'errorDownloadCorrupted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Network Error`
+  String get errorNetworkError {
+    return Intl.message(
+      'Network Error',
+      name: 'errorNetworkError',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Fast forward`
   String get fastForward {
     return Intl.message(

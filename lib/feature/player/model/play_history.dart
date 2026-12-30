@@ -1,38 +1,34 @@
+import 'package:equatable/equatable.dart';
+
 import '../../episode/state/episode_state.dart';
 
-class PlayHistory {
+class PlayHistory extends Equatable {
   /// Episdoe title.
-  String? title;
+  final String title;
 
   /// Episode url
-  String? url;
+  final String url;
 
   /// Play record seconds.
-  int? seconds;
+  final int seconds;
 
   /// Play record count,
-  double? seekValue;
+  final double seekValue;
 
   /// Listened date.
-  DateTime? playdate;
+  final DateTime playdate;
 
-  PlayHistory(
-    this.title,
-    this.url,
-    this.seconds,
-    this.seekValue, {
-    this.playdate,
-  });
+  final int episodeId;
 
-  int? _episodeId;
-  int? get episodeId => _episodeId;
+  PlayHistory({
+    required this.title,
+    required this.url,
+    required this.seconds,
+    required this.seekValue,
+    DateTime? playdate,
+    required this.episodeId,
+  }) : playdate = playdate ?? DateTime.now();
 
-  Future<void> getEpisodeId(EpisodeState eState) async {
-    var episodes = await eState.getEpisodes(episodeUrls: [url!]);
-    if (episodes.isEmpty) {
-      _episodeId = null;
-    } else {
-      _episodeId = episodes[0];
-    }
-  }
+  @override
+  List<Object?> get props => [episodeId, seconds, playdate];
 }

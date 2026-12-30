@@ -339,10 +339,11 @@ class EpisodeState extends ChangeNotifier {
     changedIds.clear();
     for (var id in ids) {
       final history = PlayHistory(
-        _episodeMap[id]!.title,
-        _episodeMap[id]!.enclosureUrl,
-        seconds,
-        seekValue,
+        episodeId: id,
+        title: _episodeMap[id]!.title,
+        url: _episodeMap[id]!.enclosureUrl,
+        seconds: seconds,
+        seekValue: seekValue,
       );
       await _dbHelper.saveHistory(history);
       _episodeMap[id] = _episodeMap[id]!.copyWith(isPlayed: true);

@@ -146,18 +146,23 @@ class _MiniPanel extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 2,
-                    child: Selector<AudioState, (bool, double, String?)>(
+                    child: Selector<AudioState, (bool, double, AudioError?)>(
                       selector: (_, audio) => (
                         audio.buffering,
                         (audio.audioDuration - audio.audioPosition) / 1000,
-                        audio.remoteErrorMessage,
+                        audio.audioError,
                       ),
                       builder: (_, data, __) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 10),
                           child: data.$3 != null
                               ? Text(
-                                  data.$3!,
+                                  switch (data.$3!) {
+                                    .networkError =>
+                                      context.s.errorNetworkError,
+                                    .downloadCorrupted =>
+                                      context.s.errorDownloadCorrupted,
+                                  },
                                   style: const TextStyle(
                                     color: Color(0xFFFF0000),
                                   ),
@@ -1245,14 +1250,14 @@ class _ControlPanelState extends State<ControlPanel>
               SizedBox(height: 16),
               Selector<
                 AudioState,
-                (double, int, int, AudioProcessingState, String?)
+                (double, int, int, AudioProcessingState, AudioError?)
               >(
                 selector: (context, audio) => (
                   audio.seekSliderValue,
                   audio.audioPosition,
                   audio.audioDuration,
                   audio.audioState,
-                  audio.remoteErrorMessage,
+                  audio.audioError,
                 ),
                 builder: (_, data, __) {
                   return Column(
@@ -1290,7 +1295,12 @@ class _ControlPanelState extends State<ControlPanel>
                                 alignment: Alignment.center,
                                 child: data.$5 != null
                                     ? Text(
-                                        data.$5!,
+                                        switch (data.$5!) {
+                                          .networkError =>
+                                            context.s.errorNetworkError,
+                                          .downloadCorrupted =>
+                                            context.s.errorDownloadCorrupted,
+                                        },
                                         style: const TextStyle(
                                           color: Color(0xFFFF0000),
                                         ),

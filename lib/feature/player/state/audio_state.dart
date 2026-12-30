@@ -23,6 +23,8 @@ import '../../../core/extension/extension_helper.dart';
 import '../../episode/state/episode_state.dart';
 import '../../settings/state/setting_state.dart';
 
+enum AudioError { networkError, downloadCorrupted }
+
 class AudioState extends ChangeNotifier {
   /// Database access
   final DBHelper _dbHelper = DBHelper();
@@ -197,7 +199,7 @@ class AudioState extends ChangeNotifier {
   Timer? _clearUndoSeekTimer;
 
   /// Error message.
-  String? _remoteErrorMessage;
+  AudioError? _audioError;
 
   /// Prevents history saving
   bool _playingTemp = false;
@@ -319,7 +321,7 @@ class AudioState extends ChangeNotifier {
   AudioProcessingState get audioState => _audioState;
   bool get buffering => _audioState != AudioProcessingState.ready;
 
-  String? get remoteErrorMessage => _remoteErrorMessage;
+  AudioError? get audioError => _audioError;
 
   /// Sleep timer interval
   Duration get sleepInterval => _sleepInterval;
@@ -482,10 +484,11 @@ class AudioState extends ChangeNotifier {
   /// Sets the history to be saved with the next [saveHistory] call.
   /// Useful for avoiding race conditions.
   void setCurrentHistory() => currentHistory ??= PlayHistory(
-    _episodeBrief!.title,
-    _episodeBrief!.enclosureUrl,
-    _audioPosition ~/ 1000,
-    _seekSliderValue,
+    episodeId: _episodeId!,
+    title: _episodeBrief!.title,
+    url: _episodeBrief!.enclosureUrl,
+    seconds: _audioPosition ~/ 1000,
+    seekValue: _seekSliderValue,
   );
 
   /// Saves current history and position
@@ -502,9 +505,10 @@ class AudioState extends ChangeNotifier {
 
       if (_lastHistory != currentHistory) {
         _lastHistory = currentHistory;
-        if (_seekSliderValue > 0.95 || (skipped && _markPlayedOnSkip)) {
+        if (currentHistory!.seekValue! > 0.95 ||
+            (skipped && _markPlayedOnSkip)) {
           await _episodeState.setPlayed(
-            [_episodeId!],
+            [currentHistory!.episodeId!],
             seconds: currentHistory!.seconds!,
             seekValue: currentHistory!.seekValue!,
           );
@@ -747,6 +751,7 @@ class AudioState extends ChangeNotifier {
           Future<void> removeFirstFuture = Future(() {});
           // Handle episode change
           if (item.extras!["index"] != null) {
+            _audioError = null;
             int newIndex = item.extras!["index"];
             if (_playlistBeingEdited == 0) {
               if (item != _mediaItem) {
@@ -764,8 +769,8 @@ class AudioState extends ChangeNotifier {
             } else {
               _undoButtonPositionsStack.clear();
             }
-            await loadEpisodeHistoryPosition(id: _episodeId);
-            _loadStartPosition();
+            // await loadEpisodeHistoryPosition(id: _episodeId);
+            // _loadStartPosition();
             _skipStart = true;
             _skipEnd = true;
             _audioDuration = item.duration!.inMilliseconds;
@@ -812,22 +817,21 @@ class AudioState extends ChangeNotifier {
             await _audioHandler.stop();
           }
           _audioState = event.processingState;
-
-          /// Get error state.
-          if (_audioState == AudioProcessingState.error) {
-            _remoteErrorMessage = 'Network Error';
-          }
-
-          /// Reset error state.
-          if (_audioState != AudioProcessingState.error) {
-            _remoteErrorMessage = null;
-          }
           notifyListeners();
           await removeFirstFuture;
         });
     _customEventSubscription ??= _audioHandler.customEvent.distinct().listen((
       event,
     ) async {
+      if (event['error'] != null) {
+        if (event['error'] == "Source error") {
+          if (_audioState == .idle && _episodeBrief!.isDownloaded) {
+            _audioError = .downloadCorrupted;
+          } else {
+            _audioError = .networkError;
+          }
+        }
+      }
       if (event['playerRunning'] == false && _playerRunning) {
         await saveHistory(savePosition: true);
         _historyPosition = _audioPosition;
@@ -836,6 +840,12 @@ class AudioState extends ChangeNotifier {
         notifyListeners();
       }
       if (event['preSeekPosition'] != null && !_undoSeekOngoing) {
+        if (_skipEnd && _episodeId != null) {
+          if (_audioPosition >
+              (_audioDuration - _episodeBrief!.skipSecondsEnd * 1000)) {
+            _skipEnd = false;
+          }
+        }
         Duration seekAmount = Duration(
           milliseconds: (event['preSeekPosition'] - _audioPosition).abs(),
         );
@@ -885,7 +895,7 @@ class AudioState extends ChangeNotifier {
               _episodeBrief!.skipSecondsEnd,
               -1,
             ]);
-            await seekTo(_audioDuration);
+            await skipToNext();
           }
         }
         // Save position every 10 seconds
@@ -1138,8 +1148,8 @@ class AudioState extends ChangeNotifier {
         _playlist.isQueue &&
         index == 0 &&
         _playlist.isNotEmpty) {
-      loadEpisodeHistoryPosition();
-      _loadStartPosition();
+      // loadEpisodeHistoryPosition();
+      // _loadStartPosition();
     }
     notifyListeners();
     await seekFuture;
@@ -1307,7 +1317,7 @@ class AudioState extends ChangeNotifier {
   }
 
   Future<void> resumeAudio() async {
-    _remoteErrorMessage = null;
+    _audioError = null;
     if (_audioState != AudioProcessingState.loading) {
       _audioHandler.play();
     }
@@ -1315,7 +1325,7 @@ class AudioState extends ChangeNotifier {
 
   /// Plays next episode in playlist, ends playback if there isn't one.
   Future<void> skipToNext() async {
-    _remoteErrorMessage = null;
+    _audioError = null;
     if (_playlist.length - _episodeIndex > 1) {
       if (effectiveAutoPlay) {
         await _audioHandler.skipToNext(true);
@@ -1658,6 +1668,9 @@ class CustomAudioHandler extends BaseAudioHandler
 
       final last = remapped.lastIndexWhere((e) => e is! NoneControl);
       remapped = remapped.sublist(0, last + 1);
+      _player.errorStream.listen((ex) {
+        customEvent.add({'error': ex.message});
+      });
       playbackState.add(
         playbackState.value.copyWith(
           controls: remapped,
@@ -1974,6 +1987,8 @@ class CustomAudioHandler extends BaseAudioHandler
   Future<void> _innerCombinedSeek() async {
     Duration? position;
     int? index;
+    int targetIndex = _index;
+    MediaItem targetMediaItem = currentMediaItem!;
     Duration preSeekPosition = _position;
     DateTime preSeekTime = DateTime.now();
     customEvent.add({'preSeekPosition': _position.inMilliseconds});
@@ -1984,6 +1999,10 @@ class CustomAudioHandler extends BaseAudioHandler
     while (seekTarget.isValid) {
       position = seekTarget.position;
       index = seekTarget.index;
+      if (index != null) {
+        targetIndex = index;
+        targetMediaItem = queue.value[index];
+      }
       seekTarget = .invalid();
       if (position != null) _position = position;
       await _player.seek(position, index: index);
@@ -1992,7 +2011,9 @@ class CustomAudioHandler extends BaseAudioHandler
     if (position != null) {
       Duration timeSpan = DateTime.now().difference(preSeekTime);
       Duration errorMargin = Duration(seconds: 1);
-      while (_player.position - position > timeSpan + errorMargin ||
+      while (targetMediaItem == currentMediaItem &&
+              targetIndex == index &&
+              _player.position - position > timeSpan + errorMargin ||
           _player.position - position < -errorMargin) {
         log(
           "Seek unsucessful & took $timeSpan. Before seek: $preSeekPosition, seek target: $position, seek result: ${_player.position}. Trying again...",
