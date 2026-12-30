@@ -5,6 +5,7 @@ import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:equatable/equatable.dart';
 import 'package:path/path.dart' as path;
 
+import '../../../core/misc/helpers.dart';
 import '../../episode/model/episode_brief.dart';
 
 part "episode_task.g.dart";
@@ -62,7 +63,7 @@ class EpisodeTask({
     if (cleanTitle.length > 100 - titleTail.length) {
       cleanTitle = cleanTitle.substring(0, 100 - titleTail.length);
     }
-    final fileName = '$cleanTitle$titleTail';
+    final fileName = sanitizeFilename('$cleanTitle$titleTail');
     return EpisodeTask(
       episodeId: episode.id,
       downloadTask: DownloadTask(

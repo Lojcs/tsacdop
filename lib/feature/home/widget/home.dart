@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart' hide NestedScrollView, showSearch;
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:line_icons/line_icons.dart';
@@ -317,7 +316,7 @@ class _PlaylistButton extends StatelessWidget {
         icon: Icon(Icons.playlist_play, size: 24),
         tooltip: s.menu,
         clipBehavior: Clip.antiAlias,
-        constraints: BoxConstraints.tightFor(width: 160),
+        constraints: const BoxConstraints.tightFor(width: 180),
         itemBuilder: (context) => [
           if (!audio.playerRunning && audio.episodeBrief != null)
             PopupMenuItem(
@@ -354,7 +353,12 @@ class _PlaylistButton extends StatelessWidget {
               children: <Widget>[
                 Icon(Icons.playlist_play),
                 SizedBox(width: 10),
-                Text(s.homeMenuPlaylist),
+                Text(
+                  s.homeMenuPlaylist,
+                  style: context.textTheme.bodyMedium!.copyWith(
+                    fontVariations: [FontVariation.width(100)],
+                  ),
+                ),
               ],
             ),
           ),

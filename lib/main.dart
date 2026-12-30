@@ -5,19 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalMaterialLocalizations;
 import 'package:google_fonts/google_fonts.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
+import 'core/state/meta_state.dart';
 import 'feature/intro/widget/app_intro.dart';
-import 'feature/episode/state/episode_state.dart';
 
 import 'generated/l10n.dart';
 import 'feature/home/widget/home.dart';
-import 'feature/player/state/audio_state.dart';
-import 'feature/download/state/download_state.dart';
-import 'feature/podcast/state/podcast_state.dart';
 import 'feature/settings/state/setting_state.dart';
-import 'feature/player/model/playlist.dart';
 import 'core/misc/logger.dart';
 import 'core/extension/extension_helper.dart';
 
@@ -35,14 +30,6 @@ Future main() async {
     timeDilation = 1.0;
     WidgetsFlutterBinding.ensureInitialized();
 
-    await Logger.instance.log("Settings state starting.");
-    final settings = SettingState();
-    await settings.ready;
-    await Logger.instance.log("Settings state started.");
-
-    final documents = await getApplicationDocumentsDirectory();
-    final podcastState = PodcastState(documents);
-    await podcastState.ready;
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
@@ -50,18 +37,19 @@ Future main() async {
         statusBarColor: Colors.transparent,
       ),
     );
+
+    final MetaState meta = await .create();
     await Logger.instance.log("Ready to run ui.");
     runApp(
       MultiProvider(
         providers: [
-          ChangeNotifierProvider.value(value: settings),
-          ChangeNotifierProvider(create: (_) => EpisodeState()),
-          ChangeNotifierProvider.value(value: podcastState),
-          ChangeNotifierProvider(
-            lazy: false, // TODO: Check if these are actually needed.
-            create: (_) => DownloadState(),
+          ChangeNotifierProvider.value(
+            value: meta.settingState as SettingState,
           ),
-          ChangeNotifierProvider(lazy: false, create: (_) => AudioState()),
+          ChangeNotifierProvider.value(value: meta.podcastState),
+          ChangeNotifierProvider.value(value: meta.episodeState),
+          ChangeNotifierProvider.value(value: meta.downloadState),
+          ChangeNotifierProvider.value(value: meta.audioState),
         ],
         child: MyApp(),
       ),
@@ -76,14 +64,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // These are to allow access to other state objects.
-    // They are assigned here instead of at construction to allow quick reloading. // TODO: Is that really true?
-    context.episodeState.context = context;
-    context.podcastState.context = context;
-    context.downloadState.context = context;
-    context.audioState.context = context;
-    final browsableLibrary = BrowsableLibrary(context);
-    context.audioState.browsableLibrary = browsableLibrary;
     Logger.instance.log("Building ui.");
     return Selector<
       SettingState,
@@ -115,9 +95,7 @@ class MyApp extends StatelessWidget {
           darkTheme: data.trueBlack ? data.blackTheme : data.darkTheme,
           localizationsDelegates: [
             S.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           locale: data.localeOverride,
           supportedLocales: S.delegate.supportedLocales,

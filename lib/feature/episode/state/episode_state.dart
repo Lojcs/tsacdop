@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/state/meta_state.dart';
 import '../../../generated/l10n.dart';
 import '../../../core/service/database.dart';
 import '../../podcast/model/podcast_brief.dart';
 import '../../group/model/podcast_group.dart';
 import '../../home/model/tab_configuration.dart';
-import '../../../core/extension/extension_helper.dart';
 import '../../player/state/audio_state.dart';
 import '../model/episode_brief.dart';
 
@@ -18,23 +18,13 @@ import '../../settings/state/tsacdop_settings.dart';
 class EpisodeState extends ChangeNotifier {
   final DBHelper _dbHelper = DBHelper();
 
-  late TsacdopSettings _settingState;
-  late AudioState _audioState;
-  late DownloadState _downloadState;
-  late PodcastState _podcastState;
-  bool _background = true;
-  set context(BuildContext context) {
-    _settingState = context.settingState;
-    _audioState = context.audioState;
-    _downloadState = context.downloadState;
-    _podcastState = context.podcastState;
-    _background = false;
-  }
-
-  /// Only use in background.
-  set settingState(TsacdopSettings settings) => _settingState = settings;
-
-  bool get background => _background;
+  TsacdopSettings get _settingState => _meta.settingState;
+  AudioState? get _audioState => _meta.audioState;
+  DownloadState get _downloadState => _meta.downloadState;
+  PodcastState get _podcastState => _meta.podcastState;
+  bool get _background => _meta.background;
+  late final MetaState _meta;
+  set meta(MetaState meta) => _meta = meta;
 
   /// episode id : EpisodeBrief
   final Map<int, EpisodeBrief> _episodeMap = {};
@@ -71,6 +61,8 @@ class EpisodeState extends ChangeNotifier {
   Set<int> changedIds = {};
 
   EpisodeState();
+
+  Future<void> init() async {}
 
   /// Ensures the episodes with the given ids are cached.
   /// Returns the ids not found in database.
@@ -117,7 +109,7 @@ class EpisodeState extends ChangeNotifier {
     List<String>? customFilters,
     List<String>? customArguements,
   }) async {
-    if (!background) _settingState.lastUsedTime.set(DateTime.now());
+    if (!_background) _settingState.lastUsedTime.set(DateTime.now());
     List<EpisodeBrief> episodes = await _dbHelper.getEpisodes(
       podcastIds: podcastIds,
       excludedFeedIds: excludedFeedIds,
@@ -197,14 +189,12 @@ class EpisodeState extends ChangeNotifier {
     List<int> ids, {
     bool deleteFromDatabase = true,
   }) async {
-    final dState = background ? DownloadState() : _downloadState;
-    await dState.ready;
     final downloaded = await getEpisodes(
       episodeIds: ids,
       filterDownloaded: true,
     );
     for (var id in downloaded) {
-      await dState.removeDownload(id);
+      await _downloadState.removeDownload(id);
     }
     for (var id in ids) {
       if (_episodeMap.remove(id) != null) deletedIds.add(id);
@@ -349,10 +339,11 @@ class EpisodeState extends ChangeNotifier {
     changedIds.clear();
     for (var id in ids) {
       final history = PlayHistory(
-        _episodeMap[id]!.title,
-        _episodeMap[id]!.enclosureUrl,
-        seconds,
-        seekValue,
+        episodeId: id,
+        title: _episodeMap[id]!.title,
+        url: _episodeMap[id]!.enclosureUrl,
+        seconds: seconds,
+        seekValue: seekValue,
       );
       await _dbHelper.saveHistory(history);
       _episodeMap[id] = _episodeMap[id]!.copyWith(isPlayed: true);
@@ -410,8 +401,8 @@ class EpisodeState extends ChangeNotifier {
     );
     changedIds.add(episodeId);
     globalChange = !globalChange;
-    if (!background) {
-      _audioState.updateEpisodeMediaID(_episodeMap[episodeId]!);
+    if (!_background) {
+      _audioState!.updateEpisodeMediaID(_episodeMap[episodeId]!);
     }
     notifyListeners();
   }
@@ -434,8 +425,8 @@ class EpisodeState extends ChangeNotifier {
     );
     changedIds.add(episodeId);
     globalChange = !globalChange;
-    if (!background) {
-      _audioState.updateEpisodeMediaID(_episodeMap[episodeId]!);
+    if (!_background) {
+      _audioState!.updateEpisodeMediaID(_episodeMap[episodeId]!);
     }
     notifyListeners();
   }

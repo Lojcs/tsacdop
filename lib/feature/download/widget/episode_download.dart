@@ -1,9 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../episode/state/episode_state.dart';
 import '../state/download_state.dart';
 import '../state/episode_task.dart';
 import '../../../core/extension/extension_helper.dart';
@@ -25,13 +24,14 @@ class _DownloadButtonState extends State<DownloadButton> {
     );
   }
 
-  Widget _buttonOnMenu(Widget widget, Function() onTap) => Material(
+  Widget _buttonOnMenu(Widget widget, {required Function() onTap}) => Material(
     color: Colors.transparent,
     child: InkWell(
       onTap: onTap,
       child: Container(
         height: 50.0,
         padding: EdgeInsets.symmetric(horizontal: 15.0),
+        alignment: Alignment.center,
         child: widget,
       ),
     ),
@@ -76,109 +76,99 @@ class _DownloadButtonState extends State<DownloadButton> {
   Widget _downloadButton(EpisodeTask? task, BuildContext context) {
     switch (task?.status?.status) {
       case null:
+        return Selector<EpisodeState, bool>(
+          selector: (_, eState) => eState[widget.episodeId].isDownloaded,
+          builder: (context, value, _) => _buttonOnMenu(
+            SizedBox(
+              height: 20,
+              width: 20,
+              child: CustomPaint(
+                painter: value
+                    ? DownloadPainter(
+                        progressColor: context.primaryColor,
+                        color: context.primaryColor,
+                        fraction: 1,
+                        progress: 1,
+                      )
+                    : DownloadPainter(
+                        progressColor: context.primaryColor,
+                        color:
+                            Colors.grey[context.brightness == Brightness.light
+                                ? 700
+                                : 500],
+                        fraction: 0,
+                        progress: 0,
+                      ),
+              ),
+            ),
+            onTap: value
+                ? () => _deleteDownload(widget.episodeId)
+                : () => context.downloadState.manualDownload(context, [
+                    widget.episodeId,
+                  ]),
+          ),
+        );
+      case .enqueued || .running || .waitingToRetry:
         return _buttonOnMenu(
-          Center(
-            child: SizedBox(
+          TweenAnimationBuilder(
+            duration: Duration(milliseconds: 1000),
+            tween: Tween(begin: 0.0, end: 1.0),
+            builder: (context, dynamic fraction, child) => SizedBox(
               height: 20,
               width: 20,
               child: CustomPaint(
                 painter: DownloadPainter(
-                  color: Colors
-                      .grey[context.brightness == Brightness.light ? 700 : 500],
-                  fraction: 0,
+                  color: context.primaryColor,
+                  fraction: fraction,
                   progressColor: context.primaryColor,
+                  progress: (task!.progress?.progress ?? 0),
                 ),
               ),
             ),
           ),
-          () =>
-              context.downloadState.manualDownload(context, [widget.episodeId]),
-        );
-      case .enqueued || .running || .waitingToRetry:
-        return Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => context.downloadState.pauseDownload(widget.episodeId),
-            child: Container(
-              height: 50.0,
-              alignment: Alignment.center,
-              padding: EdgeInsets.symmetric(horizontal: 15.0),
-              child: TweenAnimationBuilder(
-                duration: Duration(milliseconds: 1000),
-                tween: Tween(begin: 0.0, end: 1.0),
-                builder: (context, dynamic fraction, child) => SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CustomPaint(
-                    painter: DownloadPainter(
-                      color: context.primaryColor,
-                      fraction: fraction,
-                      progressColor: context.primaryColor,
-                      progress: (task!.progress?.progress ?? 0),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          onTap: () => context.downloadState.pauseDownload(widget.episodeId),
         );
       case .complete:
-        return Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => _deleteDownload(widget.episodeId),
-            child: Container(
-              height: 50.0,
-              alignment: Alignment.center,
-              padding: EdgeInsets.symmetric(horizontal: 15),
-              child: SizedBox(
-                height: 20,
-                width: 20,
-                child: CustomPaint(
-                  painter: DownloadPainter(
-                    color: context.primaryColor,
-                    fraction: 1,
-                    progressColor: context.primaryColor,
-                    progress: 1,
-                  ),
-                ),
+        return _buttonOnMenu(
+          SizedBox(
+            height: 20,
+            width: 20,
+            child: CustomPaint(
+              painter: DownloadPainter(
+                progressColor: context.primaryColor,
+                color: context.primaryColor,
+                fraction: 1,
+                progress: 1,
               ),
             ),
           ),
+          onTap: () => _deleteDownload(widget.episodeId),
         );
       case .failed || .canceled || .notFound:
         return _buttonOnMenu(
           Icon(Icons.refresh, color: Colors.red),
-          () => context.downloadState.pauseDownload(widget.episodeId),
+          onTap: () => context.downloadState.retryDownload(widget.episodeId),
         );
       case .paused:
-        return Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => context.downloadState.resumeDownload(widget.episodeId),
-            child: Container(
-              height: 50.0,
-              alignment: Alignment.center,
-              padding: EdgeInsets.symmetric(horizontal: 15),
-              child: TweenAnimationBuilder(
-                duration: Duration(milliseconds: 500),
-                tween: Tween(begin: 0.0, end: 1.0),
-                builder: (context, dynamic fraction, child) => SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CustomPaint(
-                    painter: DownloadPainter(
-                      color: context.primaryColor,
-                      fraction: 1,
-                      progressColor: context.primaryColor,
-                      progress: (task!.progress?.progress ?? 0),
-                      pauseProgress: fraction,
-                    ),
-                  ),
+        return _buttonOnMenu(
+          TweenAnimationBuilder(
+            duration: Duration(milliseconds: 500),
+            tween: Tween(begin: 0.0, end: 1.0),
+            builder: (context, dynamic fraction, child) => SizedBox(
+              height: 20,
+              width: 20,
+              child: CustomPaint(
+                painter: DownloadPainter(
+                  color: context.primaryColor,
+                  fraction: 1,
+                  progressColor: context.primaryColor,
+                  progress: (task!.progress?.progress ?? 0),
+                  pauseProgress: fraction,
                 ),
               ),
             ),
           ),
+          onTap: () => context.downloadState.resumeDownload(widget.episodeId),
         );
     }
   }

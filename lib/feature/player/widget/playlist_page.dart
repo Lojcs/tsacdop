@@ -59,7 +59,7 @@ class _PlaylistDetailState extends State<PlaylistDetail> {
               splashRadius: 20,
               icon: Icon(Icons.delete_outline_rounded),
               onPressed: () {
-                context.read<AudioState>().removeIndexesFromPlaylist(
+                context.read<AudioState>().removeIndecesFromPlaylist(
                   _selectedEpisodes,
                   playlist: widget.playlist,
                 );
@@ -146,10 +146,7 @@ class _PlaylistBodyState extends State<_PlaylistBody> {
       onReorder: (oldIndex, newIndex) async {
         if (newIndex > oldIndex) newIndex -= 1;
         final episode = episodes.removeAt(oldIndex);
-        episodes.insert(
-          newIndex,
-          episode,
-        ); // Without this the animation isn't smooth as the below call takes time to complete
+        episodes.insert(newIndex, episode); // Without this the animation isn't smooth as the below call takes time to complete
         setState(() {});
         await context.read<AudioState>().reorderPlaylist(
           oldIndex,

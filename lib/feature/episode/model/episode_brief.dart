@@ -7,6 +7,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:linkify/linkify.dart';
 import 'package:webfeed/webfeed.dart';
+
 import '../../../generated/l10n.dart';
 import '../../podcast/model/podcast_brief.dart';
 import '../../settings/model/theme_data.dart';

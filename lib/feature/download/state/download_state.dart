@@ -1,40 +1,33 @@
 import 'dart:async';
 import 'dart:developer' as developer;
-import 'dart:developer' as dev;
 import 'dart:io';
-import 'dart:isolate';
-import 'dart:ui';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/misc/ListedMap.dart';
 import '../../../core/service/database.dart';
+import '../../../core/state/meta_state.dart';
 import '../../episode/model/episode_brief.dart';
 import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/general_dialog.dart';
 import '../../episode/state/episode_state.dart';
-import '../../settings/state/setting_state.dart';
+import '../../settings/state/tsacdop_settings.dart';
 import 'episode_task.dart';
 
 /// State object that manages episode downloads. [EpisodeState] aware.
 /// Uses [FileDownloader] database tracking for only ongoing downloads.
 class DownloadState extends ChangeNotifier {
   final DBHelper _dbHelper = DBHelper();
-  late SettingState _settingState = SettingState();
-  late EpisodeState _episodeState;
-  bool background = true;
-
-  set context(BuildContext context) {
-    _settingState = context.settingState;
-    _episodeState = context.episodeState;
-    background = false;
-  }
+  TsacdopSettings get _settingState => _meta.settingState;
+  EpisodeState get _episodeState => _meta.episodeState;
+  bool get _background => _meta.background;
+  late final MetaState _meta;
+  set meta(MetaState meta) => _meta = meta;
 
   /// Downloader instance.
   final FileDownloader downloader = FileDownloader();
@@ -61,18 +54,16 @@ class DownloadState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Create download state. Foreground mode requires the assignment of [context]
-  /// and updates [EpisodeState] with download status and notifies its listeners.
+  /// Create download state.
+  /// Foreground mode updates [EpisodeState] with download status and notifies its listeners.
   /// Background mode updates the database directly and doesn't notify.
-  /// [downloadsComplete] is signaled when all downloads are finished.
   ///
-  /// Wait for [ready] before using.
-  new() {
-    ready = _init();
-  }
+  /// Call and await [init] after construction.
+  new();
 
-  /// Seperate function to keep async functions ordered.
-  Future<void> _init() async {
+  /// Must be called and awaited before the instance is used.
+  /// Must be called after the meta assignment.
+  Future<void> init() async {
     await downloader.ready;
     _listenToUpdates();
     downloader.configureNotification(
@@ -80,17 +71,18 @@ class DownloadState extends ChangeNotifier {
       progressBar: true,
     );
     await downloader.start();
-    await _settingState.ready;
     await _startNetworkListener();
     await autoDelete();
     notifyListeners();
   }
 
   void _listenToUpdates() {
-    _taskUpdateSubscription = downloader.updates.listen(_taskUpdateListener);
-    _taskRecordSubscription = downloader.database.updates.listen(
-      _taskRecordListener,
-    );
+    try {
+      _taskUpdateSubscription = downloader.updates.listen(_taskUpdateListener);
+      _taskRecordSubscription = downloader.database.updates.listen(
+        _taskRecordListener,
+      );
+    } on StateError catch (_) {}
   }
 
   Future<void> _taskUpdateListener(TaskUpdate update) async {
@@ -100,6 +92,9 @@ class DownloadState extends ChangeNotifier {
       task = _ongoingEpisodeTasks[episodeId]!;
     } else {
       task = .fromDownloadTask(update.task as DownloadTask);
+      if (!_background) {
+        await _episodeState.cacheEpisodes([episodeId]);
+      }
     }
     switch (update) {
       case TaskStatusUpdate _:
@@ -117,7 +112,7 @@ class DownloadState extends ChangeNotifier {
     if (record.status == .complete) {
       await _onDownloadFinished(record.task as DownloadTask);
     } else {
-      if (!background) {
+      if (!_background) {
         await _episodeState.cacheEpisodes([int.parse(record.taskId)]);
       }
     }
@@ -130,28 +125,17 @@ class DownloadState extends ChangeNotifier {
     // I tried to combine these two but audioplayer only seems to work if the
     // file name is uri encoded and file only works if it is not.
     final filePath = await downloadTask.filePath();
-    var fileStat = await File(filePath).stat();
     final fileUri = Uri.file(filePath).toString();
+    var fileStat = await File(filePath).stat();
     var duration = await AudioPlayer().setUrl(fileUri);
-    if (!background) {
-      await _episodeState.cacheEpisodes([episodeId]);
-      await _episodeState.setDownloaded(
-        episodeId,
-        mediaId: fileUri,
-        size: fileStat.size,
-        duration: duration?.inSeconds ?? 0,
-      );
-    } else {
-      await _dbHelper.setDownloaded(
-        episodeId,
-        mediaId: fileUri,
-        size: fileStat.size,
-        duration: duration?.inSeconds ?? 0,
-      );
-    }
+    await _episodeState.cacheEpisodes([episodeId]);
+    await _episodeState.setDownloaded(
+      episodeId,
+      mediaId: fileUri,
+      size: fileStat.size,
+      duration: duration?.inSeconds ?? 0,
+    );
   }
-
-  late Future<void> ready;
 
   @override
   void dispose() async {
@@ -259,17 +243,9 @@ class DownloadState extends ChangeNotifier {
   /// Removes a completed download and unmarks the episode.
   Future<void> removeCompletedDownload(int episodeId) async {
     final EpisodeBrief episode;
-    if (background) {
-      episode = (await _dbHelper.getEpisodes(episodeIds: [episodeId])).first;
-      await _dbHelper.unsetDownloaded(
-        episodeId,
-        enclosureUrl: episode.enclosureUrl,
-      );
-    } else {
-      await _episodeState.cacheEpisodes([episodeId]);
-      episode = _episodeState[episodeId];
-      await _episodeState.unsetDownloaded(episodeId);
-    }
+    await _episodeState.cacheEpisodes([episodeId]);
+    episode = _episodeState[episodeId];
+    await _episodeState.unsetDownloaded(episodeId);
     final file = Uri.parse(episode.mediaId).toFile();
     if (await file.exists()) await file.delete();
   }
@@ -370,7 +346,7 @@ class DownloadState extends ChangeNotifier {
     }
     if (episodes.isNotEmpty) {
       for (var episode in episodes) {
-        await removeOngoingDownload(episode.id);
+        await removeDownload(episode.id);
       }
     }
     developer.log("Auto deleted ${episodes.length} episodes");

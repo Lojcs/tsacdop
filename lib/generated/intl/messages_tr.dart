@@ -67,49 +67,49 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m17(count) =>
       "${Intl.plural(count, zero: '${count} ay', one: '${count} ay', other: '${count} ay')}";
 
-  static String m18(title) => "Bilgiler toplanıyor ${title}";
+  static String m30(title) => "Bilgiler toplanıyor ${title}";
 
-  static String m19(title) =>
+  static String m31(title) =>
       "Abonelik başarısız oldu, bağlantı hatası ${title}";
 
-  static String m20(title) => "Abone ol ${title}";
+  static String m18(title) => "Abone ol ${title}";
 
-  static String m21(title) =>
+  static String m19(title) =>
       "Abonelik başarısız oldu, podcast zaten mevcut ${title}";
 
-  static String m22(title) => "${title}\'a başarıyla abone olundu";
+  static String m20(title) => "${title}\'a başarıyla abone olundu";
 
-  static String m23(title) => "Güncelleme ${title}";
+  static String m21(title) => "Güncelleme ${title}";
 
-  static String m24(title) => "Güncelleme hatası ${title}";
+  static String m22(title) => "Güncelleme hatası ${title}";
 
-  static String m25(count) =>
+  static String m23(count) =>
       "${Intl.plural(count, zero: '', one: 'Podcast', other: 'Podcast\'ler')}";
 
-  static String m26(date) => "${date} tarihinde yayınlandı";
+  static String m24(date) => "${date} tarihinde yayınlandı";
 
-  static String m27(date) => "${date} tarihinde kaldırıldı";
+  static String m25(date) => "${date} tarihinde kaldırıldı";
 
-  static String m28(start, end) => "Program: ${start} - ${end}";
+  static String m36(start, end) => "Program: ${start} - ${end}";
 
-  static String m29(count) =>
+  static String m26(count) =>
       "${Intl.plural(count, zero: '0 sn', one: '${count} sn', other: '${count} sn')}";
 
-  static String m30(count) =>
+  static String m27(count) =>
       "${Intl.plural(count, zero: 'Şimdi', one: '${count} saniye önce', other: '${count} saniye önce')}";
 
-  static String m31(count) => "${count} seçilen";
+  static String m28(count) => "${count} seçilen";
 
-  static String m32(time) => "En son ${time}";
+  static String m29(time) => "En son ${time}";
 
-  static String m33(time) => "${time} Kaldı";
+  static String m32(time) => "${time} Kaldı";
 
-  static String m34(time) => "${time} \'a";
+  static String m33(time) => "${time} \'a";
 
-  static String m35(count) =>
+  static String m34(count) =>
       "${Intl.plural(count, zero: 'Güncelleme yok', one: '${count} bölüm güncellendi', other: '${count} bölüm güncellendi')}";
 
-  static String m36(version) => "Version: ${version}";
+  static String m35(version) => "Version: ${version}";
 
   static String m37(count) =>
       "${Intl.plural(count, zero: '${count} hafta', one: '${count} hafta', other: '${count} hafta')}";
@@ -411,19 +411,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bu bölüm için her hangi bir not mevcut değil.",
     ),
     "none": MessageLookupByLibrary.simpleMessage("Hiçbiri"),
-    "notificaitonFatch": m18,
+    "notificaitonFatch": m30,
     "notificationAddingGroups": MessageLookupByLibrary.simpleMessage(
       "Gruplar ekleniyor ve düzenleniyor.",
     ),
-    "notificationNetworkError": m19,
-    "notificationSubscribe": m20,
-    "notificationSubscribeExisted": m21,
+    "notificationNetworkError": m31,
+    "notificationSubscribe": m18,
+    "notificationSubscribeExisted": m19,
     "notificationSubscribing": MessageLookupByLibrary.simpleMessage(
       "Podcastlere abone olunuyor.",
     ),
-    "notificationSuccess": m22,
-    "notificationUpdate": m23,
-    "notificationUpdateError": m24,
+    "notificationSuccess": m20,
+    "notificationUpdate": m21,
+    "notificationUpdateError": m22,
     "oldestFirst": MessageLookupByLibrary.simpleMessage("Önce eskiler"),
     "opmlFile": MessageLookupByLibrary.simpleMessage("OPML dosyası"),
     "passwdRequired": MessageLookupByLibrary.simpleMessage("Parola gerekli"),
@@ -448,7 +448,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "playlists": MessageLookupByLibrary.simpleMessage("Çalma listeleri"),
     "plugins": MessageLookupByLibrary.simpleMessage("Eklentiler"),
-    "podcast": m25,
+    "podcast": m23,
     "podcastList": MessageLookupByLibrary.simpleMessage("Podcast Listesi"),
     "podcastSubscribed": MessageLookupByLibrary.simpleMessage(
       "Podcaste abone olundu",
@@ -470,7 +470,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Gizlilik sözleşmesi",
     ),
     "publishDate": MessageLookupByLibrary.simpleMessage("Yayın Tarihi"),
-    "published": m26,
+    "published": m24,
     "publishedDaily": MessageLookupByLibrary.simpleMessage("Günlük"),
     "publishedMonthly": MessageLookupByLibrary.simpleMessage("Aylık"),
     "publishedWeekly": MessageLookupByLibrary.simpleMessage("Haftalık"),
@@ -493,7 +493,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "removePodcastDes": MessageLookupByLibrary.simpleMessage(
       "Aboneliği sonlandırmak istediğine emin misin?",
     ),
-    "removedAt": m27,
+    "removedAt": m25,
     "restartAppForEffect": MessageLookupByLibrary.simpleMessage(
       "Değişiklerin etki göstermesi için uygulamayı yeniden başlatın.",
     ),
@@ -503,7 +503,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "scheduleDisabled": MessageLookupByLibrary.simpleMessage(
       "Program devre dışı.",
     ),
-    "scheduleTime": m28,
+    "scheduleTime": m36,
     "search": MessageLookupByLibrary.simpleMessage("Ara"),
     "searchApi": MessageLookupByLibrary.simpleMessage("Arama Api\'si"),
     "searchEngine": MessageLookupByLibrary.simpleMessage("Arama Motoru"),
@@ -519,10 +519,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "searchPodcast": MessageLookupByLibrary.simpleMessage("Podcast ara"),
     "searchWeb": MessageLookupByLibrary.simpleMessage("Web Araması"),
-    "secCount": m29,
-    "secondsAgo": m30,
+    "secCount": m26,
+    "secondsAgo": m27,
     "selectMode": MessageLookupByLibrary.simpleMessage("Seçim Modu"),
-    "selected": m31,
+    "selected": m28,
     "settingStorage": MessageLookupByLibrary.simpleMessage("Depolama"),
     "settings": MessageLookupByLibrary.simpleMessage("Ayarlar"),
     "settingsAccentColor": MessageLookupByLibrary.simpleMessage(
@@ -1014,9 +1014,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Senkronizasyon başladı",
     ),
     "systemDefault": MessageLookupByLibrary.simpleMessage("Sistemi izle"),
-    "timeLastPlayed": m32,
-    "timeLeft": m33,
-    "to": m34,
+    "timeLastPlayed": m29,
+    "timeLeft": m32,
+    "to": m33,
     "toastAddPlaylist": MessageLookupByLibrary.simpleMessage(
       "Çalma listesine eklendi",
     ),
@@ -1079,7 +1079,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "unsupported": MessageLookupByLibrary.simpleMessage("Desteklenmiyor"),
     "updateDate": MessageLookupByLibrary.simpleMessage("Güncellenme tarihi"),
-    "updateEpisodesCount": m35,
+    "updateEpisodesCount": m34,
     "updateFailed": MessageLookupByLibrary.simpleMessage(
       "Güncelleme başarısız, bağlantı hatası",
     ),
@@ -1087,7 +1087,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "usernameRequired": MessageLookupByLibrary.simpleMessage(
       "Kullanıcı adı gerekli",
     ),
-    "version": m36,
+    "version": m35,
     "vpn": MessageLookupByLibrary.simpleMessage("VPN"),
     "weeksCount": m37,
     "welcome": MessageLookupByLibrary.simpleMessage("Tsacdop\'a hoş geldiniz!"),

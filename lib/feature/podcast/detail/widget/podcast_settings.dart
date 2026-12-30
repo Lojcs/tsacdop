@@ -347,10 +347,7 @@ class _PodcastSettingState extends State<PodcastSetting> {
       podcastIds: [podcastId!],
       filterPlayed: false,
     );
-    for (var episode in episodes.map((id) => eState[id])) {
-      final history = PlayHistory(episode.title, episode.enclosureUrl, 0, 1);
-      await _dbHelper.saveHistory(history);
-    }
+    await eState.setPlayed(episodes);
     if (mounted) {
       setState(() {
         _markStatus = MarkStatus.complete;

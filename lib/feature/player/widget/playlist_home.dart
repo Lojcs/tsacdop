@@ -179,18 +179,25 @@ class _PlaylistHomeState extends State<PlaylistHome> {
                           builder: (_, running, __) => running
                               ? Selector<
                                   AudioState,
-                                  (bool, int?, String?, int)
+                                  (bool, int?, AudioError?, int)
                                 >(
                                   selector: (_, audio) => (
                                     audio.buffering,
                                     audio.audioPosition,
-                                    audio.remoteErrorMessage,
+                                    audio.audioError,
                                     audio.audioDuration,
                                   ),
                                   builder: (_, info, __) {
                                     return info.$3 != null
                                         ? Text(
-                                            info.$3!,
+                                            switch (info.$3!) {
+                                              .networkError =>
+                                                context.s.errorNetworkError,
+                                              .downloadCorrupted =>
+                                                context
+                                                    .s
+                                                    .errorDownloadCorrupted,
+                                            },
                                             style: TextStyle(
                                               color: Color(0xFFFF0000),
                                             ),
@@ -397,25 +404,16 @@ class _HistoryState extends State<_History> {
   var dbHelper = DBHelper();
   bool _loadMore = false;
   late Future<List<PlayHistory>> _getData;
-  int? _top;
+  int _top = 20;
 
   @override
   void initState() {
     super.initState();
-    _top = 20;
     _getData = getPlayRecords(_top);
   }
 
-  Future<List<PlayHistory>> getPlayRecords(int? top) async {
-    List<PlayHistory> playHistory;
-    playHistory = await dbHelper.getPlayRecords(top);
-    if (mounted) {
-      EpisodeState eState = context.episodeState;
-      for (var record in playHistory) {
-        await record.getEpisodeId(eState);
-      }
-    }
-    return playHistory;
+  Future<List<PlayHistory>> getPlayRecords(int top) async {
+    return dbHelper.getPlayHistory(top);
   }
 
   Future<void> _loadMoreData() async {
@@ -516,10 +514,10 @@ class _HistoryState extends State<_History> {
     final audio = Provider.of<AudioState>(context, listen: false);
     final s = context.s;
     return SizedBox(
-      child: Selector<AudioState, Playlist>(
-        selector: (_, audio) => audio.playlist,
+      child: Selector<AudioState, bool>(
+        selector: (_, audio) => audio.playlist.contains(episodeId),
         builder: (_, data, __) {
-          return data.contains(episodeId)
+          return data
               ? IconButton(
                   icon: Icon(
                     Icons.playlist_add_check,

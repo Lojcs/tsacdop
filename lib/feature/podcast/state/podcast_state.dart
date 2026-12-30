@@ -17,6 +17,7 @@ import 'package:webfeed/webfeed.dart';
 
 import '../../../core/misc/ListedMap.dart';
 import '../../../core/service/database.dart';
+import '../../../core/state/meta_state.dart';
 import '../detail/widget/opml_helper.dart';
 import '../../episode/model/episode_brief.dart';
 
@@ -25,7 +26,6 @@ import 'package:image/image.dart' as img;
 import 'fireside_data.dart';
 import '../model/podcast_brief.dart';
 import '../../group/model/podcast_group.dart';
-import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/helpers.dart';
 import '../../download/state/download_state.dart';
 import '../../episode/state/episode_state.dart';
@@ -52,17 +52,16 @@ Future<String> downloadPodcastImage(PodcastBrief podcast) async {
 
 /// Global class to manage [PodcastBrief] field updates.
 class PodcastState extends ChangeNotifier {
-  final Directory documents;
+  late final Directory documents;
   final rootIsolateToken = ServicesBinding.rootIsolateToken!;
 
-  /// Wait for ready after construction.
-  PodcastState(this.documents) {
-    BackgroundIsolateBinaryMessenger.ensureInitialized(rootIsolateToken);
-    ready = _loadGroups();
-  }
+  /// Call and await [init] after construction.
+  new();
 
-  /// Load groups
-  Future<void> _loadGroups() async {
+  /// Must be called and awaited before the instance is used.
+  Future<void> init() async {
+    BackgroundIsolateBinaryMessenger.ensureInitialized(rootIsolateToken);
+    documents = await getApplicationDocumentsDirectory();
     final groups = await _dbHelper.getGroups();
     for (var group in groups) {
       _groupMap[group.id] = group;
@@ -70,22 +69,14 @@ class PodcastState extends ChangeNotifier {
     await cacheAllPodcasts();
   }
 
-  late Future<void> ready;
-
   final DBHelper _dbHelper = DBHelper();
 
-  late SettingState _settingState;
-  late EpisodeState _episodeState;
-  late DownloadState _downloadState;
-  bool _background = true;
-  set context(BuildContext context) {
-    _settingState = context.settingState;
-    _episodeState = context.episodeState;
-    _downloadState = context.downloadState;
-    _background = false;
-  }
-
-  bool get background => _background;
+  TsacdopSettings get _settingState => _meta.settingState;
+  EpisodeState get _episodeState => _meta.episodeState;
+  DownloadState get _downloadState => _meta.downloadState;
+  bool get _background => _meta.background;
+  late final MetaState _meta;
+  set meta(MetaState meta) => _meta = meta;
 
   /// podcast id : PodcastBrief
   final Map<String, PodcastBrief> _podcastMap = {};
@@ -179,8 +170,6 @@ class PodcastState extends ChangeNotifier {
 
   /// Unsubscibes from podcast and deletes local data. Safe to call from the background.
   Future<void> unsubscribePodcast(String podcastId) async {
-    final eState = background ? EpisodeState() : _episodeState;
-
     for (var groupId in _groupMap.keys) {
       _groupMap[groupId]!.removeFromGroup(podcastId);
       await _dbHelper.removePodcastFromGroup(
@@ -190,8 +179,10 @@ class PodcastState extends ChangeNotifier {
     }
     groupsChange = !groupsChange;
 
-    final podcastEpisodeIds = await eState.getEpisodes(podcastIds: [podcastId]);
-    eState.deleteEpisodes(podcastEpisodeIds, deleteFromDatabase: false);
+    final podcastEpisodeIds = await _episodeState.getEpisodes(
+      podcastIds: [podcastId],
+    );
+    _episodeState.deleteEpisodes(podcastEpisodeIds, deleteFromDatabase: false);
 
     final podcast = _podcastMap[podcastId]!;
     // final dir = await getApplicationDocumentsDirectory();
@@ -388,8 +379,8 @@ class PodcastState extends ChangeNotifier {
   /// Subscribes to a podcast denoted by its url. Returns the podcast id.
   /// Safe to call from the background.
   Future<String?> subscribePodcastByUrl(String feedUrl) async {
-    final settings = background ? BackgroundSettingState() : _settingState;
-    await settings.ready;
+    final settings = _background ? BackgroundSettingState() : _settingState;
+    await settings.init();
     if (checkPodcast(feedUrl) == null) {
       var (podcast, episodes) = await Isolater(_fetchFeed).run(feedUrl);
       // Sometimes podcasts have multiple rss feeds.
@@ -539,23 +530,12 @@ class PodcastState extends ChangeNotifier {
   /// Safe to call from the background.
   Future<int?> syncPodcast(String podcastId) async {
     dev.log("${DateTime.now()} - Syncing podcast with id: $podcastId");
-    EpisodeState eState;
-    TsacdopSettings settings;
-    if (background) {
-      settings = BackgroundSettingState();
-      await settings.ready;
-      eState = EpisodeState();
-      eState.settingState = settings;
-    } else {
-      settings = _settingState;
-      eState = _episodeState;
-    }
     await _cachePodcast(podcastId);
-    final episodes = await eState.getEpisodes(podcastIds: [podcastId]);
-    await eState.checkUnsetNew(episodes, syncing: true);
+    final episodes = await _episodeState.getEpisodes(podcastIds: [podcastId]);
+    await _episodeState.checkUnsetNew(episodes, syncing: true);
     var result = await Isolater(_syncFeed).run((
       _podcastMap[podcastId]!,
-      episodes.map((e) => eState[e].enclosureUrl).toSet(),
+      episodes.map((e) => _episodeState[e].enclosureUrl).toSet(),
     ));
     if (result != null) {
       var (podcast, newEpisodes) = result;
@@ -574,18 +554,20 @@ class PodcastState extends ChangeNotifier {
       }
       _podcastMap[podcastId] = podcast;
       if (newEpisodes.isNotEmpty) {
-        await _dbHelper.saveSyncedPodcastEpisodes(newEpisodes, settings);
+        await _dbHelper.saveSyncedPodcastEpisodes(newEpisodes, _settingState);
       }
 
       if (podcast.autoDownload) {
-        final savedEpisodes = await eState.getEpisodes(
+        final savedEpisodes = await _episodeState.getEpisodes(
           podcastIds: [podcastId],
           filterNew: true,
           filterDownloaded: false,
         );
-        await startAutoDownload(savedEpisodes.map((e) => eState[e]).toList());
+        await startAutoDownload(
+          savedEpisodes.map((e) => _episodeState[e]).toList(),
+        );
       }
-      await settings.lastSyncTime.set(DateTime.now());
+      await _settingState.lastSyncTime.set(DateTime.now());
       notifyListeners();
       return newEpisodes.length;
     }
@@ -605,16 +587,14 @@ class PodcastState extends ChangeNotifier {
       }
     }
     await Future.wait(futures);
-    final downloader = background ? DownloadState() : _downloadState;
-    await downloader.ready;
-    await downloader.autoDelete();
+    await _downloadState.autoDelete();
     if (!kReleaseMode) {
       final dir = await getApplicationDocumentsDirectory();
       final logFile = File(path.join(dir.path, "syncLog.txt"));
       if (!logFile.existsSync()) logFile.createSync();
       final prevLog = logFile.readAsStringSync();
       final newLog =
-          "$prevLog\n${DateTime.now()} - Synced all. Background: $background, new episodes: $total";
+          "$prevLog\n${DateTime.now()} - Synced all. Background: $_background, new episodes: $total";
       logFile.writeAsStringSync(newLog);
     }
     return total;
@@ -623,10 +603,8 @@ class PodcastState extends ChangeNotifier {
   /// Starts downloading the episodes. Safe to call from the background.
   Future<void> startAutoDownload(List<EpisodeBrief> episodes) async {
     if (episodes.length < 100 && episodes.isNotEmpty) {
-      final downloader = background ? DownloadState() : _downloadState;
-      await downloader.ready;
       for (var episode in episodes) {
-        await downloader.autoDownload(episode);
+        await _downloadState.autoDownload(episode);
       }
     }
   }

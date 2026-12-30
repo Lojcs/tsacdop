@@ -1,5 +1,26 @@
 # Tsacdop-Fork Changelog
 
+## 0.10.4
+Release date 2026/12/31
+
+### Bugfixes
+* @simon-birkholz - Missing media notification, missing text in menus, background playback not working with many languages; caused by blank labels used for missing strings.
+* Downloaded audio files overwriting each other. If you have multiple episodes of a podcast that sound the same, please remove their downloads and redownload them. The player will show an error if an episode can't be played due to this.
+* Auto remove downloads not working.
+* Auto skip seconds at end crashing the app at startup.
+* Audio player auto seeking to last episode's length after loading a new episode.
+* Audio player not saving playback history correctly in some situations.
+* Misc. race conditions.
+
+### Ui fixes
+* Episode detail download status button not displaying correct state.
+* Podcast detail podcast description not opening.
+* Long strings overflowing in some places.
+* Playlist page history tab has missing entries, doesn't update when adding an episode to the current playlist.
+
+### Translations
+* German - Simon Birkholz
+
 ## 0.10.3
 Release date 2026/11/12
 
