@@ -14,23 +14,23 @@ subprojects {
    project.evaluationDependsOn(':app')
 }
 
-import com.android.build.gradle.LibraryExtension
+// import com.android.build.gradle.LibraryExtension
 
-subprojects {
-    plugins.withId("com.android.library") {
-        if (name == "jni") {
-            // extensions.configure(LibraryExtension) { android ->
-                android.defaultConfig {
-                    externalNativeBuild {
-                        cmake {
-                            arguments += "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--build-id=none"
-                        }
-                    }
-                }
-            // }
-        }
-    }
-}
+// subprojects {
+//     plugins.withId("com.android.library") {
+//         if (name == "jni") {
+//             // extensions.configure(LibraryExtension) { android ->
+//                 android.defaultConfig {
+//                     externalNativeBuild {
+//                         cmake {
+//                             arguments += "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--build-id=none"
+//                         }
+//                     }
+//                 }
+//             // }
+//         }
+//     }
+// }
 
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
