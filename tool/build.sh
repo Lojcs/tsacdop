@@ -27,7 +27,7 @@ rm -rf build
 git clone https://github.com/Lojcs/tsacdop --recurse-submodules
 mv tsacdop build
 cd build
-git checkout $branch --force
+git checkout $branch --force --recurse-submodules
 ln -s $keypath android/key.properties
 export PUB_CACHE=$(pwd)/.pub-cache
 .flutter/bin/flutter config --no-analytics
