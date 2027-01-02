@@ -1253,7 +1253,7 @@ class DBHelper {
       return [episode];
     }
     List<int> versionIds = results.map<int>((result) => result['id']).toList();
-    List<EpisodeBrief> versions = await getEpisodes(episodeIds: versionIds);
+    List<EpisodeBrief> versions = await _getEpisodes(episodeIds: versionIds);
     versions = versions.map((e) => e.copyWith(versions: [])).toList();
     for (EpisodeBrief version1 in versions) {
       for (EpisodeBrief version2 in versions) {
@@ -1396,7 +1396,7 @@ class DBHelper {
   Future<List<EpisodeBrief>> getEpisodesWithQuery(EpisodeQuery query) =>
       _getEpisodes(
         podcastIds: query.podcastIds,
-        excludedFeedIds: query.excludedFeedIds,
+        excludedPodcastIds: query.excludedPodcastIds,
         episodeIds: query.episodeIds,
         excludedEpisodeIds: query.excludedEpisodeIds,
         episodeUrls: query.episodeUrls,
@@ -1426,8 +1426,10 @@ class DBHelper {
   Future<List<EpisodeBrief>> _getEpisodes(
   // TODO: Optimize the query via indexes and intersects
   {
+    List<String>? groupIds,
+    List<String>? excludedGroupIds,
     List<String>? podcastIds,
-    List<String>? excludedFeedIds,
+    List<String>? excludedPodcastIds,
     List<int>? episodeIds,
     List<int>? excludedEpisodeIds,
     List<String>? episodeUrls,
@@ -1464,17 +1466,28 @@ class DBHelper {
     List<String> filters = [];
     List arguments = [];
     query.add(" FROM Episodes E INNER JOIN PodcastLocal P ON E.feed_id = P.id");
+    query.add(" INNER JOIN Podcast_Group G ON P.id = G.podcast_id");
     query.add(" LEFT JOIN PlayHistory H ON E.enclosure_url = H.enclosure_url");
 
+    if (groupIds != null && groupIds.isNotEmpty) {
+      filters.add(" G.group_id IN (${(", ?" * groupIds.length).substring(2)})");
+      arguments.addAll(groupIds);
+    }
+    if (excludedGroupIds != null && excludedGroupIds.isNotEmpty) {
+      filters.add(
+        " G.group_id NOT IN (${(", ?" * excludedGroupIds.length).substring(2)})",
+      );
+      arguments.addAll(excludedGroupIds);
+    }
     if (podcastIds != null && podcastIds.isNotEmpty) {
       filters.add(" P.id IN (${(", ?" * podcastIds.length).substring(2)})");
       arguments.addAll(podcastIds);
     }
-    if (excludedFeedIds != null && excludedFeedIds.isNotEmpty) {
+    if (excludedPodcastIds != null && excludedPodcastIds.isNotEmpty) {
       filters.add(
-        " P.id NOT IN (${(", ?" * excludedFeedIds.length).substring(2)})",
+        " P.id NOT IN (${(", ?" * excludedPodcastIds.length).substring(2)})",
       );
-      arguments.addAll(excludedFeedIds);
+      arguments.addAll(excludedPodcastIds);
     }
     if (episodeIds != null && episodeIds.isNotEmpty) {
       filters.add(" E.id IN (${(", ?" * episodeIds.length).substring(2)})");

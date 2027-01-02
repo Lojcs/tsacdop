@@ -6,8 +6,8 @@ import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:collection/collection.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_exit_app/flutter_exit_app.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -990,28 +990,6 @@ class AudioState extends ChangeNotifier {
     _playlistBeingEdited--;
   }
 
-  /// Adds episodes at the end of the current playlist
-  Future<void> addNewEpisode(List<String> group) async {
-    var newEpisodes = <int>[];
-    if (group.isEmpty) {
-      newEpisodes = await _episodeState.getEpisodes(
-        sortBy: Sorter.pubDate,
-        sortOrder: SortOrder.desc,
-        filterNew: true,
-        limit: 100,
-      );
-    } else {
-      newEpisodes = await _episodeState.getEpisodes(
-        podcastIds: group,
-        sortBy: Sorter.pubDate,
-        sortOrder: SortOrder.desc,
-        filterNew: true,
-        limit: 100,
-      );
-    }
-    await addToPlaylist(newEpisodes);
-  }
-
   /// Removes [episodeIds] from [playlist]. [playlist] defaults to [_playlist]
   Future<List<int>> removeFromPlaylist(
     List<int> episodeIds, {
@@ -1863,7 +1841,9 @@ class CustomAudioHandler extends BaseAudioHandler
     await _player.stop();
     customEvent.add({'playerRunning': false});
     await super.stop();
-    if (killOnAudioStop) await FlutterExitApp.exitApp();
+    if (killOnAudioStop) {
+      await ServicesBinding.instance.exitApplication(.cancelable);
+    }
   }
 
   @override

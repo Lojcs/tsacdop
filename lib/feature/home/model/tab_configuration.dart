@@ -6,6 +6,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../core/service/database.dart';
 import '../../episode/grid/widget/episode_grid.dart';
+import '../../episode/model/episode_query.dart';
 import '../../podcast/model/podcast_brief.dart';
 import '../../group/model/podcast_group.dart';
 
@@ -103,6 +104,21 @@ class ActionBarConfiguration extends Equatable {
         sortOrder: sortOrder,
         layout: layout,
       );
+
+  EpisodeQuery toQuery(int count, {int offset = -1}) => EpisodeQuery(
+    groupIds: groupId == allGroupId ? null : [groupId],
+    podcastIds: podcastId == podcastAllId ? null : [podcastId],
+    likeEpisodeTitles: searchTitleQuery == null ? null : [searchTitleQuery!],
+    sortBy: sortBy,
+    sortOrder: sortOrder,
+    limit: count,
+    offset: offset,
+    filterNew: filterNew,
+    filterLiked: filterLiked,
+    filterPlayed: filterPlayed,
+    filterDownloaded: filterDownloaded,
+    filterDuplicateVersions: filterDisplayVersion,
+  );
 
   @override
   List<Object?> get props => [

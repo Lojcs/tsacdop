@@ -221,7 +221,7 @@ class _ActionBarState extends State<ActionBar> with TickerProviderStateMixin {
         selectionController.onGetEpisodesLimitless =
             selectionController.onGetEpisodesLimitless = () => context
                 .episodeState
-                .getEpisodesWithConfiguration(_sharedState.configuration, -1);
+                .getEpisodes(_sharedState.configuration.toQuery(-1));
       }
     }
     CardColorScheme? cardColorScheme = Provider.of<CardColorScheme?>(context);

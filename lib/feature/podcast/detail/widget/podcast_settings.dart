@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:webfeed/webfeed.dart';
 
 import '../../../../core/service/database.dart';
+import '../../../episode/model/episode_query.dart';
 import '../../state/podcast_state.dart';
 import '../../../settings/state/setting_state.dart';
 import '../../../player/model/play_history.dart';
@@ -344,8 +345,7 @@ class _PodcastSettingState extends State<PodcastSetting> {
     });
     final eState = context.episodeState;
     final episodes = await eState.getEpisodes(
-      podcastIds: [podcastId!],
-      filterPlayed: false,
+      EpisodeQuery(podcastIds: [podcastId!], filterPlayed: false),
     );
     await eState.setPlayed(episodes);
     if (mounted) {

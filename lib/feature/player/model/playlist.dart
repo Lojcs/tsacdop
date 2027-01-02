@@ -184,9 +184,8 @@ class BrowsableLibrary {
       switch (splitId) {
         case [recentsId]:
           final configuration = settingState.actionBarAndroidAuto.get();
-          final episodeIds = await episodeState.getEpisodesWithConfiguration(
-            configuration,
-            108,
+          final episodeIds = await episodeState.getEpisodes(
+            configuration.toQuery(108),
           );
           root[parentMediaId] = episodeIds.mapIndexed((i, eid) {
             final episode = episodeState[eid];
@@ -212,9 +211,8 @@ class BrowsableLibrary {
           break;
         case ['grp', final id, ...]:
           final configuration = settingState.actionBarAndroidAuto.get();
-          final episodeIds = await episodeState.getEpisodesWithConfiguration(
-            configuration.copyWith(groupId: id),
-            108,
+          final episodeIds = await episodeState.getEpisodes(
+            configuration.copyWith(groupId: id).toQuery(108),
           );
           root[parentMediaId] = episodeIds.mapIndexed((i, eid) {
             final episode = episodeState[eid];
@@ -224,9 +222,8 @@ class BrowsableLibrary {
           break;
         case ['pod', final id, ...]:
           final configuration = settingState.actionBarAndroidAuto.get();
-          final episodeIds = await episodeState.getEpisodesWithConfiguration(
-            configuration.copyWith(podcastId: id),
-            108,
+          final episodeIds = await episodeState.getEpisodes(
+            configuration.copyWith(podcastId: id).toQuery(108),
           );
           root[parentMediaId] = episodeIds.mapIndexed((i, eid) {
             final episode = episodeState[eid];

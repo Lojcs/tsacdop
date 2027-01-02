@@ -18,6 +18,7 @@ import 'package:webfeed/webfeed.dart';
 import '../../../core/misc/ListedMap.dart';
 import '../../../core/service/database.dart';
 import '../../../core/state/meta_state.dart';
+import '../../episode/model/episode_query.dart';
 import '../detail/widget/opml_helper.dart';
 import '../../episode/model/episode_brief.dart';
 
@@ -180,7 +181,7 @@ class PodcastState extends ChangeNotifier {
     groupsChange = !groupsChange;
 
     final podcastEpisodeIds = await _episodeState.getEpisodes(
-      podcastIds: [podcastId],
+      EpisodeQuery(podcastIds: [podcastId]),
     );
     _episodeState.deleteEpisodes(podcastEpisodeIds, deleteFromDatabase: false);
 
@@ -250,8 +251,7 @@ class PodcastState extends ChangeNotifier {
       case String id:
         await _cachePodcast(id);
         final episodeIds = await _episodeState.getEpisodes(
-          podcastIds: [id],
-          limit: 100,
+          EpisodeQuery(podcastIds: [id], limit: 100),
         );
         ret = (id, episodeIds);
       case null:
@@ -261,8 +261,7 @@ class PodcastState extends ChangeNotifier {
           if (id != null) {
             await _cachePodcast(id);
             final episodeIds = await _episodeState.getEpisodes(
-              podcastIds: [id],
-              limit: 100,
+              EpisodeQuery(podcastIds: [id], limit: 100),
             );
             ret = (id, episodeIds);
             return ret;
@@ -365,8 +364,7 @@ class PodcastState extends ChangeNotifier {
 
       await _cachePodcast(podcastId);
       final newEpisodeIds = await _episodeState.getEpisodes(
-        podcastIds: [podcastId],
-        limit: 100,
+        EpisodeQuery(podcastIds: [podcastId], limit: 100),
       );
       ret = (podcastId, newEpisodeIds);
 
@@ -531,7 +529,9 @@ class PodcastState extends ChangeNotifier {
   Future<int?> syncPodcast(String podcastId) async {
     dev.log("${DateTime.now()} - Syncing podcast with id: $podcastId");
     await _cachePodcast(podcastId);
-    final episodes = await _episodeState.getEpisodes(podcastIds: [podcastId]);
+    final episodes = await _episodeState.getEpisodes(
+      EpisodeQuery(podcastIds: [podcastId]),
+    );
     await _episodeState.checkUnsetNew(episodes, syncing: true);
     var result = await Isolater(_syncFeed).run((
       _podcastMap[podcastId]!,
@@ -559,9 +559,11 @@ class PodcastState extends ChangeNotifier {
 
       if (podcast.autoDownload) {
         final savedEpisodes = await _episodeState.getEpisodes(
-          podcastIds: [podcastId],
-          filterNew: true,
-          filterDownloaded: false,
+          EpisodeQuery(
+            podcastIds: [podcastId],
+            filterNew: true,
+            filterDownloaded: false,
+          ),
         );
         await startAutoDownload(
           savedEpisodes.map((e) => _episodeState[e]).toList(),

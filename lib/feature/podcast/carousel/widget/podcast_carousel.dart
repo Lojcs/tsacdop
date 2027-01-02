@@ -7,6 +7,7 @@ import '../../../../core/extension/extension_helper.dart';
 import '../../../../core/route/hide_player_route.dart';
 import '../../../../core/service/database.dart';
 import '../../../episode/grid/widget/episode_grid.dart';
+import '../../../episode/model/episode_query.dart';
 import '../../../episode/state/episode_state.dart';
 import '../../../group/model/podcast_group.dart';
 import '../../../home/widget/home_groups.dart';
@@ -230,11 +231,13 @@ class PodcastCarousel extends StatelessWidget {
   ) async {
     if (context.mounted) {
       return context.episodeState.getEpisodes(
-        podcastIds: [podcastId],
-        sortBy: Sorter.pubDate,
-        sortOrder: SortOrder.desc,
-        limit: limit,
-        filterDuplicateVersions: false,
+        EpisodeQuery(
+          podcastIds: [podcastId],
+          sortBy: Sorter.pubDate,
+          sortOrder: SortOrder.desc,
+          limit: limit,
+          filterDuplicateVersions: false,
+        ),
       );
     } else {
       return Future.value([]);

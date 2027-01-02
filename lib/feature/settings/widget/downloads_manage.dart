@@ -243,10 +243,8 @@ class _DownloadsManageState extends State<DownloadsManage> {
                     ActionBar(
                       onConfigurationChanged: (configuration) async {
                         _getEpisodeIds = (count, {offset = -1}) =>
-                            context.episodeState.getEpisodesWithConfiguration(
-                              configuration,
-                              count,
-                              offset: offset,
+                            context.episodeState.getEpisodes(
+                              configuration.toQuery(count, offset: offset),
                             );
                         _episodeIds = await _getEpisodeIds(_top);
                         if (mounted) setState(() {});

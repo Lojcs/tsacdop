@@ -8,104 +8,49 @@ import '../../podcast/model/podcast_brief.dart';
 import '../../podcast/state/podcast_state.dart';
 
 @CopyWith()
-class EpisodeQuery with Equatable {
-  final List<String>? podcastIds;
-  final List<String>? excludedFeedIds;
-  final List<int>? episodeIds;
-  final List<int>? excludedEpisodeIds;
-  final List<String>? episodeUrls;
-  final List<String>? excludedEpisodeUrls;
-  final List<String>? episodeTitles;
-  final List<String>? excludedEpisodeTitles;
-  final List<String>? likeEpisodeTitles;
-  final List<String>? excludedLikeEpisodeTitles;
-  final Sorter? sortBy;
-  final SortOrder sortOrder;
+class EpisodeQuery({
+  final List<String>? groupIds,
+  final List<String>? excludedGroupIds,
+  final List<String>? podcastIds,
+  final List<String>? excludedPodcastIds,
+  final List<int>? episodeIds,
+  final List<int>? excludedEpisodeIds,
+  final List<String>? episodeUrls,
+  final List<String>? excludedEpisodeUrls,
+  final List<String>? episodeTitles,
+  final List<String>? excludedEpisodeTitles,
+  final List<String>? likeEpisodeTitles,
+  final List<String>? excludedLikeEpisodeTitles,
+  final Sorter? sortBy,
+  final SortOrder sortOrder = SortOrder.desc,
 
   /// List of parameters to limit range on.
-  final List<Sorter>? rangeParameters;
+  final List<Sorter>? rangeParameters,
 
   /// Upper and lower bounds for each range parameter. Use -1 for unbounded.
-  final List<(int, int)>? rangeDelimiters;
-  final int limit;
-  final int offset;
-  final bool? filterNew;
-  final bool? filterLiked;
-  final bool? filterPlayed;
-  final bool? filterDownloaded;
-  final bool? filterDuplicateVersions;
-  final bool? filterAutoDownload;
-  final bool? filterInteracted;
+  final List<(int, int)>? rangeDelimiters,
+  final int limit = -1,
+  final int offset = -1,
+  final bool? filterNew,
+  final bool? filterLiked,
+  final bool? filterPlayed,
+  final bool? filterDownloaded,
+  final bool? filterDuplicateVersions,
+  final bool? filterAutoDownload,
+  final bool? filterInteracted,
 
   /// Custom sql filters.
-  final List<String>? customFilters;
+  final List<String>? customFilters,
 
   /// Arguments for the custom sql filters.
-  final List<String>? customArguments;
-
-  const new({
-    this.podcastIds,
-    this.excludedFeedIds,
-    this.episodeIds,
-    this.excludedEpisodeIds,
-    this.episodeUrls,
-    this.excludedEpisodeUrls,
-    this.episodeTitles,
-    this.excludedEpisodeTitles,
-    this.likeEpisodeTitles,
-    this.excludedLikeEpisodeTitles,
-    this.sortBy,
-    this.sortOrder = SortOrder.desc,
-    this.rangeParameters,
-    this.rangeDelimiters,
-    this.limit = -1,
-    this.offset = -1,
-    this.filterNew,
-    this.filterLiked,
-    this.filterPlayed,
-    this.filterDownloaded,
-    this.filterDuplicateVersions,
-    this.filterAutoDownload,
-    this.filterInteracted,
-    this.customFilters,
-    this.customArguments,
-  });
-
-  factory fromActionBarConfiguration({
-    required ActionBarConfiguration configuration,
-    required PodcastState podcastState,
-    required int limit,
-    int offset = -1,
-  }) {
-    final List<String> groupPodcastIds = configuration.groupId == allGroupId
-        ? []
-        : podcastState.getGroupById(configuration.groupId)!.podcastIds;
-    return .new(
-      podcastIds: configuration.podcastId != podcastAllId
-          ? groupPodcastIds.isEmpty ||
-                    groupPodcastIds.contains(configuration.podcastId)
-                ? [configuration.podcastId]
-                : null
-          : (groupPodcastIds.isNotEmpty ? groupPodcastIds : null),
-      likeEpisodeTitles: configuration.searchTitleQuery == null
-          ? null
-          : [configuration.searchTitleQuery!],
-      sortBy: configuration.sortBy,
-      sortOrder: configuration.sortOrder,
-      limit: limit,
-      offset: offset,
-      filterNew: configuration.filterNew,
-      filterLiked: configuration.filterLiked,
-      filterPlayed: configuration.filterPlayed,
-      filterDownloaded: configuration.filterDownloaded,
-      filterDuplicateVersions: configuration.filterDisplayVersion,
-    );
-  }
-
+  final List<String>? customArguments,
+}) with Equatable {
   @override
   List<Object?> get props => [
+    groupIds,
+    excludedGroupIds,
     podcastIds,
-    excludedFeedIds,
+    excludedPodcastIds,
     episodeIds,
     excludedEpisodeIds,
     episodeUrls,

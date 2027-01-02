@@ -15,6 +15,7 @@ import '../../../core/state/meta_state.dart';
 import '../../episode/model/episode_brief.dart';
 import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/general_dialog.dart';
+import '../../episode/model/episode_query.dart';
 import '../../episode/state/episode_state.dart';
 import '../../settings/state/tsacdop_settings.dart';
 import 'episode_task.dart';
@@ -309,22 +310,26 @@ class DownloadState extends ChangeNotifier {
     var deleteAfterTime = _settingState.autoDeleteAfterTime.get();
     final deletePlayed = _settingState.autoDeleteAfterPlayed.get();
     final deleteIfLargerThan = _settingState.autoDeleteOldestIfTotalAbove.get();
-    Set<EpisodeBrief> episodes = {};
+    Set<int> episodeIds = {};
     if (deleteAfterTime > Duration.zero) {
       var deadline = DateTime.now()
           .subtract(deleteAfterTime)
           .millisecondsSinceEpoch;
-      episodes.addAll(
-        await _dbHelper.getEpisodes(
-          rangeParameters: [Sorter.downloadDate],
-          rangeDelimiters: [(-1, deadline)],
-          filterDownloaded: true,
+      episodeIds.addAll(
+        await _episodeState.getEpisodes(
+          EpisodeQuery(
+            rangeParameters: [Sorter.downloadDate],
+            rangeDelimiters: [(-1, deadline)],
+            filterDownloaded: true,
+          ),
         ),
       );
     }
     if (deletePlayed) {
-      episodes.addAll(
-        await _dbHelper.getEpisodes(filterPlayed: true, filterDownloaded: true),
+      episodeIds.addAll(
+        await _episodeState.getEpisodes(
+          EpisodeQuery(filterPlayed: true, filterDownloaded: true),
+        ),
       );
     }
     if (deleteIfLargerThan != 0) {
@@ -332,24 +337,26 @@ class DownloadState extends ChangeNotifier {
       final size = await Directory(dir).getSize();
       var excess = size - deleteIfLargerThan;
       if (excess > 0) {
-        final oldDownloads = await _dbHelper.getEpisodes(
-          filterDownloaded: true,
-          sortBy: .downloadDate,
-          sortOrder: .asc,
+        final oldDownloads = await _episodeState.getEpisodes(
+          EpisodeQuery(
+            filterDownloaded: true,
+            sortBy: .downloadDate,
+            sortOrder: .asc,
+          ),
         );
-        for (var download in oldDownloads) {
-          episodes.add(download);
-          excess -= download.enclosureSize;
+        for (var id in oldDownloads) {
+          episodeIds.add(id);
+          excess -= _episodeState[id].enclosureSize;
           if (excess <= 0) break;
         }
       }
     }
-    if (episodes.isNotEmpty) {
-      for (var episode in episodes) {
-        await removeDownload(episode.id);
+    if (episodeIds.isNotEmpty) {
+      for (var episode in episodeIds) {
+        await removeDownload(episode);
       }
     }
-    developer.log("Auto deleted ${episodes.length} episodes");
+    developer.log("Auto deleted ${episodeIds.length} episodes");
   }
 
   /// Listens to network changes to pause or unpause downloads.

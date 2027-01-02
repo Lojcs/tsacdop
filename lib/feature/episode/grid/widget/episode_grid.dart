@@ -230,12 +230,9 @@ class _InteractiveEpisodeGridState extends State<InteractiveEpisodeGrid> {
         widget.sliverInsertIndicies.actionBarIndex,
         ActionBar(
           onConfigurationChanged: (configuration) async {
-            _getEpisodeIds = (count, {offset = -1}) =>
-                eState.getEpisodesWithConfiguration(
-                  configuration,
-                  count,
-                  offset: offset,
-                );
+            _getEpisodeIds = (count, {offset = -1}) => eState.getEpisodes(
+              configuration.toQuery(count, offset: offset),
+            );
             _episodeIds = await _getEpisodeIds(_top);
             if (mounted && context.mounted) {
               SelectionController? selectionController =

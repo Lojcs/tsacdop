@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../episode/model/episode_query.dart';
 import '../../episode/state/episode_state.dart';
 import '../../player/model/playlist.dart';
 import '../../../core/misc/helpers.dart';
@@ -396,7 +397,9 @@ class KeyValueStorageUnconverted {
     for (var playlist in playlists) {
       if (playlist.containsKey('episodeList')) {
         final urlList = List<String>.from(playlist['episodeList']);
-        List<int> idList = await eState.getEpisodes(episodeUrls: urlList);
+        List<int> idList = await eState.getEpisodes(
+          EpisodeQuery(episodeUrls: urlList),
+        );
         List<int> sortedList = List<int>.filled(idList.length, -1);
         for (var id in idList) {
           sortedList[urlList.indexOf(eState[id].enclosureUrl)] = id;

@@ -19,6 +19,7 @@ import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/service/database.dart';
+import '../../episode/model/episode_query.dart';
 import '../state/audio_state.dart';
 import '../../episode/state/episode_state.dart';
 import '../../episode/model/episode_brief.dart';
@@ -903,20 +904,22 @@ class _NewPlaylistState extends State<_NewPlaylist> {
     _option = NewPlaylistOption.blank;
   }
 
-  Future<List<int>> _random() =>
-      Provider.of<EpisodeState>(context, listen: false).getEpisodes(
-        excludedFeedIds: [localFolderId],
-        sortBy: Sorter.random,
-        limit: 10,
-      );
+  Future<List<int>> _random() => context.episodeState.getEpisodes(
+    EpisodeQuery(
+      excludedPodcastIds: [localFolderId],
+      sortBy: Sorter.random,
+      limit: 10,
+    ),
+  );
 
-  Future<List<int>> _recent() =>
-      Provider.of<EpisodeState>(context, listen: false).getEpisodes(
-        excludedFeedIds: [localFolderId],
-        sortBy: Sorter.pubDate,
-        sortOrder: SortOrder.desc,
-        limit: 10,
-      );
+  Future<List<int>> _recent() => context.episodeState.getEpisodes(
+    EpisodeQuery(
+      excludedPodcastIds: [localFolderId],
+      sortBy: Sorter.pubDate,
+      sortOrder: SortOrder.desc,
+      limit: 10,
+    ),
+  );
 
   Widget _createOption(NewPlaylistOption option) {
     return Padding(
@@ -1022,7 +1025,7 @@ class _NewPlaylistState extends State<_NewPlaylist> {
       }
     }
     if (mounted) {
-      context.episodeState.getEpisodes(episodeIds: episodeIds);
+      context.episodeState.getEpisodes(EpisodeQuery(episodeIds: episodeIds));
     }
     return episodeIds;
   }

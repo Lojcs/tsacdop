@@ -13,6 +13,7 @@ import '../../player/model/play_history.dart';
 import '../../download/state/download_state.dart';
 import '../../podcast/state/podcast_state.dart';
 import '../../settings/state/tsacdop_settings.dart';
+import '../model/episode_query.dart';
 
 /// Global class to manage [EpisodeBrief] field updates.
 class EpisodeState extends ChangeNotifier {
@@ -26,6 +27,8 @@ class EpisodeState extends ChangeNotifier {
   late final MetaState _meta;
   set meta(MetaState meta) => _meta = meta;
 
+  final Map<EpisodeQuery, List<int>> _queryCache = {};
+
   /// episode id : EpisodeBrief
   final Map<int, EpisodeBrief> _episodeMap = {};
 
@@ -38,6 +41,7 @@ class EpisodeState extends ChangeNotifier {
   /// Set of deleted episode ids.
   final Set<int> deletedIds = {};
 
+  /// Deleted episode placeholder object.
   late final EpisodeBrief deletedEpisode = EpisodeBrief.user(
     title: S.current.deleted,
     enclosureUrl: "",
@@ -54,11 +58,24 @@ class EpisodeState extends ChangeNotifier {
       _remoteEpisodeMap[id] ??
       (deletedIds.contains(id) ? deletedEpisode : _episodeMap[id]!);
 
-  /// Indicates something changed
-  bool globalChange = false;
+  bool _globalChange = false;
+
+  /// Flips to indicate that something changed.
+  bool get globalChange => _globalChange;
+
+  Set<int> _changedIds = {};
 
   /// Ids changed in last update
-  Set<int> changedIds = {};
+  Set<int> get changedIds => _changedIds;
+
+  set changedIds(List<int> changedIds) {
+    _changedIds = changedIds.toSet();
+    if (changedIds.isNotEmpty) {
+      _globalChange = _globalChange;
+      _queryCache.clear();
+      notifyListeners();
+    }
+  }
 
   EpisodeState();
 
@@ -74,102 +91,30 @@ class EpisodeState extends ChangeNotifier {
       }
     }
     if (missingIds.isNotEmpty) {
-      List<int> foundIds = await getEpisodes(episodeIds: missingIds);
+      List<int> foundIds = await getEpisodes(
+        EpisodeQuery(episodeIds: missingIds),
+      );
       return missingIds.where((id) => !foundIds.contains(id)).toList();
     } else {
       return [];
     }
   }
 
-  /// Queries the database with the provided options and returns found episodes.
+  /// Queries the database with the provided query and returns found episodes.
   /// Filters are tri-state (null - no filter, true - only, false - exclude)
-  Future<List<int>> getEpisodes({
-    List<String>? podcastIds,
-    List<String>? excludedFeedIds,
-    List<int>? episodeIds,
-    List<int>? excludedEpisodeIds,
-    List<String>? episodeUrls,
-    List<String>? excludedEpisodeUrls,
-    List<String>? episodeTitles,
-    List<String>? excludedEpisodeTitles,
-    List<String>? likeEpisodeTitles,
-    List<String>? excludedLikeEpisodeTitles,
-    Sorter? sortBy,
-    SortOrder sortOrder = SortOrder.desc,
-    List<Sorter>? rangeParameters,
-    List<(int, int)>? rangeDelimiters,
-    int limit = -1,
-    int offset = -1,
-    bool? filterNew,
-    bool? filterLiked,
-    bool? filterPlayed,
-    bool? filterDownloaded,
-    bool? filterDuplicateVersions,
-    bool? filterAutoDownload,
-    List<String>? customFilters,
-    List<String>? customArguements,
-  }) async {
+  Future<List<int>> getEpisodes(EpisodeQuery query) async {
     if (!_background) _settingState.lastUsedTime.set(DateTime.now());
-    List<EpisodeBrief> episodes = await _dbHelper.getEpisodes(
-      podcastIds: podcastIds,
-      excludedFeedIds: excludedFeedIds,
-      episodeIds: episodeIds,
-      excludedEpisodeIds: excludedEpisodeIds,
-      episodeUrls: episodeUrls,
-      excludedEpisodeUrls: excludedEpisodeUrls,
-      episodeTitles: episodeTitles,
-      excludedEpisodeTitles: excludedEpisodeTitles,
-      likeEpisodeTitles: likeEpisodeTitles,
-      excludedLikeEpisodeTitles: excludedLikeEpisodeTitles,
-      sortBy: sortBy,
-      sortOrder: sortOrder,
-      rangeParameters: rangeParameters,
-      rangeDelimiters: rangeDelimiters,
-      limit: limit,
-      offset: offset,
-      filterNew: filterNew,
-      filterLiked: filterLiked,
-      filterPlayed: filterPlayed,
-      filterDownloaded: filterDownloaded,
-      filterDuplicateVersions: filterDuplicateVersions,
-      filterAutoDownload: filterAutoDownload,
-      customFilters: customFilters,
-    );
-    for (var episode in episodes) {
-      _episodeMap[episode.id] = episode;
+    List<int> ids;
+    if (_queryCache.containsKey(query)) {
+      ids = _queryCache[query]!;
+    } else {
+      List<EpisodeBrief> episodes = await _dbHelper.getEpisodesWithQuery(query);
+      for (var episode in episodes) {
+        _episodeMap[episode.id] = episode;
+      }
+      ids = episodes.map((ep) => ep.id).toList();
     }
-    return episodes.map((ep) => ep.id).toList();
-  }
-
-  /// Queries the database with the provided action bar configuration.
-  Future<List<int>> getEpisodesWithConfiguration(
-    ActionBarConfiguration configuration,
-    int count, {
-    int offset = -1,
-  }) async {
-    final List<String> groupPodcastIds = configuration.groupId == allGroupId
-        ? []
-        : _podcastState.getGroupById(configuration.groupId)!.podcastIds;
-    return getEpisodes(
-      podcastIds: configuration.podcastId != podcastAllId
-          ? groupPodcastIds.isEmpty ||
-                    groupPodcastIds.contains(configuration.podcastId)
-                ? [configuration.podcastId]
-                : null
-          : (groupPodcastIds.isNotEmpty ? groupPodcastIds : null),
-      likeEpisodeTitles: configuration.searchTitleQuery == null
-          ? null
-          : [configuration.searchTitleQuery!],
-      sortBy: configuration.sortBy,
-      sortOrder: configuration.sortOrder,
-      limit: count,
-      offset: offset,
-      filterNew: configuration.filterNew,
-      filterLiked: configuration.filterLiked,
-      filterPlayed: configuration.filterPlayed,
-      filterDownloaded: configuration.filterDownloaded,
-      filterDuplicateVersions: configuration.filterDisplayVersion,
-    );
+    return ids;
   }
 
   /// Gets the versions of the episode with [id] and populates their versions fields.
@@ -190,8 +135,7 @@ class EpisodeState extends ChangeNotifier {
     bool deleteFromDatabase = true,
   }) async {
     final downloaded = await getEpisodes(
-      episodeIds: ids,
-      filterDownloaded: true,
+      EpisodeQuery(episodeIds: ids, filterDownloaded: true),
     );
     for (var id in downloaded) {
       await _downloadState.removeDownload(id);
@@ -209,11 +153,13 @@ class EpisodeState extends ChangeNotifier {
       ids.add(id);
       _remoteEpisodeMap[id] = episode.copyWith(id: id);
     }
+    changedIds = ids;
     return ids;
   }
 
   void removeRemoteEpisodes(List<int> episodeIds) {
     _remoteEpisodeMap.removeWhere((id, _) => episodeIds.contains(id));
+    changedIds = episodeIds;
   }
 
   /// Sets the episodes as liked
@@ -223,15 +169,10 @@ class EpisodeState extends ChangeNotifier {
       "setLiked called with unknown id",
     );
     await _dbHelper.setLiked(ids);
-    changedIds.clear();
     for (var id in ids) {
       _episodeMap[id] = _episodeMap[id]!.copyWith(isLiked: true);
-      changedIds.add(id);
     }
-    if (changedIds.isNotEmpty) {
-      globalChange = !globalChange;
-      notifyListeners();
-    }
+    changedIds = ids;
   }
 
   /// Sets the episodes as not liked
@@ -241,15 +182,10 @@ class EpisodeState extends ChangeNotifier {
       "unsetLiked called with unknown id",
     );
     await _dbHelper.setUnliked(ids);
-    changedIds.clear();
     for (var id in ids) {
       _episodeMap[id] = _episodeMap[id]!.copyWith(isLiked: false);
-      changedIds.add(id);
     }
-    if (changedIds.isNotEmpty) {
-      globalChange = !globalChange;
-      notifyListeners();
-    }
+    changedIds = ids;
   }
 
   /// Sets the episodes as not new
@@ -259,15 +195,10 @@ class EpisodeState extends ChangeNotifier {
       "unsetNew called with unknown id",
     );
     await _dbHelper.removeEpisodesNewMark(ids);
-    changedIds.clear();
     for (var id in ids) {
       _episodeMap[id] = _episodeMap[id]!.copyWith(isNew: false);
-      changedIds.add(id);
     }
-    if (changedIds.isNotEmpty) {
-      globalChange = !globalChange;
-      notifyListeners();
-    }
+    changedIds = ids;
   }
 
   /// Checks the conditions for which an episode's new mark might be removed
@@ -335,8 +266,7 @@ class EpisodeState extends ChangeNotifier {
       ids.every((id) => _episodeMap.keys.contains(id)),
       "setPlayed called with unknown id",
     );
-    checkUnsetNew(ids, syncing: false);
-    changedIds.clear();
+    await checkUnsetNew(ids, syncing: false);
     for (var id in ids) {
       final history = PlayHistory(
         episodeId: id,
@@ -347,12 +277,8 @@ class EpisodeState extends ChangeNotifier {
       );
       await _dbHelper.saveHistory(history);
       _episodeMap[id] = _episodeMap[id]!.copyWith(isPlayed: true);
-      changedIds.add(id);
     }
-    if (changedIds.isNotEmpty) {
-      globalChange = !globalChange;
-      notifyListeners();
-    }
+    changedIds = ids;
   }
 
   /// Sets the episodes as not played
@@ -364,15 +290,10 @@ class EpisodeState extends ChangeNotifier {
     await _dbHelper.unsetListened(
       ids.map((id) => _episodeMap[id]!.enclosureUrl).toList(),
     );
-    changedIds.clear();
     for (var id in ids) {
       _episodeMap[id] = _episodeMap[id]!.copyWith(isPlayed: false);
-      changedIds.add(id);
     }
-    if (changedIds.isNotEmpty) {
-      globalChange = !globalChange;
-      notifyListeners();
-    }
+    changedIds = ids;
   }
 
   /// Sets the episode as downloaded and saves its mediaId, download task id
@@ -388,7 +309,6 @@ class EpisodeState extends ChangeNotifier {
       _episodeMap.keys.contains(episodeId),
       "setDownloaded called with unknown id",
     );
-    changedIds.clear();
     await _dbHelper.setDownloaded(
       episodeId,
       mediaId: mediaId,
@@ -399,12 +319,10 @@ class EpisodeState extends ChangeNotifier {
       mediaId: mediaId,
       isDownloaded: true,
     );
-    changedIds.add(episodeId);
-    globalChange = !globalChange;
+    changedIds = [episodeId];
     if (!_background) {
-      _audioState!.updateEpisodeMediaID(_episodeMap[episodeId]!);
+      await _audioState!.updateEpisodeMediaID(_episodeMap[episodeId]!);
     }
-    notifyListeners();
   }
 
   /// Sets the episode as not downloaded and sets its mediaId to its enclosureUrl
@@ -414,7 +332,6 @@ class EpisodeState extends ChangeNotifier {
       _episodeMap.keys.contains(episodeId),
       "unsetDownloaded called with unknown id",
     );
-    changedIds.clear();
     await _dbHelper.unsetDownloaded(
       episodeId,
       enclosureUrl: _episodeMap[episodeId]!.enclosureUrl,
@@ -423,12 +340,10 @@ class EpisodeState extends ChangeNotifier {
       mediaId: _episodeMap[episodeId]!.enclosureUrl,
       isDownloaded: false,
     );
-    changedIds.add(episodeId);
-    globalChange = !globalChange;
+    changedIds = [episodeId];
     if (!_background) {
-      _audioState!.updateEpisodeMediaID(_episodeMap[episodeId]!);
+      await _audioState!.updateEpisodeMediaID(_episodeMap[episodeId]!);
     }
-    notifyListeners();
   }
 
   /// Sets the display version for all non downloaded versions of the episode
@@ -438,11 +353,8 @@ class EpisodeState extends ChangeNotifier {
       "setDisplayVersion called with unknown id",
     );
     await _dbHelper.setDisplayVersion(_episodeMap[id]!);
-    changedIds.clear();
     await populateEpisodeVersions(id);
-    changedIds.addAll(_episodeMap[id]!.versions!.toList());
-    globalChange = !globalChange;
-    notifyListeners();
+    changedIds = _episodeMap[id]!.versions!.toList();
   }
 
   /// Sets the episode as interacted
@@ -451,12 +363,9 @@ class EpisodeState extends ChangeNotifier {
     final episode = _episodeMap[id]!;
     if (!episode.isInteracted) {
       await _dbHelper.setInteracted(id);
-      changedIds.clear();
       _episodeMap[id] = _episodeMap[id]!.copyWith(isInteracted: true);
-      changedIds.add(id);
-      globalChange = !globalChange;
       await checkUnsetNew([id], syncing: false);
-      notifyListeners();
+      changedIds = [id];
     }
   }
 }

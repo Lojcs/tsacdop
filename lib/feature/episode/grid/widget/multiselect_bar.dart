@@ -1160,7 +1160,9 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
               selectionController.selectedEpisodes,
               selectionController.selectedEpisodes.length,
               selectionController.selectionTentative,
-              episodeState.globalChange,
+              selectionController.selectedEpisodes.any(
+                episodeState.changedIds.contains,
+              ),
             ),
             builder: (context, data, _) {
               selectedEpisodeIds = data.$1;
